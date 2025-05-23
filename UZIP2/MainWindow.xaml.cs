@@ -20,7 +20,7 @@ namespace UZIP2
     /// </summary>
     public partial class MainWindow : Window
     {
-        DebugWindow DBWin = null;
+        DebugWindow _dbWin = null;
         public MainWindow()
         {
             InitializeComponent();
@@ -67,12 +67,13 @@ namespace UZIP2
                 case (int)AppModes.OnlyExtract: BMenuExtract.IsChecked = true; break;
             }
             BMenuTipShowHelp(USetting.AppMode);
-            BCustomize7z.IsChecked = USetting.Customize7z;
-            BCustomize7zPath.Text = USetting.Customize7zPath;
+            BCustomize7z.IsChecked = USetting.Customize7Z;
+            BCustomize7zPath.Text = USetting.Customize7ZPath;
             BTrimSpace.IsChecked = USetting.TrimSpace;
             BUseHotKey.IsChecked = USetting.UseHotKey;
-            //热键
+            //热键 初始化设置
             BWindowOnTop.IsChecked = USetting.WindowOnTop;
+            BBCMode.IsChecked = USetting.Bc;
             BDebugMode.Visibility = USetting.ShowDebug ? Visibility.Visible : Visibility.Hidden;
             BDebugMode.IsChecked = USetting.DebugMode;
             BExtractUnknow.IsChecked = USetting.ExtractUnknow;
@@ -186,18 +187,17 @@ namespace UZIP2
             // 设置密码纸编辑面板为首选面板
             BPWPTab.IsSelected = true;
             // 读取密码
-            USetting.PWNote.LoadPasswords();
-            USetting.PWPaper.LoadPasswords();
-            BPasswordPatse.Content = "密码纸(" + USetting.PWPaper.Count + ")";
+            USetting.PwNote.LoadPasswords();
+            USetting.PwPaper.LoadPasswords();
+            BPasswordPatse.Content = "密码纸(" + USetting.PwPaper.Count + ")";
 
             // 准备Debug窗口
             if (USetting.DebugMode)
             {
-                DBWin = new DebugWindow();
-                DBWin.Top = SystemParameters.PrimaryScreenHeight / 2 - 260;
-                DBWin.Left = SystemParameters.PrimaryScreenWidth / 2 - 260;
+                _dbWin = new DebugWindow();
+                _dbWin.Top = SystemParameters.PrimaryScreenHeight / 2 - 260;
+                _dbWin.Left = SystemParameters.PrimaryScreenWidth / 2 - 260;
             }
-
 
             // 显示开屏信息
             TipShow(USetting.UZip);
@@ -255,12 +255,18 @@ namespace UZIP2
                 Environment.Exit(0);
             }
         }
+        
+        // 强制结束进程
+        private void WMain_BClose_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            Environment.Exit(0);
+        }
 
         // 关闭提示
         private void WMain_BClose_MouseEnter(object sender, MouseEventArgs e)
         {
             BClose.Foreground = Brushes.Red;
-            if (USetting.RunState == RunStatus.Normal) TipShow("「左击」关闭UZip应用\n「右击」最小化程序");
+            if (USetting.RunState == RunStatus.Normal) TipShow("「左击」关闭UZip应用\n「右击」强制结束进程");
             if (USetting.RunState == RunStatus.EditSetting) TipShow("请先关闭设置面板");
             if (USetting.RunState == RunStatus.EditPassword) TipShow("请先关闭密码管理面板");
         }
@@ -375,8 +381,8 @@ namespace UZIP2
             USetting.RunState = RunStatus.MiniMode;
             UBoard.BeginAnimation(Border.WidthProperty, new DoubleAnimation(250, 60, TimeSpan.FromSeconds(.2)));
             UBoard.BeginAnimation(Border.HeightProperty, new DoubleAnimation(250, 60, TimeSpan.FromSeconds(.2)));
-            BMiniPatse.Content = USetting.PWPaper.Count.ToString();
-            BMiniPatse.ToolTip = "左击贴入密码，右击显示菜单\n最后贴入的密码：\n" + USetting.PWPaper.GetLastPassword();
+            BMiniPatse.Content = USetting.PwPaper.Count.ToString();
+            BMiniPatse.ToolTip = "左击贴入密码，右击显示菜单\n最后贴入的密码：\n" + USetting.PwPaper.GetLastPassword();
             TipShowEnd();
             this.Topmost = true;
         }
@@ -407,7 +413,7 @@ namespace UZIP2
             USetting.RunState = RunStatus.MiniModeR;
             WMini.Visibility = Visibility.Hidden;
             WMiniR.Visibility = Visibility.Visible;
-            BMiniDel.ToolTip = "删除最后贴入的密码:\n" + USetting.PWPaper.GetLastPassword();
+            BMiniDel.ToolTip = "删除最后贴入的密码:\n" + USetting.PwPaper.GetLastPassword();
             UBoard.BeginAnimation(Border.WidthProperty, new DoubleAnimation(60, 120, TimeSpan.FromSeconds(.1)));
             UBoard.BeginAnimation(Border.HeightProperty, new DoubleAnimation(60, 120, TimeSpan.FromSeconds(.1)));
             WMiniR.BeginAnimation(Border.WidthProperty, new DoubleAnimation(60, 120, TimeSpan.FromSeconds(.1)));
@@ -435,10 +441,10 @@ namespace UZIP2
         // 密码收集器 删除
         private void BMiniDel_Click(object sender, RoutedEventArgs e)
         {
-            string DelPW = USetting.PWPaper.DeleteLastPassword();
-            BMiniPatse.Content = USetting.PWPaper.Count.ToString();
+            string delPw = USetting.PwPaper.DeleteLastPassword();
+            BMiniPatse.Content = USetting.PwPaper.Count.ToString();
             BMiniPatse.Foreground = Brushes.DimGray;
-            BMiniPatse.ToolTip = "左击贴入密码，右击显示菜单\n最后贴入的密码：\n" + USetting.PWPaper.GetLastPassword();
+            BMiniPatse.ToolTip = "左击贴入密码，右击显示菜单\n最后贴入的密码：\n" + USetting.PwPaper.GetLastPassword();
             USetting.RunState = RunStatus.MiniMode;
             USetting.PaperChange = true;
             WMini.Visibility = Visibility.Visible;
@@ -462,7 +468,7 @@ namespace UZIP2
             WMain.BeginAnimation(Border.WidthProperty, new DoubleAnimation(120, 250, TimeSpan.FromSeconds(.2)));
             WMain.BeginAnimation(Border.HeightProperty, new DoubleAnimation(120, 250, TimeSpan.FromSeconds(.2)));
             this.Topmost = USetting.WindowOnTop;
-            BPasswordPatse.Content = "密码纸(" + USetting.PWPaper.Count + ")";
+            BPasswordPatse.Content = "密码纸(" + USetting.PwPaper.Count + ")";
             TipShowEnd();
         }
 
@@ -476,12 +482,12 @@ namespace UZIP2
             {
                 str = GetClipboardHelp();
                 if (str == null) return;
-                USetting.PWPaper.DeletePassword(str);
-                str = USetting.PWPaper.AddPassword(str);
-                USetting.PWPaper.SavePasswords();
+                USetting.PwPaper.DeletePassword(str);
+                str = USetting.PwPaper.AddPassword(str);
+                USetting.PwPaper.SavePasswords();
                 if (str != null)
                 {
-                    BPasswordPatse.Content = "密码纸(" + USetting.PWPaper.Count + ")";
+                    BPasswordPatse.Content = "密码纸(" + USetting.PwPaper.Count + ")";
                     TipShow(str + "\n已写入密码纸", TipMods.WarmGray);
                 }
                 else
@@ -493,11 +499,11 @@ namespace UZIP2
             {
                 str = GetClipboardHelp();
                 if (str == null) return;
-                str = USetting.PWPaper.AddPassword(str);
+                str = USetting.PwPaper.AddPassword(str);
                 if (str != null)
                 {
-                    BMiniPatse.Content = USetting.PWPaper.Count.ToString();
-                    BMiniPatse.ToolTip = "左击贴入密码，右击显示菜单\n最后贴入的密码：\n" + USetting.PWPaper.GetLastPassword();
+                    BMiniPatse.Content = USetting.PwPaper.Count.ToString();
+                    BMiniPatse.ToolTip = "左击贴入密码，右击显示菜单\n最后贴入的密码：\n" + USetting.PwPaper.GetLastPassword();
                 }
                 else
                 {
@@ -511,30 +517,6 @@ namespace UZIP2
         private void BPasswordPatse_Click(object sender, RoutedEventArgs e)
         {
             PatsePassword();
-
-            // 工作中贴入，不会显示提示信息
-            /*
-            int PaperAndTempCount = 0;
-            if (USetting.RunState == RunStatus.ExtractFile || 
-                USetting.RunState == RunStatus.CompressFile ||
-                USetting.RunState == RunStatus.AutoFile
-                )
-            {
-                str = GetClipboardHelp();
-                if (str == null) return;
-                PaperAndTempCount = USetting.PWPaper.Count + USetting.PWTemp.Count;
-                if (PaperAndTempCount >= Password.PWMAX)
-                {
-                    TipShow("密码纸已经满了,写不下更多密码了！", TipMods.WarnRed);
-                }
-                else
-                {
-                    BPasswordPatse.Content = "密码纸(" + PaperAndTempCount + ")";
-                    USetting.PWTemp.Add(str);
-                }
-                
-            }
-            */
         }
         private void BPasswordPatse_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {
@@ -546,9 +528,9 @@ namespace UZIP2
                 USetting.RunState = RunStatus.EditPassword;
 
                 //填充密码到文本框
-                BPWPageEditText.Text = Password.ListToString(USetting.PWPaper.Passwords);
-                BPWNoteEditText.Text = Password.ListToString(USetting.PWNote.Passwords);
-                BPWRecycleEditText.Text = Password.ListToString(USetting.PWRecycle);
+                BPWPageEditText.Text = Password.ListToString(USetting.PwPaper.Passwords);
+                BPWNoteEditText.Text = Password.ListToString(USetting.PwNote.Passwords);
+                BPWRecycleEditText.Text = Password.ListToString(USetting.PwRecycle);
                 ChangeBackground("p");
                 TipWarnToNormal();
                 TipShowEnd();
@@ -639,8 +621,8 @@ namespace UZIP2
         }
 
         // 设置面板 重命名自定义文件夹名
-        private int BenameBoxIn = 0;// 记录正在编辑的标签编号
-        private Label BenameBoxInLabel = null;// 记录正在编辑的标签
+        private int _benameBoxIn = 0;// 记录正在编辑的标签编号
+        private Label _benameBoxInLabel = null;// 记录正在编辑的标签
                                               // 失去焦点，保存数据
         private void BRenameBox_LostFocus(object sender, RoutedEventArgs e)
         {
@@ -657,15 +639,15 @@ namespace UZIP2
         // 获取标签，及编号，存入中转数据。读取原有名称，打开编辑框，获取焦点。
         private void RenameCustomizeFoderNameHelp(Label l, int n)
         {
-            if (BenameBoxIn != 0) return;
-            BenameBoxIn = n;
-            BenameBoxInLabel = l;
+            if (_benameBoxIn != 0) return;
+            _benameBoxIn = n;
+            _benameBoxInLabel = l;
             Thickness margin = new Thickness();
             margin.Left = l.Margin.Left + 5;
             margin.Top = l.Margin.Top + 2;
             BRenameBox.Margin = margin;
 
-            switch (BenameBoxIn)
+            switch (_benameBoxIn)
             {
                 case 1: BRenameBox.Text = USetting.CustomizeFolderName1; break;
                 case 2: BRenameBox.Text = USetting.CustomizeFolderName2; break;
@@ -686,7 +668,7 @@ namespace UZIP2
             string s = (BRenameBox.Text).Trim();
             if (s != "")
             {
-                switch (BenameBoxIn)
+                switch (_benameBoxIn)
                 {
                     case 1: USetting.CustomizeFolderName1 = s; BCombo03.Content = " " + USetting.CustomizeFolderName1; break;
                     case 2: USetting.CustomizeFolderName2 = s; BCombo04.Content = " " + USetting.CustomizeFolderName2; break;
@@ -697,12 +679,12 @@ namespace UZIP2
                     case 7: USetting.CustomizeFolderName7 = s; BCombo09.Content = " " + USetting.CustomizeFolderName7; break;
                     case 8: USetting.CustomizeFolderName8 = s; BCombo10.Content = " " + USetting.CustomizeFolderName8; break;
                 }
-                BenameBoxInLabel.Content = BRenameBox.Text;
+                _benameBoxInLabel.Content = BRenameBox.Text;
             }
 
             BRenameBox.Visibility = Visibility.Hidden;
             BTabExtract.Focus();
-            BenameBoxIn = 0;
+            _benameBoxIn = 0;
         }
 
 
@@ -806,11 +788,11 @@ namespace UZIP2
 
         private void BCustomize7z_Click(object sender, RoutedEventArgs e)
         {
-            USetting.Customize7z = (bool)BCustomize7z.IsChecked;
+            USetting.Customize7Z = (bool)BCustomize7z.IsChecked;
         }
         private void BCustomize7z_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("使用您安装的7Zip程序\n默认提供：\n7-Zip 19.00 32bit");
+            TipShow("使用您安装的7Zip程序\n默认提供：\n7-Zip 24.08 32bit");
         }
 
         private void BTrimSpace_Click(object sender, RoutedEventArgs e)
@@ -838,16 +820,16 @@ namespace UZIP2
 
         private void BSetHotKey_Click(object sender, RoutedEventArgs e)
         {
-            Window2 KBWin = new Window2();
-            KBWin.Top = this.Top;
-            KBWin.Left = this.Left + 7;
-            KBWin.ShowDialog();
-            if (KBWin.KNormal != 0)
+            Window2 kbWin = new Window2();
+            kbWin.Top = this.Top;
+            kbWin.Left = this.Left + 7;
+            kbWin.ShowDialog();
+            if (kbWin.KNormal != 0)
             {
-                USetting.HotKeyKey = KBWin.KNormal;
-                USetting.HotKeyAlt = KBWin.KAlt;
-                USetting.HotKeyShift = KBWin.KShift;
-                USetting.HotKeyCtrl = KBWin.KCtrl;
+                USetting.HotKeyKey = kbWin.KNormal;
+                USetting.HotKeyAlt = kbWin.KAlt;
+                USetting.HotKeyShift = kbWin.KShift;
+                USetting.HotKeyCtrl = kbWin.KCtrl;
 
                 SetPasteHotKey();
             }
@@ -912,20 +894,68 @@ namespace UZIP2
         {
             TipShow("UZip始终置其他窗口之上");
         }
+        // 实验模式只能选择一个 或者不选择 防止递归
+        private bool _isModeUpdating = false;
+        // BandiZip模式
+        private void BBCMode_Click(object sender, RoutedEventArgs e)
+        {
+            if (_isModeUpdating) return;
+            try
+            {
+                //_isModeUpdating = true;
+                //if (BBCMode.IsChecked == true)
+                //{
+                //    NNZMode.IsChecked = false;
+                //}
+                USetting.Bc = (bool)BBCMode.IsChecked;
+                this.Topmost = USetting.Bc;
+            }
+            finally
+            {
+                _isModeUpdating = false;
+            }
+        }
 
+        private void BBCMode_MouseEnter(object sender, MouseEventArgs e)
+        {
+            TipShow("使用BandiZip模式 , 7Z.exe配置将失效\n默认使用当前目录下的Bandizip！\n实验中 , 出现问题请在论坛中及时反馈");
+        }
+
+        // NanaZip模式
+        //private void NNZMode_Click(object sender, RoutedEventArgs e)
+        //{
+        //    if (_isModeUpdating) return;
+        //    try
+        //    {
+        //        _isModeUpdating = true;
+        //        if (NNZMode.IsChecked == true)
+        //        {
+        //            BBCMode.IsChecked = false;
+        //        }
+        //        USetting.NNZ = (bool)NNZMode.IsChecked;
+        //        this.Topmost = USetting.NNZ;
+        //    }
+        //    finally
+        //    {
+        //        _isModeUpdating = false;
+        //    }
+        //}
+        //private void NNZMode_MouseEnter(object sender, MouseEventArgs e)
+        //{
+        //    TipShow("使用NanaZip模式 , 7Z.exe配置将失效\n默认使用当前目录下的NanaZip！\n实验中 , 出现问题请在论坛中及时反馈");
+        //}
+        // Debug模式
         private void BDebugMode_Click(object sender, RoutedEventArgs e)
         {
             USetting.DebugMode = (bool)BDebugMode.IsChecked;
             if (USetting.DebugMode)
             {
-                if (USetting.DebugMode)
-                {
-                    DBWin = new DebugWindow();
-                    DBWin.Top = SystemParameters.PrimaryScreenHeight / 2 - 260;
-                    DBWin.Left = SystemParameters.PrimaryScreenWidth / 2 - 260;
-                }
+                _dbWin = new DebugWindow();
+                _dbWin.Top = SystemParameters.PrimaryScreenHeight / 2 - 260;
+                _dbWin.Left = SystemParameters.PrimaryScreenWidth / 2 - 260;
             }
         }
+
         private void BDebugMode_MouseEnter(object sender, MouseEventArgs e)
         {
             TipShow("传说中的Debug模式\n你居然找到了！");
@@ -1068,26 +1098,26 @@ namespace UZIP2
 
 
         // 警告模式级别，0为最低，2最高，点击tip可归零，信息警告级低的提示 不能覆盖 警告级高的提示
-        private int TipWarn = 0;
+        private int _tipWarn = 0;
         // 警告模式级别归零
         public void TipWarnToNormal()
         {
-            TipWarn = (int)TipMods.TipNormal;
+            _tipWarn = (int)TipMods.TipNormal;
         }
         // 根据参数，设置Tipss文本和颜色
         public void TipShow(string s, TipMods t = TipMods.TipNormal)
         {
 
             // 比较提示优先级，优先级低则返回
-            if (TipWarn > (int)t) return;
+            if (_tipWarn > (int)t) return;
 
             switch (t)
             {
                 case TipMods.TipNormal: BTip.Foreground = Brushes.Gray; BTip.Text = s; break;
-                case TipMods.WarmGray: BTip.Foreground = Brushes.Gray; BTip.Text = s; TipWarn = (int)TipMods.WarmGray; ; break;
-                case TipMods.WarnGreen: BTip.Foreground = Brushes.Green; BTip.Text = s + "\n「确定」"; TipWarn = (int)TipMods.WarnGreen; break;
-                case TipMods.WarnRed: BTip.Foreground = Brushes.Red; BTip.Text = s + "\n「确定」"; TipWarn = (int)TipMods.WarnRed; break;
-                case TipMods.FixGray: BTip.Foreground = Brushes.Gray; BTip.Text = s; TipWarn = (int)TipMods.FixGray; break;
+                case TipMods.WarmGray: BTip.Foreground = Brushes.Gray; BTip.Text = s; _tipWarn = (int)TipMods.WarmGray; ; break;
+                case TipMods.WarnGreen: BTip.Foreground = Brushes.Green; BTip.Text = s + "\n「确定」"; _tipWarn = (int)TipMods.WarnGreen; break;
+                case TipMods.WarnRed: BTip.Foreground = Brushes.Red; BTip.Text = s + "\n「确定」"; _tipWarn = (int)TipMods.WarnRed; break;
+                case TipMods.FixGray: BTip.Foreground = Brushes.Gray; BTip.Text = s; _tipWarn = (int)TipMods.FixGray; break;
 
             }
 
@@ -1095,7 +1125,7 @@ namespace UZIP2
         // 用于恢复Tips文本
         public void TipShowEnd()
         {
-            if (TipWarn != (int)TipMods.TipNormal) return;
+            if (_tipWarn != (int)TipMods.TipNormal) return;
             switch (USetting.RunState)
             {
                 case RunStatus.Normal:
@@ -1152,7 +1182,6 @@ namespace UZIP2
             TipShowEnd();
         }
 
-
         private void BDeleteFinishFile_MouseEnter(object sender, MouseEventArgs e)
         {
             TipShow("解压成功后删除原文件\n解压失败不会有任何操作");
@@ -1176,8 +1205,6 @@ namespace UZIP2
         {
             TipShow("使用英文分号分隔关键词\n例: *.url;*.htm;*广告*");
         }
-
-
 
 
         // 获取剪切板内容
@@ -1223,19 +1250,19 @@ namespace UZIP2
                 if (!filecheck)
                 {
                     BCustomize7zPath.Text = null;
-                    USetting.Customize7zPath = null;
+                    USetting.Customize7ZPath = null;
                 }
                 BCustomize7zPath.BorderBrush = Brushes.Gray;
-                TipWarn = (int)TipMods.TipNormal;
+                _tipWarn = (int)TipMods.TipNormal;
                 TipShowEnd();
             }
             else
             {
                 if (filecheck)
                 {
-                    USetting.Customize7zPath = p;
+                    USetting.Customize7ZPath = p;
                     BCustomize7zPath.BorderBrush = Brushes.Gray;
-                    TipWarn = (int)TipMods.TipNormal;
+                    _tipWarn = (int)TipMods.TipNormal;
                     TipShowEnd();
                 }
                 else
@@ -1282,7 +1309,7 @@ namespace UZIP2
                     }
                 }
                 t.BorderBrush = Brushes.Gray;
-                TipWarn = (int)TipMods.TipNormal;
+                _tipWarn = (int)TipMods.TipNormal;
                 TipShowEnd();
             }
             else
@@ -1302,7 +1329,7 @@ namespace UZIP2
                         case 8: USetting.CustomizeFolderPath8 = UTool.CompletionPath(p); break;
                     }
                     t.BorderBrush = Brushes.Gray;
-                    TipWarn = (int)TipMods.TipNormal;
+                    _tipWarn = (int)TipMods.TipNormal;
                     TipShowEnd();
                 }
                 else
@@ -1388,36 +1415,36 @@ namespace UZIP2
         private void BSetPWOk_Click(object sender, RoutedEventArgs e)
         {
             // 关闭密码管理窗口
-            BSetPWCloseHelp();
+            BSetPwCloseHelp();
             // 备份密码文件
             USetting.BackConfigPage();
             USetting.BackConfigNote();
             // 清空密码库并储存新密码，注意 超量的密码将被抛弃
-            USetting.PWPaper.ClearPassword();
-            USetting.PWPaper.AddPassword(Password.StringToList(BPWPageEditText.Text));
+            USetting.PwPaper.ClearPassword();
+            USetting.PwPaper.AddPassword(Password.StringToList(BPWPageEditText.Text));
             // 修正密码纸数量
-            BPasswordPatse.Content = "密码纸(" + USetting.PWPaper.Count + ")";
+            BPasswordPatse.Content = "密码纸(" + USetting.PwPaper.Count + ")";
             // 清空密码库并储存新密码，注意 超量的密码将被抛弃
-            List<string> li_b= new List<string>();
-            li_b = Password.StringToList(BPWNoteEditText.Text);
+            List<string> liB= new List<string>();
+            liB = Password.StringToList(BPWNoteEditText.Text);
             // 检查密码是否超出上限
-            if (USetting.PWNote.CheckPassword(li_b)){
-                MessageBox.Show("密码本上限" + Password.PWMAX + "个\n超出上限不会保存");
+            if (USetting.PwNote.CheckPassword(liB)){
+                MessageBox.Show("密码本上限" + Password.Pwmax + "个\n超出上限不会保存");
             }
-            USetting.PWNote.ClearPassword();
-            USetting.PWNote.AddPassword(li_b);
+            USetting.PwNote.ClearPassword();
+            USetting.PwNote.AddPassword(liB);
             // 储存废纸篓
-            USetting.PWRecycle = Password.StringToList(BPWRecycleEditText.Text);
+            USetting.PwRecycle = Password.StringToList(BPWRecycleEditText.Text);
             ChangeBackground("n");
             //TipShow("所有密码已保存");
         }
 
         private void BSetPWCancel_Click(object sender, RoutedEventArgs e)
         {
-            BSetPWCloseHelp();
+            BSetPwCloseHelp();
             ChangeBackground("n");
         }
-        private void BSetPWCloseHelp()
+        private void BSetPwCloseHelp()
         {
             WPassword.Visibility = Visibility.Hidden;
             UBoard.BeginAnimation(Border.WidthProperty, new DoubleAnimation(500, 250, TimeSpan.FromSeconds(.2)));
@@ -1437,12 +1464,12 @@ namespace UZIP2
 
         private void BPWNoteEditText_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("常用密码，上限"+ Password.PWMAX + "个\n储存的密码不会被删除\n超出上限不会保存");
+            TipShow("常用密码，上限"+ Password.Pwmax + "个\n储存的密码不会被删除\n超出上限不会保存");
         }
 
         private void BPWPageEditText_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("一次性密码，上限"+ Password.PWMAX + "个\n密码被解压使用后会将删除\n超出上限不会保留");
+            TipShow("一次性密码，上限"+ Password.Pwmax + "个\n密码被解压使用后会将删除\n超出上限不会保留");
         }
 
         private void BPWRecycleEditText_MouseEnter(object sender, MouseEventArgs e)
@@ -1591,10 +1618,10 @@ namespace UZIP2
         }
 
         // 用于修改提示信息并且带取消提示的委托的实现
-        string TempTip = null;
+        string _tempTip = null;
         private void UMessageTipCancel(string m, TipMods t)
         {
-            TempTip = m;
+            _tempTip = m;
             TipShow(m + TipCancel, t);
         }
         // 正常的更新提示信息委托的实现
@@ -1605,36 +1632,36 @@ namespace UZIP2
         // 用于更新提示信息的取消信息
         private void UMessageTipCancelUpdata()
         {
-            UMessageTipCancel(TempTip, TipMods.FixGray);
+            UMessageTipCancel(_tempTip, TipMods.FixGray);
         }
         // 用于输出debug窗口委托的实现
         private void UMessageDebugWindow(string m)
         {
-            DBWin.message = m;
-            DBWin.Show();
+            _dbWin.Message = m;
+            _dbWin.Show();
         }
         // 用于更正 密码纸按钮的实现
         private void UMessagePaperNum()
         {
-            BPasswordPatse.Content = "密码纸(" + USetting.PWPaper.Count + ")";
+            BPasswordPatse.Content = "密码纸(" + USetting.PwPaper.Count + ")";
         }
         // 用于显示结果窗口的实现
         private void UMessageResultWindow(List<string> ls, List<string> lf, bool isExtract)
         {
-            ResultWindow RWin = new ResultWindow();
-            RWin.Left = this.Left;
-            RWin.Top = this.Top + 25;
-            RWin.Show();
+            ResultWindow rWin = new ResultWindow();
+            rWin.Left = this.Left;
+            rWin.Top = this.Top + 25;
+            rWin.Show();
 
             if (isExtract)
-                RWin.OutExtractResult(ls, lf);
+                rWin.OutExtractResult(ls, lf);
             else
             {
                 // 成功列表有s 则启动单文件压缩的，失败列表有f 就启动单文件压缩的，
-                if (ls != null && ls.Count > 0 && ls[0] == "s") RWin.OutCompressAloneResult(true);
-                else if (lf != null && lf.Count > 0 && lf[0] == "f") RWin.OutCompressAloneResult(false);
+                if (ls != null && ls.Count > 0 && ls[0] == "s") rWin.OutCompressAloneResult(true);
+                else if (lf != null && lf.Count > 0 && lf[0] == "f") rWin.OutCompressAloneResult(false);
                 // 以上都不是 就琼那个多文件压缩的
-                else RWin.OutCompressResult(ls, lf);
+                else rWin.OutCompressResult(ls, lf);
             }
         }
 
@@ -1720,12 +1747,12 @@ namespace UZIP2
         // 解压选择窗口 弹出
         private bool ShowExtractSelectWindow()
         {
-            SelectOut UEWin = new SelectOut();
-            UEWin.Top = this.Top + 25;
-            UEWin.Left = this.Left;
-            UEWin.ShowDialog();
+            SelectOut ueWin = new SelectOut();
+            ueWin.Top = this.Top + 25;
+            ueWin.Left = this.Left;
+            ueWin.ShowDialog();
             // 窗口被取消，结束并返回，
-            if (UEWin.SelectPath == null) return false;
+            if (ueWin.SelectPath == null) return false;
             // 否则，选择路径被导入 usetting.lastoutpath，选择路径成功
             return true;
         }
@@ -1733,12 +1760,12 @@ namespace UZIP2
         // 压缩选择窗口 弹出
         private bool ShowCompressSelectWindow()
         {
-            SelectOut2 UCWin = new SelectOut2();
-            UCWin.Top = this.Top + 25;
-            UCWin.Left = this.Left;
-            UCWin.ShowDialog();
+            SelectOut2 ucWin = new SelectOut2();
+            ucWin.Top = this.Top + 25;
+            ucWin.Left = this.Left;
+            ucWin.ShowDialog();
             // 窗口被取消，结束并返回，
-            if (UCWin.SelectPath == null) return false;
+            if (ucWin.SelectPath == null) return false;
             // 否则，选择路径被导入 usetting.lastoutpath，选择路径成功
             return true;
         }
@@ -1775,26 +1802,26 @@ namespace UZIP2
         private void ExtractProcessAsync()
         {
             // 成功列表
-            List<string> SuccessList = new List<string>();
+            List<string> successList = new List<string>();
             // 失败列表
-            List<string> FailureList = new List<string>();
+            List<string> failureList = new List<string>();
             // 需要再次解压的压缩包列表
-            List<string> ExtractAgainList = new List<string>();
+            List<string> extractAgainList = new List<string>();
             // 密码纸已用列表
-            List<string> PWPSuccessList = new List<string>();
+            List<string> pwpSuccessList = new List<string>();
             // 分卷文件列表
-            List<string> VolumesList = new List<string>();
+            List<string> volumesList = new List<string>();
             // 是否使用文件过滤
-            bool FilterFile = false;
-            List<string> FilterList = null;
+            bool filterFile = false;
+            List<string> filterList = null;
             if (USetting.ExtractFilterArray != null && USetting.ExtractFilterArray.Length > 0)
             {
-                FilterFile = true;
+                filterFile = true;
             }
             Task task = Task.Run(() =>
             {
                 // 创建debug窗口
-                UCmd Cmd = new UCmd(true);
+                UCmd cmd = new UCmd(true);
                 // 用于接收解压/测试结果字符串
                 string uMessage = null;
                 // 用于储存正确的密码
@@ -1814,7 +1841,7 @@ namespace UZIP2
                 // 用于智能解压，读取子目录信息
                 DirectoryInfo di = null;
                 // 从文件名提取的密码
-                string NamePassword = null;
+                string namePassword = null;
                 // 标识，用于标识文件是否曾被（分卷）解压过
                 bool vhas = false;
                 // 多文件操作 解压
@@ -1827,30 +1854,31 @@ namespace UZIP2
                     string f = fi;
                     // 计数器归零
                     uMessage = null; uPassword = null; uIsPaper = false; uOk = false;
-                    FilterList = null; NamePassword = null; uVolumes = null; vhas = false;
+                    filterList = null; namePassword = null; uVolumes = null; vhas = false;
                     // 文件输出目录 临时
-                    string FOutTemp = UCmdPathHelp.UExtractPath(f);
+                    string fOutTemp = UCmdPathHelp.UExtractPath(f);
                     // 文件输出目录 真
-                    string FOut = UCmdPathHelp.UExtractPath();
+                    string fOut = UCmdPathHelp.UExtractPath();
                     // 提取文件名
-                    string FName = System.IO.Path.GetFileNameWithoutExtension(f);
+                    string fName = System.IO.Path.GetFileNameWithoutExtension(f);
 
                     str = "正在解压（" + ++fn + "/" + fs + "）\n";
                     if (!USetting.IsCmdMode)
                     {
                         this.Dispatcher.Invoke(new UMessage(UMessageTipCancel), str + "检查压缩档案...", TipMods.FixGray);
                     }
+
                     // 检查是否为分卷,返回主分卷
                     uVolumes = new VolumesFile(f);
 
                     // 检测文件是 否不可解压，且不使用解压未知格式，且不是分卷，直接跳过
                     if (!UTool.CanExtract(f) && !USetting.ExtractUnknow && !uVolumes.IsVolumes())
                     {
-                        FailureList.Add(f);
+                        failureList.Add(f);
                         // 删除临时文件夹
-                        if (Directory.Exists(FOutTemp))
+                        if (Directory.Exists(fOutTemp))
                         {
-                            Directory.Delete(FOutTemp);
+                            Directory.Delete(fOutTemp);
                         }
                         continue;
                     }
@@ -1860,9 +1888,9 @@ namespace UZIP2
                         // 成功解压列表
                         if (!vhas)
                         {
-                            for (int i = 0; i < SuccessList.Count; i++)
+                            for (int i = 0; i < successList.Count; i++)
                             {
-                                if (SuccessList[i] == f)
+                                if (successList[i] == f)
                                 {
                                     vhas = true; break;
                                 }
@@ -1871,9 +1899,9 @@ namespace UZIP2
                         // 检查失败列表
                         if (!vhas)
                         {
-                            for (int i = 0; i < FailureList.Count; i++)
+                            for (int i = 0; i < failureList.Count; i++)
                             {
-                                if (FailureList[i] == f)
+                                if (failureList[i] == f)
                                 {
                                     vhas = true; break;
                                 }
@@ -1883,9 +1911,9 @@ namespace UZIP2
                         if (vhas)
                         {
                             // 如果在分卷列表中找到，跳过
-                            if (Directory.Exists(FOutTemp))
+                            if (Directory.Exists(fOutTemp))
                             {
-                                Directory.Delete(FOutTemp);
+                                Directory.Delete(fOutTemp);
                             }
                             continue;
                         }
@@ -1894,13 +1922,13 @@ namespace UZIP2
                     // 检查卷，如果是分卷，检测是否被作为分卷解压
                     if (uVolumes.IsVolumes())
                     {
-                        string MainVolumes = uVolumes.GetMainVolumes();
+                        string mainVolumes = uVolumes.GetMainVolumes();
                         // 成功解压列表
                         if (!vhas)
                         {
-                            for (int i = 0; i < SuccessList.Count; i++)
+                            for (int i = 0; i < successList.Count; i++)
                             {
-                                if (SuccessList[i] == MainVolumes)
+                                if (successList[i] == mainVolumes)
                                 {
                                     vhas = true; break;
                                 }
@@ -1909,9 +1937,9 @@ namespace UZIP2
                         // 检查失败列表
                         if (!vhas)
                         {
-                            for (int i = 0; i < FailureList.Count; i++)
+                            for (int i = 0; i < failureList.Count; i++)
                             {
-                                if (FailureList[i] == MainVolumes)
+                                if (failureList[i] == mainVolumes)
                                 {
                                     vhas = true; break;
                                 }
@@ -1921,14 +1949,14 @@ namespace UZIP2
                         if (vhas)
                         {
                             // 如果在分卷列表中找到，跳过
-                            if (Directory.Exists(FOutTemp))
+                            if (Directory.Exists(fOutTemp))
                             {
-                                Directory.Delete(FOutTemp);
+                                Directory.Delete(fOutTemp);
                             }
                             continue;
                         }
                         // 标识检查通过，为被解压，且为分卷，则使用主卷替换
-                        if (MainVolumes != null) f = MainVolumes;
+                        if (mainVolumes != null) f = mainVolumes;
                     }
 
                     //MessageBox.Show(uVolumes.gogo());
@@ -1936,12 +1964,11 @@ namespace UZIP2
                     //return;
 
                     // 测试无密码
-                    uMessage = Cmd.TestFile(f);
-                    if (UCmd.IsOK(uMessage))
+                    uMessage = cmd.TestFile(f);
+                    if (UCmd.IsOk(uMessage))
                     {
                         uOk = true;
                     }
-
 
                     // 通过其他方式提取密码(读取内置密码)，此段可直接删除。同时移除mypassword.cs
 
@@ -1952,12 +1979,12 @@ namespace UZIP2
                             this.Dispatcher.Invoke(new UMessage(UMessageTipCancel), str + "提取内置解压密码...", TipMods.FixGray);
                         }
                         Mypassword myps = new Mypassword();
-                        if (myps.myp != null)
+                        if (myps.Myp != null)
                         {
-                            foreach (string op in myps.myp)
+                            foreach (string op in myps.Myp)
                             {
-                                uMessage = Cmd.TestFile(f, op);
-                                if (UCmd.IsOK(uMessage))
+                                uMessage = cmd.TestFile(f, op);
+                                if (UCmd.IsOk(uMessage))
                                 {
                                     uPassword = op;
                                     uOk = true;
@@ -1967,35 +1994,33 @@ namespace UZIP2
 
                     }
 
-
                     // 尝试从文件名提取密码
-                    if (!uOk && USetting.NameToPassword && USetting.NameFilter != null
-                        && USetting.NameFilter != "" && !uVolumes.IsVolumes())
+                    if (!uOk && USetting.NameToPassword && !string.IsNullOrEmpty(USetting.NameFilter) && !uVolumes.IsVolumes())
                     {
                         if (!USetting.IsCmdMode)
                         {
                             this.Dispatcher.Invoke(new UMessage(UMessageTipCancel), str + "从文件名提取密码...", TipMods.FixGray);
                         }
-                        NamePassword = UTool.SplitString(FName, USetting.NameFilter);
+                        namePassword = UTool.SplitString(fName, USetting.NameFilter);
                         // 分卷则使用其他方式
                         //NamePassword = UTool.SplitString(uVolumes.FileName, USetting.NameFilter);
-                        if (NamePassword != null)
+                        if (namePassword != null)
                         {
-                            uMessage = Cmd.TestFile(f, NamePassword);
-                            if (UCmd.IsOK(uMessage))
+                            uMessage = cmd.TestFile(f, namePassword);
+                            if (UCmd.IsOk(uMessage))
                             {
-                                uPassword = NamePassword;
+                                uPassword = namePassword;
                                 // 提纯文件名
-                                string rep = USetting.NameFilter + NamePassword + USetting.NameFilter;
-                                string fname2 = FName.Replace(rep, "");
-                                if (FName == fname2)
+                                string rep = USetting.NameFilter + namePassword + USetting.NameFilter;
+                                string fname2 = fName.Replace(rep, "");
+                                if (fName == fname2)
                                 {
-                                    rep = USetting.NameFilter + NamePassword;
-                                    fname2 = FName.Replace(rep, "");
+                                    rep = USetting.NameFilter + namePassword;
+                                    fname2 = fName.Replace(rep, "");
                                 }
-                                if (FName != fname2)
+                                if (fName != fname2)
                                 {
-                                    FName = fname2;
+                                    fName = fname2;
                                 }
                                 uOk = true;
                             }
@@ -2011,7 +2036,7 @@ namespace UZIP2
                     // 在密码本中查找密码
                     if (!uOk)
                     {
-                        uPassword = USetting.PWNote.CmdTestPassword(Cmd, f);
+                        uPassword = USetting.PwNote.CmdTestPassword(cmd, f);
                         if (uPassword != null)
                         {
                             uOk = true;
@@ -2021,7 +2046,7 @@ namespace UZIP2
                     // 在密码纸中查找密码
                     if (!uOk)
                     {
-                        uPassword = USetting.PWPaper.CmdTestPassword(Cmd, f);
+                        uPassword = USetting.PwPaper.CmdTestPassword(cmd, f);
                         if (uPassword != null)
                         {
                             uOk = true;
@@ -2033,11 +2058,11 @@ namespace UZIP2
                     if (!uOk)
                     {
                         //MessageBox.Show("没有找到密码");
-                        FailureList.Add(f);
+                        failureList.Add(f);
                         // 删除临时文件夹
-                        if (Directory.Exists(FOutTemp))
+                        if (Directory.Exists(fOutTemp))
                         {
-                            Directory.Delete(FOutTemp);
+                            Directory.Delete(fOutTemp);
                         }
                         continue;
                     }
@@ -2047,7 +2072,7 @@ namespace UZIP2
                     }
 
                     // 开始解压 // 解压新临时文件夹以实现特殊功能
-                    uMessage = Cmd.ExtractFileNewForder(f, FOutTemp, uPassword);
+                    uMessage = cmd.ExtractFileNewForder(f, fOutTemp, uPassword);
 
                     // Debug模式显示结果
                     if (!USetting.IsCmdMode && USetting.DebugMode)
@@ -2055,18 +2080,18 @@ namespace UZIP2
                         this.Dispatcher.Invoke(new UMessageBug(UMessageDebugWindow), uMessage);
                     }
 
-                    // 查看解压结果,处理后事
-                    if (UCmd.IsOK(uMessage))
+                    // 检测解压结果,处理后事
+                    if (UCmd.IsOk(uMessage))
                     {
-                        SuccessList.Add(f);
+                        successList.Add(f);
                         // 删除密码纸
                         if (uIsPaper)
                         {
                             // 将密码纸已用密码加入废纸篓
-                            if (USetting.PWRecycle == null) USetting.PWRecycle = new List<string>();
-                            USetting.PWRecycle.Add(uPassword);
+                            if (USetting.PwRecycle == null) USetting.PwRecycle = new List<string>();
+                            USetting.PwRecycle.Add(uPassword);
                             // 删除密码纸已用密码
-                            USetting.PWPaper.DeletePassword(uPassword);
+                            USetting.PwPaper.DeletePassword(uPassword);
                             if (!USetting.IsCmdMode)
                             {
                                 // 修正密码纸计数
@@ -2077,13 +2102,13 @@ namespace UZIP2
                         //if (uIsPaper) PWPSuccessList.Add(uPassword);
 
                         // 处理文件过滤，删除过滤的文件
-                        if (FilterFile)
+                        if (filterFile)
                         {
                             foreach (string filter in USetting.ExtractFilterArray)
                             {
-                                FilterList = UTool.FindFile(FOutTemp, filter);
+                                filterList = UTool.FindFile(fOutTemp, filter);
                                 // 删除文件
-                                foreach (string ff in FilterList)
+                                foreach (string ff in filterList)
                                 {
                                     File.Delete(ff);
                                 }
@@ -2091,13 +2116,13 @@ namespace UZIP2
                         }
 
                         // 读取临时目录信息
-                        di = new DirectoryInfo(FOutTemp);
+                        di = new DirectoryInfo(fOutTemp);
 
                         foreach (var fileInfo in di.GetFiles("*", SearchOption.TopDirectoryOnly))
                         {
                             if (UTool.CanExtract(fileInfo.FullName))
                             {
-                                ExtractAgainList.Add(System.IO.Path.Combine(FOut, fileInfo.Name));
+                                extractAgainList.Add(System.IO.Path.Combine(fOut, fileInfo.Name));
                             }
                         }
 
@@ -2110,15 +2135,15 @@ namespace UZIP2
                             // 读取根目录内文件或文件夹数量是否为1，为1时，移动到解压根目录
                             if (di.GetDirectories().Length + di.GetFiles().Length <= 1 && !USetting.CreateNameFolder)
                             {
-                                UTool.MoveFolder(FOutTemp, FOut, USetting.ExtractCoverMode);
+                                UTool.MoveFolder(fOutTemp, fOut, USetting.ExtractCoverMode);
                                 di.Delete(true);
                             }
                             // 根目录有多个文件，为防止混乱，创建压缩文件同名文件夹
                             else
                             {
                                 // 如果同名文件夹已存在，更改一个新名字
-                                string newpath = System.IO.Path.GetDirectoryName(FOut)
-                                    + "\\" + FName;
+                                string newpath = System.IO.Path.GetDirectoryName(fOut)
+                                    + "\\" + fName;
                                 string newpath2 = newpath + "\\";
                                 int newpathnum = 1;
                                 while (Directory.Exists(newpath2))
@@ -2128,7 +2153,7 @@ namespace UZIP2
                                 }
                                 Directory.CreateDirectory(newpath2);
 
-                                UTool.MoveFolder(FOutTemp, newpath2);
+                                UTool.MoveFolder(fOutTemp, newpath2);
                                 try
                                 {
                                     di.Delete(true);
@@ -2143,7 +2168,7 @@ namespace UZIP2
                         else
                         {
                             // 不处理多文件，则直接移动到解压输出目录
-                            UTool.MoveFolder(FOutTemp, FOut, USetting.ExtractCoverMode);
+                            UTool.MoveFolder(fOutTemp, fOut, USetting.ExtractCoverMode);
                             //MessageBox.Show(di.ToString());
                             try
                             {
@@ -2178,48 +2203,24 @@ namespace UZIP2
                     }
                     else
                     {
-                        FailureList.Add(f);
+                        failureList.Add(f);
                     }
                     // 处理后事
                 }
-                /*
-                // 检查是否使用了密码纸，加入废纸篓
-                if(PWPSuccessList.Count > 0)
-                {
-                    // 将密码纸已用密码加入废纸篓
-                    if (USetting.PWRecycle == null)
-                    {
-                        // 有时候会莫名其妙为空引用
-                        USetting.PWRecycle = PWPSuccessList;
-                    }
-                    else
-                    {
-                        foreach (string pw in PWPSuccessList)
-                        {
-                            USetting.PWRecycle.Add(pw);
-                        }
-                    }
-
-                    // 删除密码纸已用密码
-                    USetting.PWPaper.DeletePassword(PWPSuccessList);
-                }
-                // 修正密码纸计数
-                this.Dispatcher.Invoke(new UMessagePaper(UMessagePaperNum));
-                */
 
                 // 恢复软件状态，恢复提示状态
                 USetting.RunState = RunStatus.Normal;
                 TipWarnToNormal();
                 // 整理成功失败数据
-                int fl = FailureList.Count;
-                int sl = SuccessList.Count;
+                int fl = failureList.Count;
+                int sl = successList.Count;
                 if (!USetting.IsCmdMode)
                 {
                     // 使用结果窗 则只在结果窗显示结果
                     if (USetting.ResultWindow)
                     {
                         this.Dispatcher.Invoke(new UMessage(UMessageTip), "拖拽一个压缩档案到这里", TipMods.TipNormal);
-                        this.Dispatcher.Invoke(new UMessageResult(UMessageResultWindow), SuccessList, FailureList, true);
+                        this.Dispatcher.Invoke(new UMessageResult(UMessageResultWindow), successList, failureList, true);
 
                     }
                     // 不使用结果窗，在提示面板显示结果
@@ -2237,7 +2238,7 @@ namespace UZIP2
                 // 复位中断数据
                 USetting.UCancel = false;
 
-                var list = ExtractAgainList.Distinct().Where(p => File.Exists(p)).ToArray();
+                var list = extractAgainList.Distinct().Where(p => File.Exists(p)).ToArray();
                 if (list.Length > 0)
                 {
                     USetting.FileList = list;
@@ -2255,34 +2256,34 @@ namespace UZIP2
         private void CompressProcessAsync(bool alone = false)
         {
             // 成功列表
-            List<string> SuccessList = new List<string>();
+            List<string> successList = new List<string>();
             // 失败列表
-            List<string> FailureList = new List<string>();
+            List<string> failureList = new List<string>();
             // 是否使用文件过滤
-            string[] FilterFile = null;
+            string[] filterFile = null;
             if (USetting.CompressFilterArray != null && USetting.CompressFilterArray.Length > 0)
             {
-                FilterFile = USetting.CompressFilterArray;
+                filterFile = USetting.CompressFilterArray;
             }
 
             Task t = Task.Run(() =>
             {
                 // 创建CMD
-                UCmd Cmd = new UCmd(false);
+                UCmd cmd = new UCmd(false);
                 // 储存压缩结果
-                CompressResultToTxt RToTxt = new CompressResultToTxt(USetting.CompressLog);
+                CompressResultToTxt rToTxt = new CompressResultToTxt(USetting.CompressLog);
                 // 用于接收解压/测试结果字符串
                 string uMessage = null;
                 // 用于储存压缩的密码
                 string uPassword = null;
                 // 0 不使用随机密码，8，16，32位随机密码
-                int RandomPassword = 0;
+                int randomPassword = 0;
                 switch ((SetPasswords)USetting.PasswordMode)
                 {
                     case SetPasswords.No: break;
-                    case SetPasswords.Random8: RandomPassword = 8; break;
-                    case SetPasswords.Random16: RandomPassword = 16; break;
-                    case SetPasswords.Random32: RandomPassword = 32; break;
+                    case SetPasswords.Random8: randomPassword = 8; break;
+                    case SetPasswords.Random16: randomPassword = 16; break;
+                    case SetPasswords.Random32: randomPassword = 32; break;
                     case SetPasswords.Customize1: uPassword = USetting.CustomizePassword1; break;
                     case SetPasswords.Customize2: uPassword = USetting.CustomizePassword2; break;
                     case SetPasswords.Customize3: uPassword = USetting.CustomizePassword3; break;
@@ -2293,36 +2294,35 @@ namespace UZIP2
                 // 输出文本
                 string str = null;
                 // 密码标识，用于将密码写入文件名
-                string PWSign = null;
+                string pwSign = null;
                 // 是否将密码写入文件名
                 if (USetting.PasswordToName)
                 {
-                    PWSign = USetting.NameFilter2;
+                    pwSign = USetting.NameFilter2;
                     if (USetting.NameFilter2 == "" || USetting.NameFilter2 == null)
-                        PWSign = " ";
+                        pwSign = " ";
                 }
 
-
-                // 单文件操作 压缩、、 压缩为一个文件
+                // 单文件操作 压缩为一个文件
                 if (alone)
                 {
                     // 如使用随机密码则生成随机密码
-                    if (RandomPassword != 0) uPassword = UTool.GetRandomString(RandomPassword);
+                    if (randomPassword != 0) uPassword = UTool.GetRandomString(randomPassword);
                     // 输出提示文本
                     str = "正在压缩（" + ++fn + "/" + fs + "）\n";
                     this.Dispatcher.Invoke(new UMessage(UMessageTipCancel), str + "创建压缩档案...", TipMods.FixGray);
 
                     // 开始压缩
-                    uMessage = Cmd.CompressFile(USetting.FileList, uPassword, FilterFile, USetting.HideZipContent, PWSign);
+                    uMessage = cmd.CompressFile(USetting.FileList, uPassword, filterFile, USetting.HideZipContent, pwSign);
                     // Debug模式显示
                     if (USetting.DebugMode)
                     {
                         this.Dispatcher.Invoke(new UMessageBug(UMessageDebugWindow), uMessage);
                     }
                     // 查看压缩结果,处理后事
-                    if (UCmd.IsOK(uMessage))
+                    if (UCmd.IsOk(uMessage))
                     {
-                        SuccessList.Add("s");
+                        successList.Add("s");
                         // 删除原文件
                         if (USetting.DeleteCompressFinish)
                         {
@@ -2337,12 +2337,12 @@ namespace UZIP2
                             }
                         }
                         // 写入日志
-                        RToTxt.Write(Cmd.GetOutFilePath(), uPassword);
-                        RToTxt.Close();
+                        rToTxt.Write(cmd.GetOutFilePath(), uPassword);
+                        rToTxt.Close();
                     }
                     else
                     {
-                        FailureList.Add("f");
+                        failureList.Add("f");
                     }
                 }
                 // 多文件操作 压缩
@@ -2356,21 +2356,21 @@ namespace UZIP2
                         // 计数器归零
                         uMessage = null;
                         // 如使用随机密码则生成随机密码
-                        if (RandomPassword != 0) uPassword = UTool.GetRandomString(RandomPassword);
+                        if (randomPassword != 0) uPassword = UTool.GetRandomString(randomPassword);
                         // 输出提示文本
                         str = "正在压缩（" + ++fn + "/" + fs + "）\n";
                         this.Dispatcher.Invoke(new UMessage(UMessageTipCancel), str + "创建压缩档案...", TipMods.FixGray);
                         // 开始压缩
-                        uMessage = Cmd.CompressFile(f, uPassword, FilterFile, USetting.HideZipContent, PWSign);
+                        uMessage = cmd.CompressFile(f, uPassword, filterFile, USetting.HideZipContent, pwSign);
                         // Debug模式显示
                         if (USetting.DebugMode)
                         {
                             this.Dispatcher.Invoke(new UMessageBug(UMessageDebugWindow), uMessage);
                         }
                         // 查看压缩结果,处理后事
-                        if (UCmd.IsOK(uMessage))
+                        if (UCmd.IsOk(uMessage))
                         {
-                            SuccessList.Add(f);
+                            successList.Add(f);
                             // 删除原文件
                             if (USetting.DeleteCompressFinish)
                             {
@@ -2380,15 +2380,15 @@ namespace UZIP2
                                     UTool.DeleteFile(f, USetting.DeleteToRecycle);
                             }
                             // 写入日志
-                            RToTxt.Write(Cmd.GetOutFilePath(), uPassword);
+                            rToTxt.Write(cmd.GetOutFilePath(), uPassword);
                         }
                         else
                         {
-                            FailureList.Add(f);
+                            failureList.Add(f);
                         }
 
                     }
-                    RToTxt.Close();
+                    rToTxt.Close();
                 }
                 // 恢复软件状态，恢复提示状态
                 USetting.RunState = RunStatus.Normal;
@@ -2398,17 +2398,17 @@ namespace UZIP2
                 if (USetting.ResultWindow)
                 {
                     this.Dispatcher.Invoke(new UMessage(UMessageTip), "拖拽一个压缩档案到这里", TipMods.TipNormal);
-                    this.Dispatcher.Invoke(new UMessageResult(UMessageResultWindow), SuccessList, FailureList, false);
+                    this.Dispatcher.Invoke(new UMessageResult(UMessageResultWindow), successList, failureList, false);
                 }
                 else
                 {
-                    if (FailureList.Count != 0)
-                        if (FailureList[0] == "f")
+                    if (failureList.Count != 0)
+                        if (failureList[0] == "f")
                             this.Dispatcher.Invoke(new UMessage(UMessageTip), "压缩失败\n请检查文件是否被占用", TipMods.WarnRed);
                         else
-                            this.Dispatcher.Invoke(new UMessage(UMessageTip), "压缩已完成,其中 " + FailureList.Count + " 个失败", TipMods.WarnRed);
+                            this.Dispatcher.Invoke(new UMessage(UMessageTip), "压缩已完成,其中 " + failureList.Count + " 个失败", TipMods.WarnRed);
                     else
-                        if (SuccessList[0] == "s")
+                        if (successList[0] == "s")
                         this.Dispatcher.Invoke(new UMessage(UMessageTip), "压缩完成", TipMods.WarnGreen);
                     else
                         this.Dispatcher.Invoke(new UMessage(UMessageTip), "压缩全部完成", TipMods.WarnGreen);
@@ -2431,14 +2431,14 @@ namespace UZIP2
 
 
         // 定义热键
-        UHotKey UKPatse;
+        UHotKey _ukPatse;
 
         // 覆写以加入快捷键
         protected override void OnSourceInitialized(EventArgs e)
         {
             base.OnSourceInitialized(e);
 
-            UKPatse = new UHotKey(this);
+            _ukPatse = new UHotKey(this);
             //UKPatse.SetHotKey(UKey.Key_F5, true);
             //UKPatse.Register();
             // 设置热键
@@ -2460,9 +2460,9 @@ namespace UZIP2
                     Enum.GetName(typeof(UKey), USetting.HotKeyKey).Remove(0, 4);
                 if (USetting.UseHotKey)
                 {
-                    UKPatse.SetHotKey((UKey)USetting.HotKeyKey, USetting.HotKeyAlt,
+                    _ukPatse.SetHotKey((UKey)USetting.HotKeyKey, USetting.HotKeyAlt,
                         USetting.HotKeyShift, USetting.HotKeyCtrl);
-                    UKPatse.Register();
+                    _ukPatse.Register();
                 };
 
             }
@@ -2470,27 +2470,14 @@ namespace UZIP2
         // 去掉注册热键
         public void UnSetPastHotKey()
         {
-            UKPatse.Unregister();
+            _ukPatse.Unregister();
         }
-
-
 
         // 用于获取鼠标所在窗口句柄
         [DllImport("user32.dll")]
-        internal static extern IntPtr WindowFromPoint(System.Drawing.Point Point);
+        internal static extern IntPtr WindowFromPoint(System.Drawing.Point point);
         [DllImport("user32.dll")]
         internal static extern bool GetCursorPos(out System.Drawing.Point lpPoint);
-        private IntPtr GetCursorWindow()
-        {
-            System.Drawing.Point p;
-            GetCursorPos(out p);//获取鼠标坐标
-                                //InputHitTest(p);
-
-            return WindowFromPoint(p);
-            //WindowFromPoint(p);
-
-        }
-
 
         //设置此窗体为活动窗体
         [DllImport("user32.dll", EntryPoint = "SetForegroundWindow")]
@@ -2499,7 +2486,7 @@ namespace UZIP2
         // 热键处理程序
         IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handle)
         {
-            if (wParam.ToInt32() == UKPatse.ID)
+            if (wParam.ToInt32() == _ukPatse.Id)
             {
                 // 全局快捷键要执行的命令
                 // 读取剪切板的内容
@@ -2535,6 +2522,7 @@ namespace UZIP2
             MinWindow();
         }
 
+        // 缩小窗口
         void MinWindow()
         {
             Thread.Sleep(200);
@@ -2546,18 +2534,21 @@ namespace UZIP2
             }
         }
 
+        // 鼠标移入时恢复提示
         private void BTip_MouseEnter(object sender, MouseEventArgs e)
         {
             if (USetting.RunState != RunStatus.Normal) return;
-            if (TipWarn == (int)TipMods.WarmGray) TipWarn = (int)TipMods.TipNormal;
+            if (_tipWarn == (int)TipMods.WarmGray) _tipWarn = (int)TipMods.TipNormal;
             TipShowEnd();
         }
 
+        //  鼠标移入时显示提示
         private void BCreateNameFolder_MouseEnter(object sender, MouseEventArgs e)
         {
             TipShow("解压到压缩档案同名目录\n注意：本选项和自动创建文件夹互斥");
         }
 
+        // 创建同名目录
         private void BCreateNameFolder_Click(object sender, RoutedEventArgs e)
         {
             USetting.CreateNameFolder = (bool)BCreateNameFolder.IsChecked;
@@ -2568,16 +2559,19 @@ namespace UZIP2
             }
         }
 
+        //  隐藏压缩文件内容
         private void BHideZipContent_MouseEnter(object sender, MouseEventArgs e)
         {
             TipShow("隐藏加密压缩文件内的文件列表，\n解压前将无法看到其中包含的内容。\n（ 仅限7z格式 ）");
         }
 
+        // 隐藏压缩文件内容
         private void BHideZipContent_Click(object sender, RoutedEventArgs e)
         {
             USetting.HideZipContent = (bool)BHideZipContent.IsChecked;
         }
 
+        // 窗口加载时解压
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             if (USetting.IsCmdMode)

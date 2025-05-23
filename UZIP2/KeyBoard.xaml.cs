@@ -22,7 +22,7 @@ namespace UZIP2
 
     public partial class Window2 : Window
     {
-        List<ToggleButton> TBtns;
+        List<ToggleButton> _btns;
         //KBoard KB = new KBoard();
         public UInt32 KNormal = 0;
         public bool KShift = false;
@@ -33,7 +33,7 @@ namespace UZIP2
         public Window2()
         {
             InitializeComponent();
-            TBtns = GetChildObjects<ToggleButton>(WKB_A, typeof(ToggleButton));
+            _btns = GetChildObjects<ToggleButton>(WKB_A, typeof(ToggleButton));
             this.Topmost = USetting.WindowOnTop;
         }
 
@@ -49,7 +49,7 @@ namespace UZIP2
         }
 
         //检查设定是否正确，如正确显示保存按钮
-        public void IsOK()
+        public void IsOk()
         {
             if (KNormal != 0 && (KShift || KCtrl || KAlt))
             {
@@ -88,7 +88,7 @@ namespace UZIP2
             ToggleButton t = (ToggleButton)sender;
             if ((bool)t.IsChecked)
             {
-                foreach (ToggleButton tb in TBtns)
+                foreach (ToggleButton tb in _btns)
                 {
                     tb.IsChecked = false;
                 }
@@ -102,7 +102,7 @@ namespace UZIP2
             {
                 KNormal = 0;
             }
-            IsOK();
+            IsOk();
         }
 
         private void BC_LShift_Click(object sender, RoutedEventArgs e)
@@ -118,7 +118,7 @@ namespace UZIP2
             {
                 KShift = false;
             }
-            IsOK();
+            IsOk();
         }
 
         private void BC_RShift_Click(object sender, RoutedEventArgs e)
@@ -134,7 +134,7 @@ namespace UZIP2
             {
                 KShift = false;
             }
-            IsOK();
+            IsOk();
         }
 
         private void BC_LCtrl_Click(object sender, RoutedEventArgs e)
@@ -150,7 +150,7 @@ namespace UZIP2
             {
                 KCtrl = false;
             }
-            IsOK();
+            IsOk();
         }
 
         private void BC_RCtrl_Click(object sender, RoutedEventArgs e)
@@ -166,7 +166,7 @@ namespace UZIP2
             {
                 KCtrl = false;
             }
-            IsOK();
+            IsOk();
         }
 
         private void BC_LAlt_Click(object sender, RoutedEventArgs e)
@@ -182,7 +182,7 @@ namespace UZIP2
             {
                 KAlt = false;
             }
-            IsOK();
+            IsOk();
         }
 
         private void BC_RAlt_Click(object sender, RoutedEventArgs e)
@@ -198,7 +198,7 @@ namespace UZIP2
             {
                 KAlt = false;
             }
-            IsOK();
+            IsOk();
         }
 
         private void BC_Cap_Click(object sender, RoutedEventArgs e)
@@ -221,7 +221,7 @@ namespace UZIP2
             {
                 KCap = false;
             }
-            IsOK();
+            IsOk();
         }
 
 

@@ -173,14 +173,14 @@ namespace UZIP2
         {
             // 检查路径可用性，文本框检查过，不通过按钮不可用，所以这里省略
             // 路径补完，检查路径是否有\没有就加一个,把路径写输出参数
-            string Path = UTool.CompletionPath(TPath.Text);
+            string path = UTool.CompletionPath(TPath.Text);
 
             // 储存到最后储存的路径
-            USetting.LastExtractPath = Path;
+            USetting.LastExtractPath = path;
             // 储存当前列表框选项
             USetting.ExtractOutModePop = BSelectPath.SelectedIndex;
             // 储存当前路径，以备调用
-            SelectPath = Path;
+            SelectPath = path;
             // 关闭窗口
             this.Close();
         }

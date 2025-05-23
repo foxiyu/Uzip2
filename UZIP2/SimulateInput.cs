@@ -34,10 +34,10 @@ namespace UZIP2
 
         internal const int MouseeventfVirtualdesk = 0x4000;
 
-        internal const int SMXvirtualscreen = 76;
-        internal const int SMYvirtualscreen = 77;
-        internal const int SMCxvirtualscreen = 78;
-        internal const int SMCyvirtualscreen = 79;
+        internal const int SmXvirtualscreen = 76;
+        internal const int SmYvirtualscreen = 77;
+        internal const int SmCxvirtualscreen = 78;
+        internal const int SmCyvirtualscreen = 79;
 
         internal const int XButton1 = 0x0001;
         internal const int XButton2 = 0x0002;
@@ -48,23 +48,23 @@ namespace UZIP2
 
         // Various Win32 data structures
         [StructLayout(LayoutKind.Sequential)]
-        internal struct INPUT
+        internal struct Input
         {
             internal int type;
-            internal INPUTUNION union;
+            internal Inputunion union;
         };
 
         [StructLayout(LayoutKind.Explicit)]
-        internal struct INPUTUNION
+        internal struct Inputunion
         {
             [FieldOffset(0)]
-            internal MOUSEINPUT mouseInput;
+            internal Mouseinput mouseInput;
             [FieldOffset(0)]
-            internal KEYBDINPUT keyboardInput;
+            internal Keybdinput keyboardInput;
         };
 
         [StructLayout(LayoutKind.Sequential)]
-        internal struct MOUSEINPUT
+        internal struct Mouseinput
         {
             internal int dx;
             internal int dy;
@@ -75,7 +75,7 @@ namespace UZIP2
         };
 
         [StructLayout(LayoutKind.Sequential)]
-        internal struct KEYBDINPUT
+        internal struct Keybdinput
         {
             internal short wVk;
             internal short wScan;
@@ -108,7 +108,7 @@ namespace UZIP2
         internal static extern int MapVirtualKey(int nVirtKey, int nMapType);
 
         [DllImport("user32.dll", SetLastError = true)]
-        internal static extern int SendInput(int nInputs, ref INPUT mi, int cbSize);
+        internal static extern int SendInput(int nInputs, ref Input mi, int cbSize);
 
         [DllImport("user32.dll", CharSet = CharSet.Auto)]
         internal static extern short VkKeyScan(char ch);
@@ -281,7 +281,7 @@ namespace UZIP2
                 intflags |= NativeMethods.MouseeventfVirtualdesk;
             }
 
-            NativeMethods.INPUT mi = new NativeMethods.INPUT();
+            NativeMethods.Input mi = new NativeMethods.Input();
             mi.type = NativeMethods.InputMouse;
             mi.union.mouseInput.dx = x;
             mi.union.mouseInput.dy = y;
@@ -298,10 +298,10 @@ namespace UZIP2
 
         private static void NormalizeCoordinates(ref int x, ref int y)
         {
-            int vScreenWidth = NativeMethods.GetSystemMetrics(NativeMethods.SMCxvirtualscreen);
-            int vScreenHeight = NativeMethods.GetSystemMetrics(NativeMethods.SMCyvirtualscreen);
-            int vScreenLeft = NativeMethods.GetSystemMetrics(NativeMethods.SMXvirtualscreen);
-            int vScreenTop = NativeMethods.GetSystemMetrics(NativeMethods.SMYvirtualscreen);
+            int vScreenWidth = NativeMethods.GetSystemMetrics(NativeMethods.SmCxvirtualscreen);
+            int vScreenHeight = NativeMethods.GetSystemMetrics(NativeMethods.SmCyvirtualscreen);
+            int vScreenLeft = NativeMethods.GetSystemMetrics(NativeMethods.SmXvirtualscreen);
+            int vScreenTop = NativeMethods.GetSystemMetrics(NativeMethods.SmYvirtualscreen);
 
             // Absolute input requires that input is in 'normalized' coords - with the entire
             // desktop being (0,0)...(65536,65536). Need to convert input x,y coords to this
@@ -454,7 +454,7 @@ namespace UZIP2
             PermissionSet permissions = new PermissionSet(PermissionState.Unrestricted);
             permissions.Demand();
 
-            NativeMethods.INPUT ki = new NativeMethods.INPUT();
+            NativeMethods.Input ki = new NativeMethods.Input();
             ki.type = NativeMethods.InputKeyboard;
             ki.union.keyboardInput.wVk = (short)KeyInterop.VirtualKeyFromKey(key);
             ki.union.keyboardInput.wScan = (short)NativeMethods.MapVirtualKey(ki.union.keyboardInput.wVk, 0);

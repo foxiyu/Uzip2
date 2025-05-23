@@ -10,8 +10,8 @@ namespace UZIP2
     // 用于读写配置文件
     public class Config
     {
-        public Configuration configObject;
-        private bool isModified = false;
+        public Configuration ConfigObject;
+        private bool _isModified = false;
 
         /// <summary>
         /// 根据路径获取配置文件
@@ -22,15 +22,15 @@ namespace UZIP2
         {
             ExeConfigurationFileMap fileMap = new ExeConfigurationFileMap();
             fileMap.ExeConfigFilename = configPath;
-            this.configObject = ConfigurationManager.OpenMappedExeConfiguration(fileMap, ConfigurationUserLevel.None);
+            this.ConfigObject = ConfigurationManager.OpenMappedExeConfiguration(fileMap, ConfigurationUserLevel.None);
         }
 
         public string GetConfig(string key)
         {
             string val = string.Empty;
 
-            if (this.configObject.AppSettings.Settings.AllKeys.Contains(key))
-                val = this.configObject.AppSettings.Settings[key].Value;
+            if (this.ConfigObject.AppSettings.Settings.AllKeys.Contains(key))
+                val = this.ConfigObject.AppSettings.Settings[key].Value;
 
             return val;
         }
@@ -42,8 +42,8 @@ namespace UZIP2
         public Dictionary<string, string> GetConfig()
         {
             Dictionary<string, string> dict = new Dictionary<string, string>();
-            foreach (string key in this.configObject.AppSettings.Settings.AllKeys)
-                dict.Add(key, this.configObject.AppSettings.Settings[key].Value);
+            foreach (string key in this.ConfigObject.AppSettings.Settings.AllKeys)
+                dict.Add(key, this.ConfigObject.AppSettings.Settings[key].Value);
 
             return dict;
         }
@@ -57,8 +57,8 @@ namespace UZIP2
         public string GetConfig(string key, string defaultValue)
         {
             string val = defaultValue;
-            if (this.configObject.AppSettings.Settings.AllKeys.Contains(key))
-                val = this.configObject.AppSettings.Settings[key].Value;
+            if (this.ConfigObject.AppSettings.Settings.AllKeys.Contains(key))
+                val = this.ConfigObject.AppSettings.Settings[key].Value;
 
             if (val == null)
                 val = defaultValue;
@@ -77,11 +77,11 @@ namespace UZIP2
             try
             {
                 //Configuration conf = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
-                if (!this.configObject.AppSettings.Settings.AllKeys.Contains(key))
-                    this.configObject.AppSettings.Settings.Add(key, value);
+                if (!this.ConfigObject.AppSettings.Settings.AllKeys.Contains(key))
+                    this.ConfigObject.AppSettings.Settings.Add(key, value);
                 else
-                    this.configObject.AppSettings.Settings[key].Value = value;
-                this.configObject.Save(ConfigurationSaveMode.Modified);
+                    this.ConfigObject.AppSettings.Settings[key].Value = value;
+                this.ConfigObject.Save(ConfigurationSaveMode.Modified);
 
                 ConfigurationManager.RefreshSection("appSettings");
 
@@ -102,12 +102,12 @@ namespace UZIP2
         {
             try
             {
-                if (!this.configObject.AppSettings.Settings.AllKeys.Contains(key))
-                    this.configObject.AppSettings.Settings.Add(key, value);
+                if (!this.ConfigObject.AppSettings.Settings.AllKeys.Contains(key))
+                    this.ConfigObject.AppSettings.Settings.Add(key, value);
                 else
-                    this.configObject.AppSettings.Settings[key].Value = value;
+                    this.ConfigObject.AppSettings.Settings[key].Value = value;
 
-                isModified = true;
+                _isModified = true;
 
                 return true;
             }
@@ -122,10 +122,10 @@ namespace UZIP2
         /// </summary>
         public void PassiveConfig()
         {
-            if (isModified)
+            if (_isModified)
             {
-                this.configObject.Save(ConfigurationSaveMode.Modified);
-                isModified = false;
+                this.ConfigObject.Save(ConfigurationSaveMode.Modified);
+                _isModified = false;
             }
         }
 
@@ -144,13 +144,13 @@ namespace UZIP2
                 //Configuration conf = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
                 foreach (string key in dict.Keys)
                 {
-                    if (!this.configObject.AppSettings.Settings.AllKeys.Contains(key))
-                        this.configObject.AppSettings.Settings.Add(key, dict[key]);
+                    if (!this.ConfigObject.AppSettings.Settings.AllKeys.Contains(key))
+                        this.ConfigObject.AppSettings.Settings.Add(key, dict[key]);
                     else
-                        this.configObject.AppSettings.Settings[key].Value = dict[key];
+                        this.ConfigObject.AppSettings.Settings[key].Value = dict[key];
                 }
 
-                this.configObject.Save(ConfigurationSaveMode.Modified);
+                this.ConfigObject.Save(ConfigurationSaveMode.Modified);
 
                 return true;
             }

@@ -58,7 +58,7 @@ namespace UZIP2
             }
         }
         // 用于输出压缩成果的程序，
-        public void OutCompressResult(List<string> LS, List<string> LF)
+        public void OutCompressResult(List<string> ls, List<string> lf)
         {
             OutPath = UCmdPathHelp.UCompressPath();
             string g = "-\n";
@@ -68,27 +68,27 @@ namespace UZIP2
 
             RichEdit.AddText("输出目录 " + OutPath + "\n");
             RichEdit.AddText(g);
-            RichEdit.AddText("文件总计 " + (LS.Count) + "个\n");
+            RichEdit.AddText("文件总计 " + (ls.Count) + "个\n");
             RichEdit.AddText(g);
-            if (LS.Count > 0) RichEdit.AddText("压缩成功 " + LS.Count + "个  ", Brushes.Green);
-            if (LF.Count > 0) RichEdit.AddText("压缩失败 " + LF.Count + "个\n", Brushes.Red);
+            if (ls.Count > 0) RichEdit.AddText("压缩成功 " + ls.Count + "个  ", Brushes.Green);
+            if (lf.Count > 0) RichEdit.AddText("压缩失败 " + lf.Count + "个\n", Brushes.Red);
             else RichEdit.AddText("\n");
             RichEdit.AddText(g);
 
-            if (LS.Count > 0)
+            if (ls.Count > 0)
             {
                 RichEdit.AddText("压缩成功的文件" + del, Brushes.Green);
                 // 成功列表输出
-                foreach (string f in LS)
+                foreach (string f in ls)
                 {
                     RichEdit.AddText("✔ " + Path.GetFileName(f) + "\n", Brushes.Green);
                 }
                 RichEdit.AddText(g);
             }
-            if (LF.Count > 0)
+            if (lf.Count > 0)
             {
                 RichEdit.AddText("压缩失败的文件\n", Brushes.Red);
-                foreach (string f in LF)
+                foreach (string f in lf)
                 {
                     RichEdit.AddText("✖ " + Path.GetFileName(f) + "\n", Brushes.Red);
                 }
@@ -96,7 +96,7 @@ namespace UZIP2
             }
         }
         // 用于输出压缩成果的程序(压为一个)
-        public void OutCompressAloneResult(bool isOK)
+        public void OutCompressAloneResult(bool isOk)
         {
             OutPath = UCmdPathHelp.UCompressPath();
             string g = "-\n";
@@ -105,14 +105,14 @@ namespace UZIP2
             RichEdit.AddText("文件目录 " + FilePath + "\n");
             RichEdit.AddText("输出目录 " + OutPath + "\n");
             RichEdit.AddText(g);
-            if (isOK)
+            if (isOk)
                 RichEdit.AddText("所有文件已成功压缩为一个档案\n ", Brushes.Green);
             else
                 RichEdit.AddText("压缩失败或可能有错误\n请检查文件是否被其他程序占用\n ", Brushes.Green);
         }
 
         // 用于输出解压成果的程序，
-        public void OutExtractResult(List<string> LS, List<string> LF)
+        public void OutExtractResult(List<string> ls, List<string> lf)
         {
             OutPath = UCmdPathHelp.UExtractPath();
             string g = "-\n";
@@ -123,29 +123,29 @@ namespace UZIP2
             RichEdit.AddText("输出目录 " + OutPath + "\n");
             RichEdit.AddText(g);
 
-            RichEdit.AddText("文件总计 " + (LS.Count + LF.Count) + "个\n");
-            if (LS.Count > 0) RichEdit.AddText("解压成功 " + LS.Count + "个  ", Brushes.Green);
-            if (LF.Count > 0) RichEdit.AddText("解压失败 " + LF.Count + "个\n", Brushes.Red);
+            RichEdit.AddText("文件总计 " + (ls.Count + lf.Count) + "个\n");
+            if (ls.Count > 0) RichEdit.AddText("解压成功 " + ls.Count + "个  ", Brushes.Green);
+            if (lf.Count > 0) RichEdit.AddText("解压失败 " + lf.Count + "个\n", Brushes.Red);
             else RichEdit.AddText("\n");
 
 
 
             RichEdit.AddText(g);
 
-            if (LS.Count > 0)
+            if (ls.Count > 0)
             {
                 RichEdit.AddText("解压成功的文件" + del, Brushes.Green);
                 // 成功列表输出
-                foreach (string f in LS)
+                foreach (string f in ls)
                 {
                     RichEdit.AddText("✔ " + Path.GetFileName(f) + "\n", Brushes.Green);
                 }
                 RichEdit.AddText(g);
             }
-            if (LF.Count > 0)
+            if (lf.Count > 0)
             {
                 RichEdit.AddText("解压失败的文件\n", Brushes.Red);
-                foreach (string f in LF)
+                foreach (string f in lf)
                 {
                     RichEdit.AddText("✖ " + Path.GetFileName(f) + "\n", Brushes.Red);
                 }

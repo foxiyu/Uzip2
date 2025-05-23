@@ -9,7 +9,7 @@ namespace UZIP2
 {
     class Mypassword
     {
-        public string[] myp;
+        public string[] Myp;
         // 启用下方设置的密码，请将false 改为 true
 
         public Mypassword()
@@ -26,18 +26,18 @@ namespace UZIP2
             // 2 网络网址
             // 3 文件路径
 
-            int ReadPasswordMode = USetting.ReadPasswordMode;
+            int readPasswordMode = USetting.ReadPasswordMode;
 
             // 不启用
-            if (ReadPasswordMode == 0)
+            if (readPasswordMode == 0)
             {
 
             }
 
             // 内置密码
-            if (ReadPasswordMode == 1)
+            if (readPasswordMode == 1)
             {
-                myp = new string[]
+                Myp = new string[]
                 {
                     // 在这里设置内置的解压密码
                     "password1",
@@ -50,38 +50,38 @@ namespace UZIP2
             }
 
             // 从文件读取密码
-            if (ReadPasswordMode == 2 && USetting.PWUrl != "")
+            if (readPasswordMode == 2 && USetting.PwUrl != "")
             {
 
-                myp = ReadFileTxt(USetting.PWUrl);
+                Myp = ReadFileTxt(USetting.PwUrl);
 
             }
 
             // 通过网络读取密码,https暂不支持
-            if (ReadPasswordMode == 3 && USetting.PWUrl != "")
+            if (readPasswordMode == 3 && USetting.PwUrl != "")
             {
-                myp = ReadWebTxt(USetting.PWUrl);
+                Myp = ReadWebTxt(USetting.PwUrl);
             }
 
             // 通过隐藏的网络读取密码
-            if (ReadPasswordMode == 4)
+            if (readPasswordMode == 4)
             {
                 // 如果你希望将网址隐藏起来，请参考下面的方式修改代码
                 // 需要注意https暂不支持
-                myp = ReadWebTxt(@"http://password.com/pw.txt");
+                Myp = ReadWebTxt(@"http://password.com/pw.txt");
             }
 
         }
 
 
         // 从网路读取数据
-        public string[] ReadWebTxt(string Webtxt)
+        public string[] ReadWebTxt(string webtxt)
         {
             List<string> lp = new List<string>();
 
             try
             {
-                HttpWebRequest r = (HttpWebRequest)WebRequest.Create(Webtxt);
+                HttpWebRequest r = (HttpWebRequest)WebRequest.Create(webtxt);
                 WebResponse wr = r.GetResponse();
                 Stream s = wr.GetResponseStream();
 

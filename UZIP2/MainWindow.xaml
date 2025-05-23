@@ -15,7 +15,7 @@
     </Window.Resources>
     <Grid HorizontalAlignment="Left" Height="270" Margin="0,0,0,0" VerticalAlignment="Top" Width="520">
 
-        <Border x:Name="UBoard" BorderThickness="1" HorizontalAlignment="Left" Height="250" Margin="10,10,0,0" VerticalAlignment="Top" Width="499" CornerRadius="5" Background="White">
+        <Border x:Name="UBoard" BorderThickness="1" HorizontalAlignment="Left" Height="250" Margin="10,0,0,0" VerticalAlignment="Center" Width="510" CornerRadius="5" Background="White">
             <Border.Effect>
                 <DropShadowEffect BlurRadius="10" Direction="0" RenderingBias="Quality" ShadowDepth="0" Opacity=".2"/>
             </Border.Effect>
@@ -44,17 +44,17 @@
             </Grid>
             <Label x:Name="UTitle" Content="UZip2" HorizontalAlignment="Left" Height="28" VerticalAlignment="Top" Width="53" FontSize="14" VerticalContentAlignment="Center" FontWeight="Bold" Margin="7,3.289,0,0" MouseLeftButtonDown="UTitle_MouseLeftButtonDown" MouseEnter="UTitle_MouseEnter" MouseLeave="UTitle_MouseLeave"/>
             <Label x:Name="XClose" Content="➖️" Margin="182,3.834,3.83,221.166" HorizontalAlignment="Center" VerticalAlignment="Center" Width="25" Height="25" MouseEnter="WMain_XClose_MouseEnter" MouseLeave="WMain_XClose_MouseLeave" MouseLeftButtonDown="BClose_MouseRightButtonDown"/>
-            <Label x:Name="BClose" Content="✖" Margin="221.17,3.834,3.83,221.166" HorizontalAlignment="Center" VerticalAlignment="Center" Width="25" Height="25" MouseEnter="WMain_BClose_MouseEnter" MouseLeave="WMain_BClose_MouseLeave" MouseLeftButtonDown="WMain_BClose_MouseLeftButtonDown" MouseRightButtonDown="BClose_MouseRightButtonDown"/>
+            <Label x:Name="BClose" Content="✖" Margin="221.17,3.834,3.83,221.166" HorizontalAlignment="Center" VerticalAlignment="Center" Width="25" Height="25" MouseEnter="WMain_BClose_MouseEnter" MouseLeave="WMain_BClose_MouseLeave" MouseLeftButtonDown="WMain_BClose_MouseLeftButtonDown" MouseRightButtonDown="WMain_BClose_MouseRightButtonDown"/>
 
 
         </Grid>
         <Grid x:Name="WSet" HorizontalAlignment="Left" Height="250" Margin="259,10,0,0" VerticalAlignment="Top" Width="250">
             <Rectangle Stroke="#FFD3D3D3" Height="230" StrokeThickness="1" StrokeDashArray="4 4" SnapsToDevicePixels="True" Width="1" HorizontalAlignment="Left"/>
-            <TabControl HorizontalAlignment="Left" Height="231" Margin="10,9,0,0" VerticalAlignment="Top" Width="230" >
+            <TabControl HorizontalAlignment="Left" Height="251" Margin="10,9,0,0" VerticalAlignment="Top" Width="230" >
                 <TabItem x:Name="BTabMain" Header="主程序" Width="75" Height="20" HorizontalAlignment="Center" Foreground="Gray" BorderBrush="LightGray" FontSize="14">
                     <Grid Background="White">
-                        <ScrollViewer Template="{StaticResource MyScrollViewer}" Grid.Column="0" Margin="0" HorizontalAlignment="Left" Height="203" VerticalAlignment="Top" Width="224" VerticalScrollBarVisibility="Auto">
-                            <StackPanel Orientation="Vertical" ScrollViewer.VerticalScrollBarVisibility="Visible" Width="224" Height="200" >
+                        <ScrollViewer Template="{StaticResource MyScrollViewer}" Grid.Column="0" Margin="0" HorizontalAlignment="Left" HorizontalScrollBarVisibility="Disabled" VerticalAlignment="Top" Width="224" VerticalScrollBarVisibility="Auto">
+                            <StackPanel Orientation="Vertical" ScrollViewer.VerticalScrollBarVisibility="Visible" Width="224">
                                 <Grid >
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="33*"/>
@@ -67,7 +67,9 @@
                                     <Button x:Name="BSetHotKey" Content="设置热键" Style="{StaticResource MButton_F}" HorizontalAlignment="Left" Height="24" Margin="7,100,0,0" VerticalAlignment="Top" Width="208" Click="BSetHotKey_Click" FontSize="12" MouseEnter="BSetHotKey_MouseEnter" MouseLeave="B_MouseLeave" Grid.ColumnSpan="2"/>
                                     <CheckBox x:Name="BResultWindow" Content="使用独立窗口显示结果" HorizontalAlignment="Left" Height="16" Margin="6.5,132,0,0" VerticalAlignment="Top" Width="200" Foreground="Gray"  BorderBrush="Gray" Click="BResultWindow_Click" MouseLeave="B_MouseLeave" MouseEnter="BResultWindow_MouseEnter" Grid.ColumnSpan="2"/>
                                     <CheckBox x:Name="BWindowOnTop" Content="窗口始终置顶" HorizontalAlignment="Left" Height="16" Margin="6.5,156,0,0" VerticalAlignment="Top" Width="200" Foreground="Gray"  BorderBrush="Gray" Click="BWindowOnTop_Click" MouseEnter="BWindowOnTop_MouseEnter" MouseLeave="B_MouseLeave" Grid.ColumnSpan="2"/>
-                                    <CheckBox x:Name="BDebugMode" Content="Debug模式" HorizontalAlignment="Left" Height="16" Margin="6.5,180,0,0" VerticalAlignment="Top" Width="200" Foreground="Gray"  BorderBrush="Gray" Click="BDebugMode_Click" MouseLeave="B_MouseLeave" MouseEnter="BDebugMode_MouseEnter" Grid.ColumnSpan="2"/>
+                                    <CheckBox x:Name="BBCMode" Content="[实验]Bandizip模式" HorizontalAlignment="Left" Height="16" Margin="6.5,180,0,0" VerticalAlignment="Top" Width="200" Foreground="Gray"  BorderBrush="Gray" Click="BBCMode_Click" MouseLeave="B_MouseLeave" MouseEnter="BBCMode_MouseEnter" Grid.ColumnSpan="2"/>
+                                    <!--<CheckBox x:Name="NNZMode" Content="[实验]NanaZip模式" HorizontalAlignment="Left" Height="16" Margin="6.5,204,0,0" VerticalAlignment="Top" Width="200" Foreground="Gray"  BorderBrush="Gray" Click="NNZMode_Click" MouseLeave="B_MouseLeave" MouseEnter="NNZMode_MouseEnter" Grid.ColumnSpan="2"/>-->
+                                    <CheckBox x:Name="BDebugMode" Content="Debug模式" HorizontalAlignment="Left" Height="16" Margin="6.5,204,0,0" VerticalAlignment="Top" Width="200" Foreground="Gray"  BorderBrush="Gray" Click="BDebugMode_Click" MouseLeave="B_MouseLeave" MouseEnter="BDebugMode_MouseEnter" Grid.ColumnSpan="2"/>
                                 </Grid>
                             </StackPanel>
 

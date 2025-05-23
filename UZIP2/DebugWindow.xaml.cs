@@ -19,7 +19,7 @@ namespace UZIP2
     /// </summary>
     public partial class DebugWindow : Window
     {
-        public string message
+        public string Message
         {
             set
             {

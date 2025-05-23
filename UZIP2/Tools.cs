@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows.Documents;
 using System.Windows.Media;
@@ -115,52 +116,47 @@ namespace UZIP2
         }
 
         // 检查文件真实格式
-        public static string RealExtension(string path)
-        {
-            FileStream fs = new FileStream(path, FileMode.Open, FileAccess.Read);
-            BinaryReader r = new BinaryReader(fs);
-            string bx = " ";
-            byte buffer;
-            try
-            {
-                buffer = r.ReadByte();
-                bx = buffer.ToString();
-                buffer = r.ReadByte();
-                bx += buffer.ToString();
-            }
-            catch (Exception exc)
-            {
-                System.Windows.MessageBox.Show("出现异常 " + exc.Message);
-            }
-            r.Close();
-            fs.Close();
-            //真实的文件类型
-            switch (bx)
-            {
-                case "8297": return ".rar";
-                case "8075": return ".zip";
-                case "55122": return ".7z";
-                case "6690": return ".bz2";
-                case "31139": return ".gz";
-                case "30125": return ".lzh";
-                case "4950": return ".tar";
-                case "7783": return ".wim";
-                case "25355": return ".xz";
-                case "00": return ".iso";
-                default: return null;
-            }
-
-            //string ZE = Enum.GetName(typeof(ZipExtension), int.Parse(bx));
-            //MessageBox.Show("格式代码为 " + bx + "\n真实格式为 " + ZE);
-        }
-
-
+        //public static string RealExtension(string path)
+        //{
+        //    FileStream fs = new FileStream(path, FileMode.Open, FileAccess.Read);
+        //    BinaryReader r = new BinaryReader(fs);
+        //    string bx = " ";
+        //    byte buffer;
+        //    try
+        //    {
+        //        buffer = r.ReadByte();
+        //        bx = buffer.ToString();
+        //        buffer = r.ReadByte();
+        //        bx += buffer.ToString();
+        //    }
+        //    catch (Exception exc)
+        //    {
+        //        System.Windows.MessageBox.Show("出现异常 " + exc.Message);
+        //    }
+        //    r.Close();
+        //    fs.Close();
+        //    //真实的文件类型
+        //    switch (bx)
+        //    {
+        //        case "8297": return ".rar";
+        //        case "8075": return ".zip";
+        //        case "55122": return ".7z";
+        //        case "6690": return ".bz2";
+        //        case "31139": return ".gz";
+        //        case "30125": return ".lzh";
+        //        case "4950": return ".tar";
+        //        case "7783": return ".wim";
+        //        case "25355": return ".xz";
+        //        case "00": return ".iso";
+        //        default: return null;
+        //    }
+        //}
 
         // 检查文件字符串后缀
-        public static bool CanExtract(string FPath)
+        public static bool CanExtract(string fPath)
         {
-            string Extension = Path.GetExtension(FPath).ToLower();
-            switch (Extension)
+            string extension = Path.GetExtension(fPath).ToLower();
+            switch (extension)
             {
                 // 压缩和解压
                 case ".zip":
@@ -278,97 +274,102 @@ namespace UZIP2
         }
 
         // 查找目录中的指定格式文件
-        public static List<string> FindFile(string SourcePath, string ffilter)
+        public static List<string> FindFile(string sourcePath, string ffilter)
         {
-            List<String> FList = new List<string>();
-            FindFileHelp(SourcePath, ffilter, FList);
-            return FList;
+            List<String> fList = new List<string>();
+            FindFileHelp(sourcePath, ffilter, fList);
+            return fList;
         }
-        static void FindFileHelp(string SourcePath, string ffilter, List<string> Flist)
+        static void FindFileHelp(string sourcePath, string ffilter, List<string> flist)
         {
             // 规整目录后斜杠
-            string sSourcePath = UTool.CompletionPath(SourcePath);
+            string sSourcePath = UTool.CompletionPath(sourcePath);
 
             //在指定目录及子目录下查找文件,在list中列出子目录及文件
-            DirectoryInfo Dir = new DirectoryInfo(sSourcePath);
-            DirectoryInfo[] DirSub = Dir.GetDirectories();
+            DirectoryInfo dir = new DirectoryInfo(sSourcePath);
+            DirectoryInfo[] dirSub = dir.GetDirectories();
             //查找文件,返回文件
-            foreach (FileInfo f in Dir.GetFiles(ffilter, SearchOption.TopDirectoryOnly)) //查找文件
+            foreach (FileInfo f in dir.GetFiles(ffilter, SearchOption.TopDirectoryOnly)) //查找文件
             {
-                Flist.Add(Dir + f.ToString());
+                flist.Add(dir + f.ToString());
             }
             //查找子目录，并递归
-            foreach (DirectoryInfo d in DirSub)//查找子目录
+            foreach (DirectoryInfo d in dirSub)//查找子目录
             {
-                FindFileHelp(Dir + d.ToString(), ffilter, Flist);
+                FindFileHelp(dir + d.ToString(), ffilter, flist);
             }
         }
 
         // 删除文件或文件夹
-        public static void DeleteFileOrDirectory(string f, bool Recycle = false)
+        public static void DeleteFileOrDirectory(string f, bool recycle = false)
         {
 
             if (File.Exists(f))
             {
-                DeleteFile(f, Recycle);
+                DeleteFile(f, recycle);
             }
             else if (Directory.Exists(f))
             {
-                DeleteDirectory(f, Recycle);
+                DeleteDirectory(f, recycle);
 
             }
 
 
         }
-        public static void DeleteFile(string f, bool Recycle = false)
+        // 删除文件
+        public static void DeleteFile(string f, bool recycle = false)
         {
-            if (Recycle)
+            if (recycle)
                 MSVB.FileSystem.DeleteFile(f, MSVB.UIOption.OnlyErrorDialogs, MSVB.RecycleOption.SendToRecycleBin);
             else
                 File.Delete(f);
         }
-        public static void DeleteDirectory(string f, bool Recycle = false)
+
+        // 删除文件夹
+        public static void DeleteDirectory(string f, bool recycle = false)
         {
-            if (Recycle)
+            if (recycle)
                 MSVB.FileSystem.DeleteDirectory(f, MSVB.UIOption.OnlyErrorDialogs, MSVB.RecycleOption.SendToRecycleBin);
             else
                 (new DirectoryInfo(f)).Delete(true);
         }
 
     }
+
+    // 压缩文件
     public class VolumesFile
     {
-        string Extension;
-        string Extension2;
-        string ZipType;
-        bool Volumes = false;
-        string Forder;
+        string _extension;
+        string _extension2;
+        string _zipType;
+        bool _volumes = false;
+        string _forder;
         public string FileName;
-        int s;
-        public VolumesFile(string FilePath)
+        int _s;
+        public VolumesFile(string filePath)
         {
             // 文件一级后缀
-            Extension = Path.GetExtension(FilePath).ToLower();
+            _extension = Path.GetExtension(filePath).ToLower();
             // 文件所在目录
-            Forder = Path.GetDirectoryName(FilePath) + "\\";
+            _forder = Path.GetDirectoryName(filePath) + "\\";
             // 提取文件名
-            FileName = Path.GetFileNameWithoutExtension(FilePath);
+            FileName = Path.GetFileNameWithoutExtension(filePath);
 
             // 判断分卷信息，提取二级后缀，更正压缩类型，更新文件名
-            if (Extension.Length > 3)
+            if (_extension.Length > 3)
             {
                 // .part1.rar
-                if (Extension == ".rar")
+                if (_extension == ".rar")
                 {
-                    ZipType = "rar";
+                    _zipType = "rar";
                     // 提取二级后缀
-                    Extension2 = Path.GetExtension(FileName).ToLower();
+                    _extension2 = Path.GetExtension(FileName).ToLower();
                     // 检查二级后缀
-                    if (Extension2.Length > 5)
+                    if (_extension2.Length > 5)
                     {
-                        if (Extension2.Substring(0, 5) == ".part")
+                        if (_extension2.Substring(0, 5) == ".part")
                         {
-                            Volumes = true;
+                            _volumes = true;
                             // 重新提取文件名
                             FileName = Path.GetFileNameWithoutExtension(FileName);
                         }
@@ -376,40 +377,40 @@ namespace UZIP2
                     return;
                 }
                 // .zip
-                if (Extension == ".zip")
+                if (_extension == ".zip")
                 {
-                    ZipType = "zip-zip";
+                    _zipType = "zip-zip";
                     return;
                 }
                 // .z01
-                if (Extension.Substring(0, 2) == ".z")
+                if (_extension.Substring(0, 2) == ".z")
                 {
                     // 检查后缀
-                    if (int.TryParse(Extension.Remove(0, 2), out s))
+                    if (int.TryParse(_extension.Remove(0, 2), out _s))
                     {
-                        ZipType = "zip-z";
-                        Volumes = true;
+                        _zipType = "zip-z";
+                        _volumes = true;
                     }
                     return;
                 }
                 // zip.001 7z.001 判断是否可以转换为整型 再判断第二级后缀
-                if (int.TryParse(Extension.Remove(0, 1), out s))
+                if (int.TryParse(_extension.Remove(0, 1), out _s))
                 {
                     // 提取二级后缀
-                    Extension2 = Path.GetExtension(FileName).ToLower();
+                    _extension2 = Path.GetExtension(FileName).ToLower();
 
-                    switch (Extension2)
+                    switch (_extension2)
                     {
-                        case ".zip": ZipType = "zip"; Volumes = true; break;
-                        case ".bz2": ZipType = "bz2"; Volumes = true; break;
-                        case ".gz": ZipType = "gz"; Volumes = true; break;
-                        case ".tar": ZipType = "tar"; Volumes = true; break;
-                        case ".wim": ZipType = "wim"; Volumes = true; break;
-                        case ".7z": ZipType = "7z"; Volumes = true; break;
-                        case ".xz": ZipType = "xz"; Volumes = true; break;
+                        case ".zip": _zipType = "zip"; _volumes = true; break;
+                        case ".bz2": _zipType = "bz2"; _volumes = true; break;
+                        case ".gz": _zipType = "gz"; _volumes = true; break;
+                        case ".tar": _zipType = "tar"; _volumes = true; break;
+                        case ".wim": _zipType = "wim"; _volumes = true; break;
+                        case ".7z": _zipType = "7z"; _volumes = true; break;
+                        case ".xz": _zipType = "xz"; _volumes = true; break;
                     }
                     // 重新提取文件名
-                    if (Volumes) FileName = Path.GetFileNameWithoutExtension(FileName);
+                    if (_volumes) FileName = Path.GetFileNameWithoutExtension(FileName);
                     return;
                 }
             }
@@ -417,20 +418,20 @@ namespace UZIP2
         // 获取主分卷
         public string GetMainVolumes()
         {
-            if (ZipType == null) return null;
+            if (_zipType == null) return null;
 
-            switch (ZipType)
+            switch (_zipType)
             {
                 case "zip-zip": return null;
-                case "zip-z": return Forder + FileName + ".zip";
-                case "zip": return Forder + FileName + ".zip.001";
-                case "bz2": return Forder + FileName + ".bz2.001";
-                case "gz": return Forder + FileName + ".gz.001";
-                case "tar": return Forder + FileName + ".tar.001";
-                case "wim": return Forder + FileName + ".wim.001";
-                case "7z": return Forder + FileName + ".7z.001";
-                case "xz": return Forder + FileName + ".xz.001";
-                case "rar": return Forder + FileName + ".part1.rar";
+                case "zip-z": return _forder + FileName + ".zip";
+                case "zip": return _forder + FileName + ".zip.001";
+                case "bz2": return _forder + FileName + ".bz2.001";
+                case "gz": return _forder + FileName + ".gz.001";
+                case "tar": return _forder + FileName + ".tar.001";
+                case "wim": return _forder + FileName + ".wim.001";
+                case "7z": return _forder + FileName + ".7z.001";
+                case "xz": return _forder + FileName + ".xz.001";
+                case "rar": return _forder + FileName + ".part1.rar";
             }
             return null;
         }
@@ -438,23 +439,23 @@ namespace UZIP2
         public bool IsVolumes()
         {
             //if(ZipType == "rar")
-            return Volumes;
+            return _volumes;
         }
         // 删除分卷文件
         public void DeleteVolumesFile()
         {
             bool go = false;
             int num = 1;
-            if (ZipType == null) return;
-            switch (ZipType)
+            if (_zipType == null) return;
+            switch (_zipType)
             {
                 case "zip-zip":
                 case "zip-z":
                     {
-                        DeleteFile(Forder + FileName + ".zip");
+                        DeleteFile(_forder + FileName + ".zip");
                         do
                         {
-                            go = DeleteFile(Forder + FileName + ".z" + num.ToString().PadLeft(2, '0'));
+                            go = DeleteFile(_forder + FileName + ".z" + num.ToString().PadLeft(2, '0'));
                             num++;
                         } while (go);
                         break;
@@ -463,7 +464,7 @@ namespace UZIP2
                     {
                         do
                         {
-                            go = DeleteFile(Forder + FileName + ".part" + num + ".rar");
+                            go = DeleteFile(_forder + FileName + ".part" + num + ".rar");
                             num++;
                         } while (go);
                         break;
@@ -478,7 +479,7 @@ namespace UZIP2
                     {
                         do
                         {
-                            go = DeleteFile(Forder + FileName + Extension2 + "." + num.ToString().PadLeft(3, '0'));
+                            go = DeleteFile(_forder + FileName + _extension2 + "." + num.ToString().PadLeft(3, '0'));
 
                             num++;
                         } while (go);
@@ -502,16 +503,23 @@ namespace UZIP2
     public static class UCmdPathHelp
     {
         // 返回7Z路径
-        public static string Get7zParh()
+        public static string Get7ZParh()
         {
-            if (USetting.Customize7z == true && File.Exists(USetting.Customize7zPath))
+            if (USetting.Customize7Z == true && File.Exists(USetting.Customize7ZPath))
             {
-                return "\"" + USetting.Customize7zPath + "\" ";
+                return "\"" + USetting.Customize7ZPath + "\" ";
             }
             else
             {
                 return "\"" + USetting.BasePath + "7-Zip\\7z.exe" + "\""; ;
             }
+        }
+
+        // 返回Bandzip路径
+        public static string GetBandzipParh()
+        {
+            //return "\"" + USetting.BasePath + "Bandizip\\bz.exe" + "\"";
+            return USetting.BasePath + "Bandizip\\bz.exe";
         }
 
         public static string GetExtractPath(string file = null)
@@ -555,6 +563,7 @@ namespace UZIP2
             return UTool.CompletionPath(path);
         }
 
+        // 返回压缩输出路径
         public static string UCompressPath()
         {
             string path = null;
@@ -583,23 +592,25 @@ namespace UZIP2
     // 命令行操作
     public class UCmd
     {
-        Process p = new Process();
+        Process _p = new Process();
         // 7zip程序目录
-        string Z7Path = "";
+        string _z7Path = "";
+        // Bandzip程序目录
+        string _bandzipPath = "";
         // 输出目录
-        string OutPath = "";
+        string _outPath = "";
         // 压缩覆盖模式
-        string ECover = null;
+        string _eCover = null;
         // 压缩级别
-        string CLevel = null;
+        string _cLevel = null;
         // 压缩文件格式
-        string CType = null;
+        string _cType = null;
 
         // 记录输出的文件
-        private string OFPath = null;
+        private string _ofPath = null;
         public string GetOutFilePath()
         {
-            return OFPath;
+            return _ofPath;
         }
 
         // set环境变量
@@ -612,36 +623,40 @@ namespace UZIP2
         public UCmd(bool isExtract)
         {
             //设置要启动的应用程序
-            p.StartInfo.FileName = "cmd.exe";
+            _p.StartInfo.FileName = "cmd.exe";
             //是否使用操作系统shell启动
-            p.StartInfo.UseShellExecute = false;
+            _p.StartInfo.UseShellExecute = false;
             // 接受来自调用程序的输入信息
-            p.StartInfo.RedirectStandardInput = true;
+            _p.StartInfo.RedirectStandardInput = true;
             // 输出信息
-            p.StartInfo.RedirectStandardOutput = true;
+            _p.StartInfo.RedirectStandardOutput = true;
+            // 重定向标准错误输出
+            _p.StartInfo.RedirectStandardError = true;
             //不显示程序窗口
-            p.StartInfo.CreateNoWindow = true;
+            _p.StartInfo.CreateNoWindow = false;
             // 确定7Z目录
-            Z7Path = UCmdPathHelp.Get7zParh();
+            _z7Path = UCmdPathHelp.Get7ZParh();
+            // 确定Bandzip目录
+            _bandzipPath = UCmdPathHelp.GetBandzipParh();
             // 根据工作模式 初始化对象
             if (isExtract)
             {
                 // 确定解压输出目录
-                OutPath = UCmdPathHelp.GetExtractPath();
+                _outPath = UCmdPathHelp.GetExtractPath();
                 // 解压覆盖模式
-                ECover = USetting.ExtractCoverMode;
+                _eCover = USetting.ExtractCoverMode;
             }
             else
             {
                 // 确定压缩输出目录
-                OutPath = UCmdPathHelp.GetCompressPath();
+                _outPath = UCmdPathHelp.GetCompressPath();
                 // 压缩级别
-                CLevel = USetting.CompressLevel.ToString();
+                _cLevel = USetting.CompressLevel.ToString();
                 // 压缩类型
                 switch (USetting.CompressType)
                 {
-                    case (int)CompressTypes.zip: CType = ".zip"; break;
-                    case (int)CompressTypes.zip7: CType = ".7z"; break;
+                    case (int)CompressTypes.Zip: _cType = ".zip"; break;
+                    case (int)CompressTypes.Zip7: _cType = ".7z"; break;
                 }
             }
         }
@@ -658,155 +673,216 @@ namespace UZIP2
         //    // System.Windows.MessageBox.Show(StrInput);
         //    // 启动CMD程序并读取结果
         //    string StrOutPut = Cmd(StrInput);
+        //    // 清除环境变量
+        //    SetEnvironmentVariable("TempMyPassword", "");
         //    return StrOutPut;
         //}
 
         // 测试密码
-        public string TestFile(string FilePath, string Password = null)
+        public string TestFile(string filePath, string password = null)
         {
-            // 设置环境变量
-            SetEnvironmentVariable("TempMyPassword", Password);
+            // 设置环境变量Process
+            SetEnvironmentVariable("TempMyPassword", password);
 
-            // 拼接测试用字符串
-            string StrInput = Z7Path + " t " + "\"" + FilePath + "\"" + " -p" + "\"%TempMyPassword%\"";
+            // 判断是否使用Bandzip模式
+            string strInput;
+            if (USetting.Bc == true)
+            {
+                if (password != null)
+                {
+                    strInput = _bandzipPath + " t" + " -p:" + "%TempMyPassword%" + " " + filePath + "";
+                }
+                else
+                {
+                    strInput = _bandzipPath + " t " + filePath;
+                }
+            }
+            else
+            {
+                strInput = _z7Path + " t " + "\"" + filePath + "\"" + " -p" + "\"%TempMyPassword%\"";
+            }
+            string s = TestCmd(strInput);
             // 启动CMD程序并读取结果
-            string StrOutPut = Cmd(StrInput);
-            return StrOutPut;
+            //string StrOutPut = Cmd(StrInput);
+            // 清除环境变量
+            SetEnvironmentVariable("TempMyPassword", "");
+            return s;
         }
 
-        // 解压文件
-        public string ExtractFile(string FilePath, string Password = null)
-        {
-            // 设置环境变量
-            SetEnvironmentVariable("TempMyPassword", Password);
+        // 解压文件 没有使用
+        //public string ExtractFile(string FilePath, string Password = null)
+        //{
+        //    // 设置环境变量
+        //    SetEnvironmentVariable("TempMyPassword", Password);
 
-            // 重写输出目录
-            OutPath = UCmdPathHelp.GetExtractPath();
-            // 拼接解压缩用字符串
-            //string StrInput = Z7Path + " x " + "\"" + FilePath + "\"" + " -o" + OutPath +
-            //    " " + ECover + " -p" + "\"" + Password + "\"";
-            string StrInput = Z7Path + " x " + "\"" + FilePath + "\"" + " -o" + OutPath +
-                " " + ECover + " -p%TempMyPassword%";
-            // 启动CMD程序并读取结果
-            string StrOutPut = Cmd(StrInput);
-            return StrOutPut;
-        }
-        
+        //    // 重写输出目录
+        //    OutPath = UCmdPathHelp.GetExtractPath();
+        //    // 拼接解压缩用字符串
+        //    //string StrInput = Z7Path + " x " + "\"" + FilePath + "\"" + " -o" + OutPath +
+        //    //    " " + ECover + " -p" + "\"" + Password + "\"";
+        //    string StrInput = Z7Path + " x " + "\"" + FilePath + "\"" + " -o" + OutPath + " " + ECover + " -p%TempMyPassword%";
+        //    // 启动CMD程序并读取结果
+        //    string StrOutPut = Cmd(StrInput);
+        //    return StrOutPut;
+        //}
+
         // 解压文件，在新文件夹中
-        public string ExtractFileNewForder(string FilePath, string TempDir, string Password = null)
+        public string ExtractFileNewForder(string filePath, string tempDir, string password = null)
         {
             // 设置环境变量
-            SetEnvironmentVariable("TempMyPassword", Password);
+            SetEnvironmentVariable("TempMyPassword", password);
 
             // 拼接输出
             // 拼接解压缩用字符串
             //string StrInput = Z7Path + " x " + "\"" + FilePath + "\"" + " -o\"" + TempDir + "\" " + ECover + " -p" + "\"" + Password + "\"";
-            string StrInput = Z7Path + " x " + "\"" + FilePath + "\"" + " -o\"" + TempDir + "\" " + ECover + " -p" + "\"%TempMyPassword%\"";
+
+            // 判断是否使用Bandzip模式
+            string strInput;
+            if (USetting.Bc == true)
+            {
+                if (_eCover == "-aot")
+                {
+                    strInput = _bandzipPath + " x" + " -aou -o:\"" + tempDir + "\" -p:" + "%TempMyPassword%" + " \"" + filePath + "\"";
+                }
+                else
+                {
+                    strInput = _bandzipPath + " x " + _eCover + " -o:\"" + tempDir + "\"" + " -p:" + "%TempMyPassword%" + " \"" + filePath + "\"";
+                }
+            }
+            else
+            {
+                // 7z
+                strInput = _z7Path + " x " + _eCover + " \"" + filePath + "\"" + " -o\"" + tempDir + "\""  + " -p" + "\"%TempMyPassword%\"";
+            }
             // 启动CMD程序并读取结果
-            string StrOutPut = Cmd(StrInput);
-            return StrOutPut;
+            string strOutPut = TestCmd(strInput);
+            // 清除环境变量
+            SetEnvironmentVariable("TempMyPassword", "");
+            return strOutPut;
         }
         // 压缩文件
-        public string CompressFile(string FilePath, string Password = null,
+        public string CompressFile(string filePath, string password = null,
             string[] filter = null, bool hidecontent = false, string sign = null)
         {
             // 拼接输出文件
-            string OutFilePath = "";
-            string OutFileName = Path.GetFileNameWithoutExtension(FilePath);
+            string outFilePath = "";
+            string outFileName = Path.GetFileNameWithoutExtension(filePath);
             // 在文件名藏入密码
-            string SignPW = "";
-            if (sign != null && Password != null) SignPW = sign + Password;
+            string signPw = "";
+            if (sign != null && password != null) signPw = sign + password;
 
             // 查看文件名是否包含-new
-            int n = OutFileName.IndexOf("-New");
+            int n = outFileName.IndexOf("-New");
             if (n > 0)
             {
-                OutFileName = OutFileName.Remove(n);
+                outFileName = outFileName.Remove(n);
             }
-            int OutFileNum = 0;
+            int outFileNum = 0;
             // 检查输出文件是否存在
             do
             {
-                OutFilePath = OutPath.Substring(1, OutPath.Length - 2) +
-                     OutFileName + (OutFileNum == 0 ? "" : "-New" + OutFileNum) + SignPW + CType;
+                outFilePath = _outPath.Substring(1, _outPath.Length - 2) +
+                     outFileName + (outFileNum == 0 ? "" : "-New" + outFileNum) + signPw + _cType;
 
-                OutFileNum++;
-            } while (File.Exists(OutFilePath));
+                outFileNum++;
+            } while (File.Exists(outFilePath));
             // 储存当前输出的目录
-            OFPath = OutFilePath;
+            _ofPath = outFilePath;
             // 格式化输出目录
-            OutFilePath = "\"" + OutFilePath + "\"";
-
-            // 拼接压缩用字符串
-            string StrInput = Z7Path + " a " + OutFilePath + " \"" + FilePath + "\"";
-            // 加入密码
-            if (Password != null) StrInput = StrInput + " -p" + "\"" + Password + "\"";
-            // 判断是否需要隐藏文件内容 仅限7z
-            if (hidecontent && CType == ".7z")
+            outFilePath = "\"" + outFilePath + "\"";
+            // 设置环境变量
+            SetEnvironmentVariable("TempMyPassword", password);
+            // 判断是否使用Bandzip模式
+            string strInput;
+            if (USetting.Bc == true)
             {
-                StrInput = StrInput + " -mhe";
+                if (password != null)
+                {
+                    strInput = _bandzipPath + " a " + outFilePath + " -p:" + "%TempMyPassword%" + " \"" + filePath + "\"";
+                }
+                else
+                {
+                    strInput = _bandzipPath + " a " + outFilePath + " \"" + filePath + "\"";
+                }
             }
-            // 拼接过滤字符串
-            if (filter != null && filter.Length > 0)
+            else
+            {
+                if (password != null)
+                {
+                    strInput = _z7Path + " a " + outFilePath + " \"" + filePath + "\"" + " -p" + "\"%TempMyPassword%\"";
+                }
+                else
+                {
+                    strInput = _z7Path + " a " + outFilePath + " \"" + filePath + "\"";
+                }
+            }
+            // 判断是否需要隐藏文件内容 仅限7z 并且不是Bandzip模式
+            if (USetting.Bc != true && hidecontent && _cType == ".7z")
+            {
+                strInput = strInput + " -mhe";
+            }
+            // 拼接过滤字符串 并且不是Bandzip模式
+            if (USetting.Bc != true && filter != null && filter.Length > 0)
             {
                 foreach (string fil in filter)
                 {
-                    StrInput = StrInput + " -xr!" + fil;
+                    strInput = strInput + " -xr!" + fil;
                 }
             }
-
-            //System.Windows.MessageBox.Show(StrInput);
-            //return "null";
             // 启动CMD程序并读取结果
-            string StrOutPut = Cmd(StrInput);
-            return StrOutPut;
+            string strOutPut = Cmd(strInput);
+            // 清除环境变量
+            SetEnvironmentVariable("TempMyPassword", "");
+            return strOutPut;
         }
 
-        // 压缩若干文件
-        public string CompressFile(string[] FileList, string Password = null,
+        // 压缩若干文件 Bandzip模式没有写
+        public string CompressFile(string[] fileList, string password = null,
             string[] filter = null, bool hidecontent = false, string sign = null)
         {
             // 拼接输出文件
-            string OutFileForder = Path.GetFileNameWithoutExtension(Path.GetDirectoryName(FileList[0]));
-            if (OutFileForder == "")
+            string outFileForder = Path.GetFileNameWithoutExtension(Path.GetDirectoryName(fileList[0]));
+            if (outFileForder == "")
             {
-                OutFileForder = "NewArchive";
+                outFileForder = "NewArchive";
             }
 
             // 在文件名藏入密码
-            string SignPW = "";
-            if (sign != null && Password != null) SignPW = sign + Password;
+            string signPw = "";
+            if (sign != null && password != null) signPw = sign + password;
 
             // 拼接输出文件
-            string OutFilePath = "";
-            int OutFileNum = 0;
+            string outFilePath = "";
+            int outFileNum = 0;
             // 检查输出文件是否存在
             do
             {
-                OutFilePath = OutPath.Substring(1, OutPath.Length - 2) + OutFileForder +
-                    (OutFileNum == 0 ? "" : "-New" + OutFileNum) + SignPW + CType;
-                OutFileNum++;
-            } while (File.Exists(OutFilePath));
+                outFilePath = _outPath.Substring(1, _outPath.Length - 2) + outFileForder +
+                    (outFileNum == 0 ? "" : "-New" + outFileNum) + signPw + _cType;
+                outFileNum++;
+            } while (File.Exists(outFilePath));
             // 储存当前输出的目录
-            OFPath = OutFilePath;
+            _ofPath = outFilePath;
             // 格式化输出目录
-            OutFilePath = "\"" + OutFilePath + "\"";
+            outFilePath = "\"" + outFilePath + "\"";
 
             // 拼接输入文件串
-            string InFilePaths = null;
-            foreach (string s in FileList)
+            string inFilePaths = null;
+            foreach (string s in fileList)
             {
-                InFilePaths = InFilePaths + " \"" + s + "\"";
+                inFilePaths = inFilePaths + " \"" + s + "\"";
             }
             // 拼接压缩用字符串 
-            string StrInput = Z7Path + " a " + OutFilePath + InFilePaths;
+            string strInput = _z7Path + " a " + outFilePath + inFilePaths;
 
+            // 设置环境变量
+            SetEnvironmentVariable("TempMyPassword", password);
             // 加入密码
-            if (Password != null) StrInput = StrInput + " -p" + "\"" + Password + "\"";
+            if (password != null) strInput = strInput + " -p" + "\"%TempMyPassword%\"";
             // 判断是否需要隐藏文件内容 仅限7z
-            if (hidecontent && CType == ".7z")
+            if (hidecontent && _cType == ".7z")
             {
-                StrInput = StrInput + " -mhe";
+                strInput = strInput + " -mhe";
             }
 
             // 添加过滤字符串
@@ -815,19 +891,27 @@ namespace UZIP2
             {
                 foreach (string fil in filter)
                 {
-                    StrInput = StrInput + " -xr!" + fil;
+                    strInput = strInput + " -xr!" + fil;
                 }
             }
 
             // 启动CMD程序并读取结果
-            string StrOutPut = Cmd(StrInput);
-            return StrOutPut;
+            string strOutPut = Cmd(strInput);
+            // 清除环境变量
+            SetEnvironmentVariable("TempMyPassword", "");
+            return strOutPut;
         }
         // 返回是否成功，即包含Everything 
-        public static bool IsOK(string s)
+        public static bool IsOk(string s)
         {
-            return s.Contains("Everything is Ok");
+            // 包含Everything is Ok、 All OK   不包含ERROR 、Enter password
+            bool hasOk = s.IndexOf("OK", StringComparison.OrdinalIgnoreCase) >= 0;
+            bool hasError = s.IndexOf("ERROR", StringComparison.OrdinalIgnoreCase) >= 0;
+            bool hasPasswordPrompt = s.IndexOf("Enter password", StringComparison.OrdinalIgnoreCase) >= 0;
+
+            return (hasOk || !hasOk) && !hasError && !hasPasswordPrompt;
         }
+
         // 返回是否分卷
         public static bool IsVolumes(string s)
         {
@@ -837,62 +921,148 @@ namespace UZIP2
             if (s.Contains("Volumes =")) return true;
             return false;
         }
-        // 主进程
-        private string Cmd(string StrInput)
+
+        // 执行主进程
+        private string Cmd(string strInput)
         {
-            // 启动命令行
-            p.Start();
-            // 向cmd窗口发送输入信息
-            p.StandardInput.WriteLine(StrInput + "&exit");
-            p.StandardInput.AutoFlush = true;
-            // 等待执行完退出进程
-            p.WaitForExit();
-
-            // 接收结果
-            string StrOutput = p.StandardOutput.ReadToEnd();
-
-            // 返回输出
-            return StrOutput;
+            return TestCmd(strInput);
         }
+
+        // 使用系统命令终止进程树（适用于Windows）
+
+        private static void KillProcessTree(int pid)
+        {
+            using (var killer = new Process())
+            {
+                killer.StartInfo.FileName = "cmd.exe";
+                killer.StartInfo.Arguments = $"/C taskkill /T /F /PID {pid}";
+                killer.StartInfo.CreateNoWindow = true;
+                killer.StartInfo.UseShellExecute = false;
+                killer.Start();
+                killer.WaitForExit();
+            }
+        }
+
+        // 执行主进程
+        private string TestCmd(string strInput)
+        {
+            StringBuilder outputBuilder = new StringBuilder();
+            Console.WriteLine(@"------当前命令：" + strInput);
+            bool isProcessKilled = false; // 标记是否已终止进程
+
+            var process = new Process
+            {
+                StartInfo = new ProcessStartInfo
+                {
+                    FileName = "cmd.exe",
+                    //Arguments = $@"/C ""{strInput}"" & exit",
+                    Arguments = $@"/C ""{strInput.Replace('\\', '/')}"" & exit",
+                    UseShellExecute = false,
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true,
+                    RedirectStandardInput = true,
+                    CreateNoWindow = true,
+                    StandardOutputEncoding = Encoding.UTF8,
+                    StandardErrorEncoding = Encoding.GetEncoding(936)
+                }
+            };
+
+            DataReceivedEventHandler outputHandler = (sender, e) =>
+            {
+                if (string.IsNullOrEmpty(e.Data) || isProcessKilled) return;
+
+                Console.WriteLine(@"-------------处理输出数据Output: " + e.Data);
+                outputBuilder.AppendLine(e.Data);
+
+                if (e.Data.Contains("Enter password"))
+                {
+                    try
+                    {
+                        if (!process.HasExited)
+                        {
+                            KillProcessTree(process.Id); // 自定义方法终止进程树
+                            isProcessKilled = true;
+
+                            // 停止接收后续输出
+                            process.CancelOutputRead();
+                            process.CancelErrorRead();
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine($"终止进程错误: {ex.Message}");
+                    }
+                }
+            };
+
+            process.OutputDataReceived += outputHandler;
+            process.ErrorDataReceived += outputHandler;
+
+            try
+            {
+                process.Start();
+                process.StandardInput.Close(); // 关闭输入流
+                process.BeginOutputReadLine();
+                process.BeginErrorReadLine();
+                process.WaitForExit(); // 等待进程退出
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"发生异常: {ex.Message}");
+            } finally
+            {
+                KillProcessTree(process.Id);
+            }
+
+            //Console.WriteLine("-------------最终输出-------------");
+            //Console.WriteLine(outputBuilder.ToString());
+            Console.WriteLine("\n\n\n");
+
+            return outputBuilder.ToString();
+        }
+
     }
+
+
+
     public class RichBoxEdit
     {
-        System.Windows.Controls.RichTextBox RichBox;
-        Run r = null;
-        Paragraph Para = null;
+        System.Windows.Controls.RichTextBox _richBox;
+        Run _r = null;
+        Paragraph _para = null;
         //para.Inlines.Add(r);
         //richtxtbox.Document.Blocks.Clear();
         //richtxtbox.Document.Blocks.Add(para);
         public RichBoxEdit(System.Windows.Controls.RichTextBox rtbox)
         {
-            RichBox = rtbox;
+            _richBox = rtbox;
             //r = new Run();
-            Para = new Paragraph();
+            _para = new Paragraph();
         }
 
         public void AddText(string s)
         {
             AddText(s, Brushes.DimGray);
         }
-        public void AddText(string s, SolidColorBrush BForeground)
+        public void AddText(string s, SolidColorBrush bForeground)
         {
-            r = new Run();
-            r.Text = s;
-            r.Foreground = BForeground;
+            _r = new Run();
+            _r.Text = s;
+            _r.Foreground = bForeground;
 
-            Para.Inlines.Add(r);
-            RichBox.Document.Blocks.Add(Para);
+            _para.Inlines.Add(_r);
+            _richBox.Document.Blocks.Add(_para);
         }
 
         public void Clear()
         {
-            Para.Inlines.Clear();
-            RichBox.Document.Blocks.Clear();
+            _para.Inlines.Clear();
+            _richBox.Document.Blocks.Clear();
         }
         public string GetText()
         {
-            TextRange TRange = new TextRange(RichBox.Document.ContentStart, RichBox.Document.ContentEnd);
-            return TRange.Text;
+            TextRange range = new TextRange(_richBox.Document.ContentStart, _richBox.Document.ContentEnd);
+            return range.Text;
         }
         // 保存为文件 ，未测试
         // 详见
@@ -906,14 +1076,14 @@ namespace UZIP2
             }
             using (FileStream stream = File.OpenWrite(filename))
             {
-                TextRange DTextRange = new TextRange(RichBox.Document.ContentStart, RichBox.Document.ContentEnd);
+                TextRange dTextRange = new TextRange(_richBox.Document.ContentStart, _richBox.Document.ContentEnd);
                 string dataFormat = System.Windows.DataFormats.Text;
                 string ext = Path.GetExtension(filename);
                 if (String.Compare(ext, ".rtf", true) == 0)
                 {
                     dataFormat = System.Windows.DataFormats.Rtf;
                 }
-                DTextRange.Save(stream, dataFormat);
+                dTextRange.Save(stream, dataFormat);
             }
         }
     }
@@ -921,18 +1091,18 @@ namespace UZIP2
 
     public class CompressResultToTxt
     {
-        string txt;
-        FileStream fs;
-        StreamWriter sw;
-        public CompressResultToTxt(string TxtPath)
+        string _txt;
+        FileStream _fs;
+        StreamWriter _sw;
+        public CompressResultToTxt(string txtPath)
         {
-            txt = TxtPath;
-            if (!File.Exists(TxtPath))
+            _txt = txtPath;
+            if (!File.Exists(txtPath))
             {
-                File.Create(TxtPath).Close();
+                File.Create(txtPath).Close();
             }
-            fs = new FileStream(TxtPath, FileMode.Append);
-            sw = new StreamWriter(fs);
+            _fs = new FileStream(txtPath, FileMode.Append);
+            _sw = new StreamWriter(_fs);
         }
         public void Write(string filepath, string password = null)
         {
@@ -945,14 +1115,14 @@ namespace UZIP2
         }
         private void WriteLine(string s)
         {
-            sw.WriteLine(s);
-            sw.Flush();
+            _sw.WriteLine(s);
+            _sw.Flush();
         }
         public void Close()
         {
 
-            sw.Close();
-            fs.Close();
+            _sw.Close();
+            _fs.Close();
         }
         public static void OpenLog(string txtfile)
         {

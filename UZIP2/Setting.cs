@@ -11,7 +11,7 @@ namespace UZIP2
         // 命令行或右键菜单模式
         public static bool IsCmdMode = false;
         // 程序信息
-        public static string UZip = "UZip2.24 by liuyu000\nFrom www.52pojie.cn";
+        public static string UZip = "UZip2.25 by liuyu000\nFrom www.52pojie.cn";
         // 程序状态
         public static RunStatus RunState = RunStatus.Normal;
         // 解压压缩中断
@@ -34,11 +34,11 @@ namespace UZIP2
         // 文件列表
         public static string[] FileList = null;
         // 密码纸
-        public static Password PWPaper = new Password("PWPaper", UPageConfig);
+        public static Password PwPaper = new Password("PWPaper", UPageConfig);
         // 密码本
-        public static Password PWNote = new Password("PWNote", UNoteConfig);
+        public static Password PwNote = new Password("PWNote", UNoteConfig);
         // 废纸篓，密码回收站，关闭软件清除
-        public static List<string> PWRecycle = new List<string>();
+        public static List<string> PwRecycle = new List<string>();
         // 草稿纸，解压时贴入的密码
         // public static List<string> PWTemp = new List<string>();
 
@@ -51,7 +51,7 @@ namespace UZIP2
         public static bool DeleteToRecycle = true;
 
         // 读取外部密码
-        public static string PWUrl
+        public static string PwUrl
         {
             get { return UConfig.GetConfig("PWUrl", ""); }
             set { UConfig.SetConfig("PWUrl", ""); }
@@ -127,6 +127,18 @@ namespace UZIP2
             get { return SConvert.ToBool(UConfig.GetConfig("ResultWindow"), false); }
             set { UConfig.SetConfig("ResultWindow", value.ToString()); }
         }
+        // 是否开启Bandizip模式
+        public static bool Bc
+        {
+            get { return SConvert.ToBool(UConfig.GetConfig("BCMode"), false); }
+            set { UConfig.SetConfig("BCMode", value.ToString()); }
+        }
+        // 是否开启NanaZip模式
+        public static bool NNZ
+        {
+            get { return SConvert.ToBool(UConfig.GetConfig("NNZMode"), false); }
+            set { UConfig.SetConfig("NNZMode", value.ToString()); }
+        }
         // 显示Debug模式，仅通过修改配置文件开启，开启后显示Debug模式选项
         public static bool ShowDebug
         {
@@ -140,13 +152,13 @@ namespace UZIP2
             set { UConfig.SetConfig("DebugMode", value.ToString()); }
         }
         // 使用自定义7z.exe路径
-        public static bool Customize7z
+        public static bool Customize7Z
         {
             get { return SConvert.ToBool(UConfig.GetConfig("Customize7z"), false); }
             set { UConfig.SetConfig("Customize7z", value.ToString()); }
         }
         // 自定义的7z路径
-        public static string Customize7zPath
+        public static string Customize7ZPath
         {
             get { return SConvert.ToPathString(UConfig.GetConfig("Customize7zPath"), null); }
             set { UConfig.SetConfig("Customize7zPath", value); }
@@ -203,8 +215,6 @@ namespace UZIP2
             get { return SConvert.ToBool(UConfig.GetConfig("CreateNameFolder"), false); }
             set { UConfig.SetConfig("CreateNameFolder", value.ToString()); }
         }
-
-
 
         // 自定义文件夹1
         public static string CustomizeFolderName1
@@ -346,7 +356,7 @@ namespace UZIP2
         // 压缩格式
         public static int CompressType
         {
-            get { return SConvert.ToInt(UConfig.GetConfig("CompressType"), (int)CompressTypes.zip); }
+            get { return SConvert.ToInt(UConfig.GetConfig("CompressType"), (int)CompressTypes.Zip); }
             set { UConfig.SetConfig("CompressType", value.ToString()); }
         }
         // 压缩级别
@@ -424,27 +434,27 @@ namespace UZIP2
 
 
         // 最大备份数
-        const int MAXBACK = 5;
+        const int Maxback = 5;
         // 备份密码配置
         public static void BackConfigPage()
         {
-            int BFileNumber = SConvert.ToInt(UConfig.GetConfig("BackPageNum"), 1);
-            UConfig.SetConfig("BackPageNum", (BFileNumber >= MAXBACK ? 1 : BFileNumber + 1).ToString());
-            string BackConfigPage = BasePath + ConfigFileForder + "PasswordPage.config";
-            string BackConfigForder = BasePath + ConfigFileForder + "Backup\\";
-            string BackConfigPageTo = BackConfigForder + "PasswordPage.config" + ".backup0" + BFileNumber;
-            if (Directory.Exists(BackConfigForder) == false) Directory.CreateDirectory(BackConfigForder);
-            if (File.Exists(BackConfigPage)) File.Copy(BackConfigPage, BackConfigPageTo, true);
+            int bFileNumber = SConvert.ToInt(UConfig.GetConfig("BackPageNum"), 1);
+            UConfig.SetConfig("BackPageNum", (bFileNumber >= Maxback ? 1 : bFileNumber + 1).ToString());
+            string backConfigPage = BasePath + ConfigFileForder + "PasswordPage.config";
+            string backConfigForder = BasePath + ConfigFileForder + "Backup\\";
+            string backConfigPageTo = backConfigForder + "PasswordPage.config" + ".backup0" + bFileNumber;
+            if (Directory.Exists(backConfigForder) == false) Directory.CreateDirectory(backConfigForder);
+            if (File.Exists(backConfigPage)) File.Copy(backConfigPage, backConfigPageTo, true);
         }
         public static void BackConfigNote()
         {
-            int BFileNumber = SConvert.ToInt(UConfig.GetConfig("BackNoteNum"), 1);
-            UConfig.SetConfig("BackNoteNum", (BFileNumber >= MAXBACK ? 1 : BFileNumber + 1).ToString());
-            string BackConfigNote = BasePath + ConfigFileForder + "PasswordNote.config";
-            string BackConfigForder = BasePath + ConfigFileForder + "Backup\\";
-            string BackConfigNoteTo = BackConfigForder + "PasswordNote.config" + ".backup0" + BFileNumber;
-            if (Directory.Exists(BackConfigForder) == false) Directory.CreateDirectory(BackConfigForder);
-            if (File.Exists(BackConfigNote)) File.Copy(BackConfigNote, BackConfigNoteTo, true);
+            int bFileNumber = SConvert.ToInt(UConfig.GetConfig("BackNoteNum"), 1);
+            UConfig.SetConfig("BackNoteNum", (bFileNumber >= Maxback ? 1 : bFileNumber + 1).ToString());
+            string backConfigNote = BasePath + ConfigFileForder + "PasswordNote.config";
+            string backConfigForder = BasePath + ConfigFileForder + "Backup\\";
+            string backConfigNoteTo = backConfigForder + "PasswordNote.config" + ".backup0" + bFileNumber;
+            if (Directory.Exists(backConfigForder) == false) Directory.CreateDirectory(backConfigForder);
+            if (File.Exists(backConfigNote)) File.Copy(backConfigNote, backConfigNoteTo, true);
         }
     }
 
@@ -452,13 +462,13 @@ namespace UZIP2
     public class Password
     {
         // 密码上限
-        public const int PWMAX = 10000;
+        public const int Pwmax = 10000;
         // 密码数据
         public List<string> Passwords = new List<string>();
         // 密码字段名
         public string PasswordName = null;
         // 配置文件操作工具
-        private Config PWConfig = null;
+        private Config _pwConfig = null;
         // 获取密码数
         public int Count
         {
@@ -467,15 +477,15 @@ namespace UZIP2
         public Password(string name, Config c)
         {
             PasswordName = name;
-            PWConfig = c;
+            _pwConfig = c;
         }
         // 载入所有密码数据
         public void LoadPasswords()
         {
             string p = null;
-            for (int i = 0; i < PWMAX; i++)
+            for (int i = 0; i < Pwmax; i++)
             {
-                p = PWConfig.GetConfig(PasswordName + i, null);
+                p = _pwConfig.GetConfig(PasswordName + i, null);
                 if (p == null || p == "") break;
                 Passwords.Add(p);
             }
@@ -487,27 +497,27 @@ namespace UZIP2
             int i = 0;
             foreach (string p in Passwords)
             {
-                PWConfig.PassiveConfig(PasswordName + i, p);
+                _pwConfig.PassiveConfig(PasswordName + i, p);
                 i++;
             }
             // 添加结尾标记
-            PWConfig.PassiveConfig(PasswordName + i, null);
+            _pwConfig.PassiveConfig(PasswordName + i, null);
 
             // 保存配置文件
-            PWConfig.PassiveConfig();
+            _pwConfig.PassiveConfig();
         }
 
         // 添加一个密码，并写入配置。容量超过返回Null 否则返回字符串
         public string AddPassword(string pw)
         {
-            if (Count >= PWMAX) return null;
+            if (Count >= Pwmax) return null;
             else
             {
                 Passwords.Add(pw);
-                PWConfig.PassiveConfig(PasswordName + (Count - 1), pw);
+                _pwConfig.PassiveConfig(PasswordName + (Count - 1), pw);
                 // 重新添加结尾标记
-                PWConfig.PassiveConfig(PasswordName + (Count), null);
-                PWConfig.PassiveConfig();
+                _pwConfig.PassiveConfig(PasswordName + (Count), null);
+                _pwConfig.PassiveConfig();
                 return pw;
             }
         }
@@ -532,9 +542,9 @@ namespace UZIP2
             if (c <= 0) return null;
             string deletepw = GetLastPassword();
             Passwords.RemoveAt(c - 1);
-            PWConfig.PassiveConfig(PasswordName + (c - 1), null);
+            _pwConfig.PassiveConfig(PasswordName + (c - 1), null);
             // 保存配置文件
-            PWConfig.PassiveConfig();
+            _pwConfig.PassiveConfig();
             SavePasswords();
             return deletepw;
         }
@@ -542,7 +552,7 @@ namespace UZIP2
         // 检查密码长度 超出返回true
         public bool CheckPassword(List<string> li)
         {
-            if (li != null && (li.Count()) > PWMAX) return true;
+            if (li != null && (li.Count()) > Pwmax) return true;
             else return false;
         }
 
@@ -554,7 +564,7 @@ namespace UZIP2
 
             foreach (string l in li)
             {
-                if (Count < PWMAX) Passwords.Add(l);
+                if (Count < Pwmax) Passwords.Add(l);
             }
             SavePasswords();
             return true;
@@ -574,8 +584,8 @@ namespace UZIP2
         public void ClearPassword()
         {
             Passwords = new List<string>();
-            PWConfig.PassiveConfig(PasswordName + 0, null);
-            PWConfig.PassiveConfig();
+            _pwConfig.PassiveConfig(PasswordName + 0, null);
+            _pwConfig.PassiveConfig();
         }
         // 带回车的字符串段 转换为 列表list
         public static List<string> StringToList(string str)
@@ -627,7 +637,7 @@ namespace UZIP2
             {
                 string uMessage = cmd.TestFile(f, Passwords[i]);
                 //MessageBox.Show(uMessage);
-                if (UCmd.IsOK(uMessage))
+                if (UCmd.IsOk(uMessage))
                 {
                     return Passwords[i];
                 }
@@ -774,13 +784,13 @@ namespace UZIP2
     // 压缩格式
     public enum CompressTypes
     {
-        zip = 0,        // zip 0,1,3,5,7,9
-        zip7 = 1,       // 7z 0,1,3,5,7,9
-        bzip2 = 2,		// bz 1,3,5,7,9
-        gzip = 3,		// gz 1,5,7,9
-        tar = 4,		// tar 0
-        wim = 5,		// wim 0
-        xz = 6,			// xz 1,3,5,7,9
+        Zip = 0,        // zip 0,1,3,5,7,9
+        Zip7 = 1,       // 7z 0,1,3,5,7,9
+        Bzip2 = 2,		// bz 1,3,5,7,9
+        Gzip = 3,		// gz 1,5,7,9
+        Tar = 4,		// tar 0
+        Wim = 5,		// wim 0
+        Xz = 6,			// xz 1,3,5,7,9
     }
 
     // 提示模式

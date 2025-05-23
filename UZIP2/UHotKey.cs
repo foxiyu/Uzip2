@@ -11,19 +11,19 @@ namespace UZIP2
 {
     class UHotKey
     {
-        static IntPtr Handle;
-        static Int32 AutoHotKeys = 0x9999;
-        public Int32 ID;
-        public bool isRegister = false;
-        UInt32 KMod = 0x0000;
-        UInt32 KKey = 0x0000;
+        static IntPtr _handle;
+        static Int32 _autoHotKeys = 0x9999;
+        public Int32 Id;
+        public bool IsRegister = false;
+        UInt32 _kMod = 0x0000;
+        UInt32 _kKey = 0x0000;
 
         public UHotKey(MainWindow mw)
         {
             // 获取窗口句柄
-            Handle = new WindowInteropHelper(mw).Handle;
-            ID = AutoHotKeys;
-            AutoHotKeys--;
+            _handle = new WindowInteropHelper(mw).Handle;
+            Id = _autoHotKeys;
+            _autoHotKeys--;
 
         }
 
@@ -33,36 +33,36 @@ namespace UZIP2
         public static extern bool UnregisterHotKey(IntPtr hWnd, int id);
         // 自定义快捷键事件
         //public const Int32 HOTKEY_PASTE = 0x9999;
-        public void SetHotKey(UKey Key, bool Alt = false, bool Shift = false, bool Ctrl = false)
+        public void SetHotKey(UKey key, bool alt = false, bool shift = false, bool ctrl = false)
         {
-            KMod = 0;
-            if (Alt) KMod |= 0x0001;
-            if (Shift) KMod |= 0x0004;
-            if (Ctrl) KMod |= 0x0002;
-            KKey = (UInt32)Key;
+            _kMod = 0;
+            if (alt) _kMod |= 0x0001;
+            if (shift) _kMod |= 0x0004;
+            if (ctrl) _kMod |= 0x0002;
+            _kKey = (UInt32)key;
         }
         // 注册快捷键
         public void Register()
         {
-            if (IsOK())
+            if (IsOk())
             {
-                if (isRegister) Unregister();
+                if (IsRegister) Unregister();
 
-                RegisterHotKey(Handle, ID, KMod, KKey);
-                isRegister = true;
+                RegisterHotKey(_handle, Id, _kMod, _kKey);
+                IsRegister = true;
             }
 
         }
         // 取消注册快捷键
         public void Unregister()
         {
-            UnregisterHotKey(Handle, ID);
+            UnregisterHotKey(_handle, Id);
         }
         // 检查快捷键是否可用
-        public bool IsOK()
+        public bool IsOk()
         {
-            if (KMod == 0x0000) return false;
-            if (KKey == 0x0000) return false;
+            if (_kMod == 0x0000) return false;
+            if (_kKey == 0x0000) return false;
             return true;
         }
     }
