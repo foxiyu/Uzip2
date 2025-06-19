@@ -16,15 +16,15 @@
         <Grid>
             <Button x:Name="BOk" Content="关闭" Style="{StaticResource MButton}" HorizontalAlignment="Center" Height="30" Margin="25,214.7,25,0" VerticalAlignment="Top" Width="220" d:IsHidden="True" Visibility="Hidden"/>
             <Label x:Name="BClose" Content="✖" Margin="230.67,13.834,14.33,231.166" HorizontalAlignment="Center" VerticalAlignment="Center" Width="25" Height="25" MouseEnter="BClose_MouseEnter" MouseLeave="BClose_MouseLeave" MouseLeftButtonDown="BClose_MouseLeftButtonDown"/>
-            <RichTextBox x:Name="BResults" HorizontalAlignment="Center" Height="175.866" Margin="20,38.834,20,55.3" VerticalAlignment="Center" Width="230" Block.LineHeight="2" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" IsReadOnly="True">
+            <RichTextBox x:Name="BResults" HorizontalAlignment="Center" Height="188.866" Margin="20,38.834,20,45.3" VerticalAlignment="Center" Width="230" Block.LineHeight="2" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" IsReadOnly="True">
                 <FlowDocument PageWidth="1000">
                     <Paragraph>
                         <Run Text=""/>
                     </Paragraph>
                 </FlowDocument>
             </RichTextBox>
-            <Button x:Name="OpenFilePath" Content="打开文件目录" Style="{StaticResource MButton_F}" HorizontalAlignment="Left" Height="24" Margin="20,220.7,0,0" VerticalAlignment="Top" Width="112" FontSize="12" Click="OpenFilePath_Click" />
-            <Button x:Name="OpenOutPath" Content="打开输出目录" Style="{StaticResource MButton_F}" HorizontalAlignment="Left" Height="24" Margin="137,220.7,0,0" VerticalAlignment="Top" Width="112" FontSize="12" Click="OpenOutPath_Click" />
+            <Button x:Name="OpenFilePath" Content="打开文件目录" Style="{StaticResource MButton_F}" HorizontalAlignment="Left" Height="24" Margin="20,228.7,0,0" VerticalAlignment="Top" Width="112" FontSize="12" Click="OpenFilePath_Click" />
+            <Button x:Name="OpenOutPath" Content="打开输出目录" Style="{StaticResource MButton_F}" HorizontalAlignment="Left" Height="24" Margin="137,228.7,0,0" VerticalAlignment="Top" Width="112" FontSize="12" Click="OpenOutPath_Click" />
 
         </Grid>
     </Grid>

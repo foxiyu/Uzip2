@@ -82,6 +82,7 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <!--密码收集器-->
         <Style x:Key="MButton_F2" TargetType="Button">
             <Setter Property="Foreground" Value="Gray"/>
             <Setter Property="BorderThickness" Value="1"/>
@@ -104,6 +105,7 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <!--退出-->
         <Style x:Key="MButtonIMG_Return" TargetType="Button">
             <Setter Property="Foreground" Value="Gray"/>
             <Setter Property="BorderThickness" Value="1"/>
@@ -129,6 +131,7 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <!--返回-->
         <Style x:Key="MButtonIMG_Cancel" TargetType="Button">
             <Setter Property="Foreground" Value="Gray"/>
             <Setter Property="BorderThickness" Value="1"/>
@@ -154,6 +157,7 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <!--删除-->
         <Style x:Key="MButtonIMG_Del" TargetType="Button">
             <Setter Property="Foreground" Value="Gray"/>
             <Setter Property="BorderThickness" Value="1"/>
@@ -179,6 +183,7 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <!--移动-->
         <Style x:Key="MButtonIMG_Move" TargetType="Button">
             <Setter Property="Foreground" Value="Gray"/>
             <Setter Property="BorderThickness" Value="1"/>
@@ -215,7 +220,7 @@
                     <ControlTemplate TargetType="Button">
                         <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True" CornerRadius="5">
                             <Grid>
-                                <Image x:Name="image"  Height="50" Width="50" VerticalAlignment="Center" HorizontalAlignment="Center"  Source="UMMini.png" Margin="0" />
+                                <Image x:Name="image"  Height="50" Width="50" VerticalAlignment="Center" HorizontalAlignment="Center"  Source="UMMini.png" Margin="0,0,0,0" />
                                 <TextBlock x:Name="textblock" Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,6,0,0" FontSize="18"/>
                                 
                             </Grid>

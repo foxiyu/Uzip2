@@ -1,7 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
-using System.Windows.Input;
 
 namespace UZIP2
 {
@@ -39,14 +38,14 @@ namespace UZIP2
         /// 获取所有配置文件
         /// </summary>
         /// <returns></returns>
-        public Dictionary<string, string> GetConfig()
-        {
-            Dictionary<string, string> dict = new Dictionary<string, string>();
-            foreach (string key in this.ConfigObject.AppSettings.Settings.AllKeys)
-                dict.Add(key, this.ConfigObject.AppSettings.Settings[key].Value);
+        //public Dictionary<string, string> GetConfig()
+        //{
+        //    Dictionary<string, string> dict = new Dictionary<string, string>();
+        //    foreach (string key in this.ConfigObject.AppSettings.Settings.AllKeys)
+        //        dict.Add(key, this.ConfigObject.AppSettings.Settings[key].Value);
 
-            return dict;
-        }
+        //    return dict;
+        //}
 
         /// <summary>
         /// 根据键值获取配置文件
@@ -134,172 +133,172 @@ namespace UZIP2
         /// </summary>
         /// <param name="dict">键值集合</param>
         /// <returns></returns>
-        public bool SetConfig(Dictionary<string, string> dict)
-        {
-            try
-            {
-                if (dict == null || dict.Count == 0)
-                    return false;
+        //public bool SetConfig(Dictionary<string, string> dict)
+        //{
+        //    try
+        //    {
+        //        if (dict == null || dict.Count == 0)
+        //            return false;
 
-                //Configuration conf = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
-                foreach (string key in dict.Keys)
-                {
-                    if (!this.ConfigObject.AppSettings.Settings.AllKeys.Contains(key))
-                        this.ConfigObject.AppSettings.Settings.Add(key, dict[key]);
-                    else
-                        this.ConfigObject.AppSettings.Settings[key].Value = dict[key];
-                }
+        //        //Configuration conf = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
+        //        foreach (string key in dict.Keys)
+        //        {
+        //            if (!this.ConfigObject.AppSettings.Settings.AllKeys.Contains(key))
+        //                this.ConfigObject.AppSettings.Settings.Add(key, dict[key]);
+        //            else
+        //                this.ConfigObject.AppSettings.Settings[key].Value = dict[key];
+        //        }
 
-                this.ConfigObject.Save(ConfigurationSaveMode.Modified);
+        //        this.ConfigObject.Save(ConfigurationSaveMode.Modified);
 
-                return true;
-            }
-            catch { return false; }
-        }
+        //        return true;
+        //    }
+        //    catch { return false; }
+        //}
     }
 
-    public class ItemsSection : ConfigurationSection
-    {
-        [ConfigurationProperty("items", IsRequired = true)]
-        public string Category
-        {
-            get
-            {
-                return (string)base["Category"];
-            }
+    //public class ItemsSection : ConfigurationSection
+    //{
+    //    [ConfigurationProperty("items", IsRequired = true)]
+    //    public string Category
+    //    {
+    //        get
+    //        {
+    //            return (string)base["Category"];
+    //        }
 
-            set
-            {
-                base["Category"] = value;
-            }
-        }
-        [ConfigurationProperty("", IsDefaultCollection = true)]
-        public ItemElementCollection Books
-        {
-            get
-            {
-                return (ItemElementCollection)base[""];
-            }
-        }
-    }
+    //        set
+    //        {
+    //            base["Category"] = value;
+    //        }
+    //    }
+    //    [ConfigurationProperty("", IsDefaultCollection = true)]
+    //    public ItemElementCollection Books
+    //    {
+    //        get
+    //        {
+    //            return (ItemElementCollection)base[""];
+    //        }
+    //    }
+    //}
 
-    public class ItemElementCollection : ConfigurationElementCollection
-    {
-        protected override ConfigurationElement CreateNewElement()
-        {
-            return new ItemElement();
-        }
+    //public class ItemElementCollection : ConfigurationElementCollection
+    //{
+    //    protected override ConfigurationElement CreateNewElement()
+    //    {
+    //        return new ItemElement();
+    //    }
 
-        protected override object GetElementKey(ConfigurationElement element)
-        {
-            return ((ItemElement)element).Name;
-        }
+    //    protected override object GetElementKey(ConfigurationElement element)
+    //    {
+    //        return ((ItemElement)element).Name;
+    //    }
 
-        public override ConfigurationElementCollectionType CollectionType
-        {
-            get
-            {
-                return ConfigurationElementCollectionType.BasicMap;
-            }
-        }
-        protected override string ElementName
-        {
-            get
-            {
-                return "item";
-            }
-        }
-        public ItemElement this[int index]
-        {
-            get
-            {
-                return (ItemElement)BaseGet(index);
-            }
-            set
-            {
-                if (BaseGet(index) != null)
-                {
-                    BaseRemoveAt(index);
-                }
-                BaseAdd(index, value);
-            }
+    //    public override ConfigurationElementCollectionType CollectionType
+    //    {
+    //        get
+    //        {
+    //            return ConfigurationElementCollectionType.BasicMap;
+    //        }
+    //    }
+    //    protected override string ElementName
+    //    {
+    //        get
+    //        {
+    //            return "item";
+    //        }
+    //    }
+    //    public ItemElement this[int index]
+    //    {
+    //        get
+    //        {
+    //            return (ItemElement)BaseGet(index);
+    //        }
+    //        set
+    //        {
+    //            if (BaseGet(index) != null)
+    //            {
+    //                BaseRemoveAt(index);
+    //            }
+    //            BaseAdd(index, value);
+    //        }
 
-        }
-    }
+    //    }
+    //}
 
-    public class ItemElement : ConfigurationElement
-    {
-        [ConfigurationProperty("name", IsRequired = true)]
-        public string Name
-        {
-            get
-            {
-                return (string)base["name"];
-            }
+    //public class ItemElement : ConfigurationElement
+    //{
+    //    [ConfigurationProperty("name", IsRequired = true)]
+    //    public string Name
+    //    {
+    //        get
+    //        {
+    //            return (string)base["name"];
+    //        }
 
-            set
-            {
-                base["name"] = value;
-            }
-        }
+    //        set
+    //        {
+    //            base["name"] = value;
+    //        }
+    //    }
 
-        [ConfigurationProperty("icon", IsRequired = true)]
+    //    [ConfigurationProperty("icon", IsRequired = true)]
 
-        public string Icon
-        {
-            get
-            {
-                return (string)base["icon"];
-            }
+    //    public string Icon
+    //    {
+    //        get
+    //        {
+    //            return (string)base["icon"];
+    //        }
 
-            set
-            {
-                base["icon"] = value;
-            }
-        }
+    //        set
+    //        {
+    //            base["icon"] = value;
+    //        }
+    //    }
 
-        [ConfigurationProperty("assembly", IsRequired = true)]
-        public string Assembly
-        {
-            get
-            {
-                return (string)base["assembly"];
-            }
+    //    [ConfigurationProperty("assembly", IsRequired = true)]
+    //    public string Assembly
+    //    {
+    //        get
+    //        {
+    //            return (string)base["assembly"];
+    //        }
 
-            set
-            {
-                base["assembly"] = value;
-            }
-        }
+    //        set
+    //        {
+    //            base["assembly"] = value;
+    //        }
+    //    }
 
-        [ConfigurationProperty("target", IsRequired = true)]
-        public string Target
-        {
-            get
-            {
-                return (string)base["target"];
-            }
+    //    [ConfigurationProperty("target", IsRequired = true)]
+    //    public string Target
+    //    {
+    //        get
+    //        {
+    //            return (string)base["target"];
+    //        }
 
-            set
-            {
-                base["target"] = value;
-            }
-        }
+    //        set
+    //        {
+    //            base["target"] = value;
+    //        }
+    //    }
 
-        [ConfigurationProperty("kind", IsRequired = true)]
-        public string Kind
-        {
-            get
-            {
-                return (string)base["kind"];
-            }
+    //    [ConfigurationProperty("kind", IsRequired = true)]
+    //    public string Kind
+    //    {
+    //        get
+    //        {
+    //            return (string)base["kind"];
+    //        }
 
-            set
-            {
-                base["name"] = value;
-            }
-        }
-    }
+    //        set
+    //        {
+    //            base["name"] = value;
+    //        }
+    //    }
+    //}
 }
 
 //库来源

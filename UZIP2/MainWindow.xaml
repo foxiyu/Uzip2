@@ -15,7 +15,7 @@
     </Window.Resources>
     <Grid HorizontalAlignment="Left" Height="270" Margin="0,0,0,0" VerticalAlignment="Top" Width="520">
 
-        <Border x:Name="UBoard" BorderThickness="1" HorizontalAlignment="Left" Height="250" Margin="10,0,0,0" VerticalAlignment="Center" Width="510" CornerRadius="5" Background="White">
+        <Border x:Name="UBoard" BorderThickness="1" HorizontalAlignment="Left" Height="255" Margin="10,10,0,0" VerticalAlignment="Top" Width="510" CornerRadius="5" Background="White">
             <Border.Effect>
                 <DropShadowEffect BlurRadius="10" Direction="0" RenderingBias="Quality" ShadowDepth="0" Opacity=".2"/>
             </Border.Effect>
@@ -49,8 +49,8 @@
 
         </Grid>
         <Grid x:Name="WSet" HorizontalAlignment="Left" Height="250" Margin="259,10,0,0" VerticalAlignment="Top" Width="250">
-            <Rectangle Stroke="#FFD3D3D3" Height="230" StrokeThickness="1" StrokeDashArray="4 4" SnapsToDevicePixels="True" Width="1" HorizontalAlignment="Left"/>
-            <TabControl HorizontalAlignment="Left" Height="251" Margin="10,9,0,0" VerticalAlignment="Top" Width="230" >
+            <Rectangle Stroke="#FFD3D3D3" Height="225" StrokeThickness="1" StrokeDashArray="4 4" SnapsToDevicePixels="True" Width="1" HorizontalAlignment="Left"/>
+            <TabControl HorizontalAlignment="Left" Height="235" Margin="10,9,0,0" VerticalAlignment="Top" Width="230" >
                 <TabItem x:Name="BTabMain" Header="主程序" Width="75" Height="20" HorizontalAlignment="Center" Foreground="Gray" BorderBrush="LightGray" FontSize="14">
                     <Grid Background="White">
                         <ScrollViewer Template="{StaticResource MyScrollViewer}" Grid.Column="0" Margin="0" HorizontalAlignment="Left" HorizontalScrollBarVisibility="Disabled" VerticalAlignment="Top" Width="224" VerticalScrollBarVisibility="Auto">
@@ -82,14 +82,15 @@
                             <ColumnDefinition Width="22*"/>
                             <ColumnDefinition Width="53*"/>
                         </Grid.ColumnDefinitions>
-                        <ScrollViewer Template="{StaticResource MyScrollViewer}" Grid.Column="0"  Grid.ColumnSpan="2" Margin="0" HorizontalAlignment="Left" Height="203" VerticalAlignment="Top" Width="224" VerticalScrollBarVisibility="Auto">
-                            <StackPanel Orientation="Vertical" ScrollViewer.VerticalScrollBarVisibility="Visible" Width="224" Height="640" Margin="0,0,0,0" >
+                        <ScrollViewer Template="{StaticResource MyScrollViewer}" Grid.Column="0"  Grid.ColumnSpan="2" Margin="0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="224" VerticalScrollBarVisibility="Auto">
+                            <StackPanel Orientation="Vertical" Width="224" Margin="0" >
                                 <Grid >
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="41*"/>
                                         <ColumnDefinition Width="133*"/>
                                         <ColumnDefinition Width="50*"/>
                                     </Grid.ColumnDefinitions>
+                                    <!-- 解压模式 -->
                                     <Grid x:Name="GExtractTo" Grid.ColumnSpan="3" Margin="2.5,4,18.207,570.833">
                                         <ComboBox x:Name="BExtractOutMode" HorizontalAlignment="Left" Height="24" Margin="67.5,2,0,0" VerticalAlignment="Top" Width="135.793" Foreground="Gray" FontSize="14" BorderBrush="Gray" ScrollViewer.VerticalScrollBarVisibility="Visible" MaxHeight="300" MaxDropDownHeight="160" SelectionChanged="BExtractOutMode_SelectionChanged" MouseEnter="Label_MouseEnter" MouseLeave="B_MouseLeave">
                                             <ComboBoxItem Content=" 文件所在目录" Foreground="Gray"/>
@@ -106,6 +107,7 @@
                                         </ComboBox>
                                         <Label Content="解压到" HorizontalAlignment="Left" Height="27.167" VerticalAlignment="Top" Width="71.5" Foreground="Gray" FontSize="14" MouseEnter="Label_MouseEnter" MouseLeave="B_MouseLeave"/>
                                     </Grid>
+                                    <!-- 覆盖模式 -->
                                     <Grid x:Name="GCoverMode" Grid.ColumnSpan="3" Margin="2.5,36,18.207,538.833">
                                         <ComboBox x:Name="BExtractCoverMode" HorizontalAlignment="Left" Height="24" Margin="67.5,2,0,0" VerticalAlignment="Top" Width="135.793" Foreground="Gray" FontSize="14" BorderBrush="Gray" SelectionChanged="BExtractCoverMode_SelectionChanged" MouseEnter="Label_MouseEnter_1" MouseLeave="B_MouseLeave">
                                             <ComboBoxItem Content=" 跳过重复文件" Foreground="Gray"/>
@@ -115,15 +117,18 @@
                                         </ComboBox>
                                         <Label Content="覆盖模式" HorizontalAlignment="Left" Height="27.167" VerticalAlignment="Top" Width="71.5" Foreground="Gray" FontSize="14" MouseEnter="Label_MouseEnter_1" MouseLeave="B_MouseLeave"/>
                                     </Grid>
+                                    <!-- 复选框组 -->
                                     <CheckBox x:Name="BExtractUnknow" Content="尝试解压未知格式" HorizontalAlignment="Left" Height="16" Margin="6.5,70.167,0,0" VerticalAlignment="Top" Width="206.5" Foreground="Gray" BorderBrush="Gray" FontSize="14" Click="BExtractUnknow_Click" MouseLeave="B_MouseLeave" Grid.ColumnSpan="3" MouseEnter="BExtractUnknow_MouseEnter"/>
                                     <CheckBox x:Name="BDeleteFinishFile" Content="解压缩成功后删除原文件" HorizontalAlignment="Left" Height="16" Margin="6.5,94,0,0" VerticalAlignment="Top" Width="200" Foreground="Gray" BorderBrush="Gray" FontSize="14" Click="BDeleteFinishFile_Click" MouseLeave="B_MouseLeave" MouseEnter="BDeleteFinishFile_MouseEnter" Grid.ColumnSpan="3"/>
                                     <CheckBox x:Name="BCreateNewFolder" Content="自动创建文件夹" HorizontalAlignment="Left" Height="16" Margin="6.5,118,0,0" VerticalAlignment="Top" Width="200" Foreground="Gray" BorderBrush="Gray" FontSize="14" Click="BCreateNewFolder_Click" MouseLeave="B_MouseLeave" MouseEnter="BCreateNewFolder_MouseEnter" Grid.ColumnSpan="3"/>
                                     <CheckBox x:Name="BNameToPassword" Content="从文件名提取密码" HorizontalAlignment="Left" Height="16" Margin="6.5,166,0,0" VerticalAlignment="Top" Width="145.293" Foreground="Gray" BorderBrush="Gray" FontSize="14" Click="BNameToPassword_Click" MouseLeave="B_MouseLeave" MouseEnter="BNameToPassword_MouseEnter" Grid.ColumnSpan="2"/>
+                                    <!-- 文件过滤 -->
                                     <Grid x:Name="GExtractFilter" Grid.ColumnSpan="3" Margin="1,184,13,382">
                                         <TextBox x:Name="BExtractFilter" HorizontalAlignment="Left" Height="64" Margin="6,24,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="200" Foreground="Gray" BorderBrush="Gray" FontSize="12" MouseLeave="B_MouseLeave" VerticalScrollBarVisibility="Auto" MouseEnter="BExtractFilter_MouseEnter" />
                                         <Label Content="文件过滤" HorizontalAlignment="Left" Height="28" VerticalAlignment="Top" Width="210" Foreground="Gray" FontSize="14" MouseEnter="BExtractFilter1" MouseLeave="B_MouseLeave"/>
                                     </Grid>
-                                    <Grid x:Name="GExtractCustomize" Grid.ColumnSpan="3" Margin="1,278,11,0">
+                                    <!-- 动态生成自定义目录 -->
+                                    <Grid x:Name="GExtractCustomize" Grid.ColumnSpan="3" Margin="1,278,11,20">
                                         <Rectangle Stroke="#FFD3D3D3" Height="1" Width="190" HorizontalAlignment="Left" Margin="7.5,22,0,0" VerticalAlignment="Top"/>
                                         <Label Content="自定义目录" HorizontalAlignment="Left" Height="27.167" Margin="1.5,0,0,0" VerticalAlignment="Top" Width="89.5" Foreground="DarkGray" FontSize="12"/>
                                         <Grid x:Name="GCustomizeFolder1" Margin="0,26,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" >

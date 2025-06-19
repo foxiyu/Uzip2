@@ -1,17 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
 
 
 namespace UZIP2
@@ -111,8 +104,8 @@ namespace UZIP2
                 RichEdit.AddText("压缩失败或可能有错误\n请检查文件是否被其他程序占用\n ", Brushes.Green);
         }
 
-        // 用于输出解压成果的程序，
-        public void OutExtractResult(List<string> ls, List<string> lf)
+        // 用于输出解压成果的程序
+        public void OutExtractResult(List<string> ls, List<string> lf, List<string> pl)
         {
             OutPath = UCmdPathHelp.UExtractPath();
             string g = "-\n";
@@ -128,17 +121,16 @@ namespace UZIP2
             if (lf.Count > 0) RichEdit.AddText("解压失败 " + lf.Count + "个\n", Brushes.Red);
             else RichEdit.AddText("\n");
 
-
-
             RichEdit.AddText(g);
 
             if (ls.Count > 0)
             {
                 RichEdit.AddText("解压成功的文件" + del, Brushes.Green);
                 // 成功列表输出
-                foreach (string f in ls)
+                foreach (var item in ls.Zip(pl, (f, p) => new { File = f, Password = p }))
                 {
-                    RichEdit.AddText("✔ " + Path.GetFileName(f) + "\n", Brushes.Green);
+                    // 打印文件名和对应的解压密码 如果没密码则打印无密码
+                    RichEdit.AddText($"✔ {Path.GetFileName(item.File)}\n" + $"{(string.IsNullOrEmpty(item.Password) ? "（该文件无密码）" : $"（解压密码：{item.Password}）")}\n\n", Brushes.Green);
                 }
                 RichEdit.AddText(g);
             }
@@ -155,11 +147,12 @@ namespace UZIP2
 
         }
 
+        //  用于打开输出目录
         private void OpenOutPath_Click(object sender, RoutedEventArgs e)
         {
             Process.Start("explorer.exe", OutPath);
         }
-
+        //  用于打开输入目录
         private void OpenFilePath_Click(object sender, RoutedEventArgs e)
         {
             Process.Start("explorer.exe", FilePath);

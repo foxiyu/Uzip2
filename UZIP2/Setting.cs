@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Security.RightsManagement;
+using System.Globalization;
 
 namespace UZIP2
 {
@@ -11,7 +11,7 @@ namespace UZIP2
         // 命令行或右键菜单模式
         public static bool IsCmdMode = false;
         // 程序信息
-        public static string UZip = "UZip2.25 by liuyu000\nFrom www.52pojie.cn";
+        public static string UZip = "UZip2 2.26 by liuyu000\nFrom www.52pojie.cn";
         // 程序状态
         public static RunStatus RunState = RunStatus.Normal;
         // 解压压缩中断
@@ -134,11 +134,11 @@ namespace UZIP2
             set { UConfig.SetConfig("BCMode", value.ToString()); }
         }
         // 是否开启NanaZip模式
-        public static bool NNZ
-        {
-            get { return SConvert.ToBool(UConfig.GetConfig("NNZMode"), false); }
-            set { UConfig.SetConfig("NNZMode", value.ToString()); }
-        }
+        //public static bool NNZ
+        //{
+        //    get { return SConvert.ToBool(UConfig.GetConfig("NNZMode"), false); }
+        //    set { UConfig.SetConfig("NNZMode", value.ToString()); }
+        //}
         // 显示Debug模式，仅通过修改配置文件开启，开启后显示Debug模式选项
         public static bool ShowDebug
         {
@@ -396,11 +396,11 @@ namespace UZIP2
             set { UConfig.SetConfig("HideZipContent", value.ToString()); }
         }
         // 压缩密码选项，弹窗面板
-        public static int PasswordModePop
-        {
-            get { return SConvert.ToInt(UConfig.GetConfig("PasswordModePop"), (int)SetPasswords.No); }
-            set { UConfig.SetConfig("PasswordModePop", value.ToString()); }
-        }
+        //public static int PasswordModePop
+        //{
+        //    get { return SConvert.ToInt(UConfig.GetConfig("PasswordModePop"), (int)SetPasswords.No); }
+        //    set { UConfig.SetConfig("PasswordModePop", value.ToString()); }
+        //}
         // 每个都压缩的到单独文件
         public static bool CompressAlone
         {
@@ -570,16 +570,16 @@ namespace UZIP2
             return true;
         }
         // 删除若干密码
-        public List<string> DeletePassword(List<string> li)
-        {
-            if (li == null) return null;
-            foreach (string l in li)
-            {
-                Passwords.Remove(l);
-            }
-            SavePasswords();
-            return li;
-        }
+        //public List<string> DeletePassword(List<string> li)
+        //{
+        //    if (li == null) return null;
+        //    foreach (string l in li)
+        //    {
+        //        Passwords.Remove(l);
+        //    }
+        //    SavePasswords();
+        //    return li;
+        //}
         // 清空密码库
         public void ClearPassword()
         {
@@ -641,6 +641,10 @@ namespace UZIP2
                 {
                     return Passwords[i];
                 }
+                if (UCmd.IsNot(uMessage))
+                {
+                    return null;
+                }
             }
             return null;
         }
@@ -650,40 +654,54 @@ namespace UZIP2
     // 字符串 转为 INT DOUBLE BOOL转换，防止异常,可设置默认值
     public static class SConvert
     {
-        public static int ToInt(string i, int i0 = 0)
+        public static int ToInt(string input, int defaultValue = 0)
         {
-            if (i == null) return i0;
-            try
-            {
-                return int.Parse(i);
-            }
-            catch
-            {
-                return i0;
-            }
+            if (string.IsNullOrWhiteSpace(input))
+                return defaultValue;
+
+            // 兼容数字格式：允许千位分隔符、正负号、首尾空格
+            return int.TryParse(
+                input.Trim(),
+                NumberStyles.AllowLeadingSign | NumberStyles.AllowThousands,
+                CultureInfo.InvariantCulture,
+                out int result
+            ) ? result : defaultValue;
         }
         public static double ToDouble(string d, double d0 = 0)
         {
-            if (d == null) return d0;
-            try
-            {
-                return double.Parse(d);
-            }
-            catch
-            {
+            if (string.IsNullOrWhiteSpace(d))
                 return d0;
-            }
+
+            // 使用不变文化设置解析，避免因系统区域设置导致的解析问题
+            return double.TryParse(d,
+                   NumberStyles.Any,
+                   CultureInfo.InvariantCulture,
+                   out double result)
+                ? result
+                : d0;
         }
         public static bool ToBool(string b, bool b0 = false)
         {
-            if (b == null) return b0;
-            try
+            if (string.IsNullOrWhiteSpace(b)) return b0;
+
+            string normalized = b.Trim().ToLowerInvariant();
+
+            switch (normalized)
             {
-                return bool.Parse(b);
-            }
-            catch
-            {
-                return b0;
+                case "true":
+                case "1":
+                case "yes":
+                case "y":
+                case "on":    // 支持类似开关的字符串
+                    return true;
+                case "false":
+                case "0":
+                case "no":
+                case "n":
+                case "off":
+                    return false;
+                default:
+                    return b0; // 无法识别时返回默认值
             }
         }
         public static string ToPathString(string p, string p0 = null)

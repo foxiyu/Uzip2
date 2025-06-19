@@ -266,9 +266,9 @@ namespace UZIP2
         private void WMain_BClose_MouseEnter(object sender, MouseEventArgs e)
         {
             BClose.Foreground = Brushes.Red;
-            if (USetting.RunState == RunStatus.Normal) TipShow("「左击」关闭UZip应用\n「右击」强制结束进程");
-            if (USetting.RunState == RunStatus.EditSetting) TipShow("请先关闭设置面板");
-            if (USetting.RunState == RunStatus.EditPassword) TipShow("请先关闭密码管理面板");
+            if (USetting.RunState == RunStatus.Normal) TipShow(ULanguage.CloseCuttonTip);
+            if (USetting.RunState == RunStatus.EditSetting) TipShow(ULanguage.CloseSetupTip);
+            if (USetting.RunState == RunStatus.EditPassword) TipShow(ULanguage.ClosePasswordManagementTip);
         }
         private void WMain_BClose_MouseLeave(object sender, MouseEventArgs e)
         {
@@ -280,7 +280,7 @@ namespace UZIP2
         private void WMain_XClose_MouseEnter(object sender, MouseEventArgs e)
         {
             XClose.Foreground = Brushes.Red;
-            if (USetting.RunState == RunStatus.Normal) TipShow("「点击」最小化程序");
+            if (USetting.RunState == RunStatus.Normal) TipShow(ULanguage.MinimizeTip);
         }
         private void WMain_XClose_MouseLeave(object sender, MouseEventArgs e)
         {
@@ -309,7 +309,7 @@ namespace UZIP2
         private void UTitle_MouseEnter(object sender, MouseEventArgs e)
         {
             UTitle.Foreground = Brushes.Green;
-            if (USetting.RunState == RunStatus.Normal) TipShow("选择软件的工作模式");
+            if (USetting.RunState == RunStatus.Normal) TipShow(ULanguage.SelectMode);
         }
         private void UTitle_MouseLeave(object sender, MouseEventArgs e)
         {
@@ -382,7 +382,7 @@ namespace UZIP2
             UBoard.BeginAnimation(Border.WidthProperty, new DoubleAnimation(250, 60, TimeSpan.FromSeconds(.2)));
             UBoard.BeginAnimation(Border.HeightProperty, new DoubleAnimation(250, 60, TimeSpan.FromSeconds(.2)));
             BMiniPatse.Content = USetting.PwPaper.Count.ToString();
-            BMiniPatse.ToolTip = "左击贴入密码，右击显示菜单\n最后贴入的密码：\n" + USetting.PwPaper.GetLastPassword();
+            BMiniPatse.ToolTip = ULanguage.PasswordCollectionTip + USetting.PwPaper.GetLastPassword();
             TipShowEnd();
             this.Topmost = true;
         }
@@ -492,7 +492,7 @@ namespace UZIP2
                 }
                 else
                 {
-                    TipShow("密码纸已经满了，写不下更多密码了！", TipMods.WarnRed);
+                    TipShow(ULanguage.PastePasswordTip, TipMods.WarnRed);
                 }
             }
             if (USetting.RunState == RunStatus.MiniMode)
@@ -503,7 +503,7 @@ namespace UZIP2
                 if (str != null)
                 {
                     BMiniPatse.Content = USetting.PwPaper.Count.ToString();
-                    BMiniPatse.ToolTip = "左击贴入密码，右击显示菜单\n最后贴入的密码：\n" + USetting.PwPaper.GetLastPassword();
+                    BMiniPatse.ToolTip = ULanguage.PasswordCollectionTip + USetting.PwPaper.GetLastPassword();
                 }
                 else
                 {
@@ -540,9 +540,9 @@ namespace UZIP2
         private void BPasswordPatse_MouseEnter(object sender, MouseEventArgs e)
         {
 
-            if (USetting.RunState == RunStatus.Normal) TipShow("「左击」贴入密码\n「右击」管理密码");
-            if (USetting.RunState == RunStatus.EditSetting) TipShow("请先关闭设置面板");
-            if (USetting.RunState == RunStatus.EditPassword) TipShow("请先关闭密码管理面板");
+            if (USetting.RunState == RunStatus.Normal) TipShow(ULanguage.PasswordCollection);
+            if (USetting.RunState == RunStatus.EditSetting) TipShow(ULanguage.CloseSetupTip);
+            if (USetting.RunState == RunStatus.EditPassword) TipShow(ULanguage.ClosePasswordManagementTip);
         }
 
 
@@ -569,7 +569,7 @@ namespace UZIP2
                     }
                     if (!UTool.CheckPath(s))
                     {
-                        TipShow("您选择的 \"解压到\" 目录不可用", TipMods.WarnRed);
+                        TipShow(ULanguage.ExtractToDirectoryNotAvailable, TipMods.WarnRed);
                         return;
                     }
                 }
@@ -614,9 +614,9 @@ namespace UZIP2
         }
         private void BSetting_MouseEnter(object sender, MouseEventArgs e)
         {
-            if (USetting.RunState == RunStatus.Normal) TipShow("设置应用参数");
-            if (USetting.RunState == RunStatus.EditSetting) TipShow("关闭设置面板");
-            if (USetting.RunState == RunStatus.EditPassword) TipShow("请先关闭密码管理面板");
+            if (USetting.RunState == RunStatus.Normal) TipShow(ULanguage.SetupApplicationParameters);
+            if (USetting.RunState == RunStatus.EditSetting) TipShow(ULanguage.CloseSetupTip);
+            if (USetting.RunState == RunStatus.EditPassword) TipShow(ULanguage.ClosePasswordManagementTip);
 
         }
 
@@ -687,7 +687,6 @@ namespace UZIP2
             _benameBoxIn = 0;
         }
 
-
         private void BCustomizeFolderPathName1_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
         {
             RenameCustomizeFoderNameHelp((Label)sender, 1);
@@ -747,7 +746,7 @@ namespace UZIP2
         }
         private void Label_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("文件的解压位置");
+            TipShow(ULanguage.ExtractPath);
         }
 
         private void BExtractCoverMode_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -762,7 +761,7 @@ namespace UZIP2
         }
         private void Label_MouseEnter_1(object sender, MouseEventArgs e)
         {
-            TipShow("同名文件处理方式");
+            TipShow(ULanguage.SameNameFileHandling);
         }
 
         private void BDeleteFinishFile_Click(object sender, RoutedEventArgs e)
@@ -792,7 +791,7 @@ namespace UZIP2
         }
         private void BCustomize7z_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("使用您安装的7Zip程序\n默认提供：\n7-Zip 24.08 32bit");
+            TipShow(ULanguage.MenuCollection7Zip);
         }
 
         private void BTrimSpace_Click(object sender, RoutedEventArgs e)
@@ -801,7 +800,7 @@ namespace UZIP2
         }
         private void BTrimSpace_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("点击贴入密码纸时\n密码前后的空格将被去除");
+            TipShow(ULanguage.PasswordCollectionSpaceTip);
         }
 
         private void BUseHotKey_Click(object sender, RoutedEventArgs e)
@@ -815,7 +814,7 @@ namespace UZIP2
         }
         private void BUseHotKey_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("使用热键贴入密码。\n注意，会覆盖剪切板的内容！");
+            TipShow(ULanguage.PasswordCollectionHotKeyTip);
         }
 
         private void BSetHotKey_Click(object sender, RoutedEventArgs e)
@@ -838,7 +837,7 @@ namespace UZIP2
 
         private void BExtractUnknow_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("仅解压模式时\n尝试解压未知格式的文件");
+            TipShow(ULanguage.MenuCollectionUnknownFormat);
         }
         private void BExtractUnknow_Click(object sender, RoutedEventArgs e)
         {
@@ -847,25 +846,25 @@ namespace UZIP2
 
         private void BSetHotKey_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("设置热键");
+            TipShow(ULanguage.MenuCollectionHotKey);
         }
 
         private void BNameToPassword_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("使用标识符从文件名中提取密码\n分卷压缩文件无效\n请在右侧输入密码标识符");
+            TipShow(ULanguage.MenuCollectionPasswordIdentifier);
         }
 
         private void BNameFilter_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("例:以#为标识符\n文件名#密码.zip\n 文件名#密码#(1).zip");
+            TipShow(ULanguage.MenuCollectionPasswordIdentifierExample);
         }
         private void BNameFilter2_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("密码标识符，用以分割密码\n省略则为空格\n例如:文件名 密码.zip");
+            TipShow(ULanguage.MenuCollectionPasswordIdentifierSeparator);
         }
         private void BPasswordToName_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("将密码写入到文件名\n将使用右侧标识符");
+            TipShow(ULanguage.MenuCollectionPasswordIdentifierWrite);
         }
         private void BNameToPassword_Click(object sender, RoutedEventArgs e)
         {
@@ -892,7 +891,7 @@ namespace UZIP2
         }
         private void BWindowOnTop_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("UZip始终置其他窗口之上");
+            TipShow(ULanguage.MenuCollectionTopmost);
         }
         // 实验模式只能选择一个 或者不选择 防止递归
         private bool _isModeUpdating = false;
@@ -918,7 +917,7 @@ namespace UZIP2
 
         private void BBCMode_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("使用BandiZip模式 , 7Z.exe配置将失效\n默认使用当前目录下的Bandizip！\n实验中 , 出现问题请在论坛中及时反馈");
+            TipShow(ULanguage.MenuCollectionBandizip);
         }
 
         // NanaZip模式
@@ -942,7 +941,7 @@ namespace UZIP2
         //}
         //private void NNZMode_MouseEnter(object sender, MouseEventArgs e)
         //{
-        //    TipShow("使用NanaZip模式 , 7Z.exe配置将失效\n默认使用当前目录下的NanaZip！\n实验中 , 出现问题请在论坛中及时反馈");
+        //    TipShow(ULanguage.MenuCollectionNanazip);
         //}
         // Debug模式
         private void BDebugMode_Click(object sender, RoutedEventArgs e)
@@ -958,7 +957,7 @@ namespace UZIP2
 
         private void BDebugMode_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("传说中的Debug模式\n你居然找到了！");
+            TipShow(ULanguage.MenuCollectionDebug);
         }
 
         private void BCustomize7zPath_MouseDoubleClick(object sender, MouseButtonEventArgs e)
@@ -977,7 +976,7 @@ namespace UZIP2
 
             if (BCustomize7zPath.Text == "") BCustomize7zPath.ToolTip = null;
             else BCustomize7zPath.ToolTip = BCustomize7zPath.Text;
-            TipShow("选择您的7z.exe文件\n可以在7Zip安装目录寻找");
+            TipShow(ULanguage.zPathTip);
         }
 
         private void BCustomizeFolderPathPath1_MouseDoubleClick(object sender, MouseButtonEventArgs e)
@@ -1025,56 +1024,56 @@ namespace UZIP2
         {
             if (BCustomizeFolderPathPath1.Text == "") BCustomizeFolderPathPath1.ToolTip = null;
             else BCustomizeFolderPathPath1.ToolTip = BCustomizeFolderPathPath1.Text;
-            TipShow("双击选择 或 输入粘贴\n不存在的目录将被创建");
+            TipShow(ULanguage.MenuCollectionDoubleClick);
         }
 
         private void BCustomizeFolderPathName2_MouseEnter(object sender, MouseEventArgs e)
         {
             if (BCustomizeFolderPathPath2.Text == "") BCustomizeFolderPathPath2.ToolTip = null;
             else BCustomizeFolderPathPath2.ToolTip = BCustomizeFolderPathPath2.Text;
-            TipShow("双击选择 或 输入粘贴\n不存在的目录将被创建");
+            TipShow(ULanguage.MenuCollectionDoubleClick);
         }
 
         private void BCustomizeFolderPathName3_MouseEnter(object sender, MouseEventArgs e)
         {
             if (BCustomizeFolderPathPath3.Text == "") BCustomizeFolderPathPath3.ToolTip = null;
             else BCustomizeFolderPathPath3.ToolTip = BCustomizeFolderPathPath3.Text;
-            TipShow("双击选择 或 输入粘贴\n不存在的目录将被创建");
+            TipShow(ULanguage.MenuCollectionDoubleClick);
         }
 
         private void BCustomizeFolderPathName4_MouseEnter(object sender, MouseEventArgs e)
         {
             if (BCustomizeFolderPathPath4.Text == "") BCustomizeFolderPathPath4.ToolTip = null;
             else BCustomizeFolderPathPath4.ToolTip = BCustomizeFolderPathPath4.Text;
-            TipShow("双击选择 或 输入粘贴\n不存在的目录将被创建");
+            TipShow(ULanguage.MenuCollectionDoubleClick);
         }
 
         private void BCustomizeFolderPathName5_MouseEnter(object sender, MouseEventArgs e)
         {
             if (BCustomizeFolderPathPath5.Text == "") BCustomizeFolderPathPath5.ToolTip = null;
             else BCustomizeFolderPathPath5.ToolTip = BCustomizeFolderPathPath5.Text;
-            TipShow("双击选择 或 输入粘贴\n不存在的目录将被创建");
+            TipShow(ULanguage.MenuCollectionDoubleClick);
         }
 
         private void BCustomizeFolderPathName6_MouseEnter(object sender, MouseEventArgs e)
         {
             if (BCustomizeFolderPathPath6.Text == "") BCustomizeFolderPathPath6.ToolTip = null;
             else BCustomizeFolderPathPath6.ToolTip = BCustomizeFolderPathPath6.Text;
-            TipShow("双击选择 或 输入粘贴\n不存在的目录将被创建");
+            TipShow(ULanguage.MenuCollectionDoubleClick);
         }
 
         private void BCustomizeFolderPathName7_MouseEnter(object sender, MouseEventArgs e)
         {
             if (BCustomizeFolderPathPath7.Text == "") BCustomizeFolderPathPath7.ToolTip = null;
             else BCustomizeFolderPathPath7.ToolTip = BCustomizeFolderPathPath7.Text;
-            TipShow("双击选择 或 输入粘贴\n不存在的目录将被创建");
+            TipShow(ULanguage.MenuCollectionDoubleClick);
         }
 
         private void BCustomizeFolderPathName8_MouseEnter(object sender, MouseEventArgs e)
         {
             if (BCustomizeFolderPathPath8.Text == "") BCustomizeFolderPathPath8.ToolTip = null;
             else BCustomizeFolderPathPath8.ToolTip = BCustomizeFolderPathPath8.Text;
-            TipShow("双击选择 或 输入粘贴\n不存在的目录将被创建");
+            TipShow(ULanguage.MenuCollectionDoubleClick);
         }
 
 
@@ -1131,14 +1130,14 @@ namespace UZIP2
                 case RunStatus.Normal:
                     switch (USetting.AppMode)
                     {
-                        case (int)AppModes.Auto: TipShow("「自动模式」\n拖拽文件自动压缩/解压", TipMods.TipNormal); break;
-                        case (int)AppModes.OnlyExtract: TipShow("「仅解压」\n拖拽压缩档案开始解压", TipMods.TipNormal); break;
-                        case (int)AppModes.OnlyCompress: TipShow("「仅压缩」\n拖拽文件/目录开始压缩", TipMods.TipNormal); break;
+                        case (int)AppModes.Auto: TipShow(ULanguage.MenuCollectionAutoMode, TipMods.TipNormal); break;
+                        case (int)AppModes.OnlyExtract: TipShow(ULanguage.MenuCollectionExtractMode, TipMods.TipNormal); break;
+                        case (int)AppModes.OnlyCompress: TipShow(ULanguage.MenuCollectionCompressMode, TipMods.TipNormal); break;
                     }
                     break;
 
-                case RunStatus.EditSetting: TipShow("设置应用参数", TipMods.TipNormal); break;
-                case RunStatus.EditPassword: TipShow("管理所有密码", TipMods.TipNormal); break;
+                case RunStatus.EditSetting: TipShow(ULanguage.SetupApplicationParameters, TipMods.TipNormal); break;
+                case RunStatus.EditPassword: TipShow(ULanguage.MenuCollectionPasswordManagement, TipMods.TipNormal); break;
 
             }
         }
@@ -1184,26 +1183,26 @@ namespace UZIP2
 
         private void BDeleteFinishFile_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("解压成功后删除原文件\n解压失败不会有任何操作");
+            TipShow(ULanguage.MenuCollectionDeleteOriginalFile);
         }
 
         private void BCreateNewFolder_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("压缩档案内有多个文件\n且没有根文件夹时\n创建新文件夹容纳所有文件");
+            TipShow(ULanguage.MenuCollectionCreateNewFolder);
         }
 
         private void BResultWindow_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("使用独立窗口显示结果");
+            TipShow(ULanguage.MenuCollectionShowResultWindow);
         }
 
-        private void BFilter_MouseEnter(object sender, MouseEventArgs e)
-        {
-            TipShow("不解压文件名包含以下关键字的文件\n不使用务必留空");
-        }
+        //private void BFilter_MouseEnter(object sender, MouseEventArgs e)
+        //{
+        //    TipShow(ULanguage.MenuCollectionNotExtractFile);
+        //}
         private void BExtractFilter_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("使用英文分号分隔关键词\n例: *.url;*.htm;*广告*");
+            TipShow(ULanguage.MenuCollectionNotExtractFileKeywords);
         }
 
 
@@ -1214,7 +1213,7 @@ namespace UZIP2
             string s = Clipboard.GetText();
             if (s == "")
             {
-                TipShow("剪切板内没有密码可以贴入"); return null;
+                TipShow(ULanguage.MenuCollectionClipboardEmpty); return null;
             }
             if (USetting.TrimSpace) s = s.Trim();
             s = s.Replace("\n", "").Replace("\t", "").Replace("\r", "");
@@ -1222,20 +1221,20 @@ namespace UZIP2
         }
 
         // 7z路径
-        private void BCustomize7zPath_LostFocus(object sender, RoutedEventArgs e)
-        {
+        //private void BCustomize7zPath_LostFocus(object sender, RoutedEventArgs e)
+        //{
 
-            if (BCustomize7zPath.Text == "" || !File.Exists(BCustomize7zPath.Text))
-            {
-                BCustomize7zPath.BorderBrush = Brushes.Red;
-                TipShow("7Z程序路径有误不会被保存", TipMods.WarnRed);
-            }
-            else
-            {
-                BCustomize7zPath.BorderBrush = Brushes.Gray;
-            }
+        //    if (BCustomize7zPath.Text == "" || !File.Exists(BCustomize7zPath.Text))
+        //    {
+        //        BCustomize7zPath.BorderBrush = Brushes.Red;
+        //        TipShow(ULanguage.MenuCollection7ZipPathError, TipMods.WarnRed);
+        //    }
+        //    else
+        //    {
+        //        BCustomize7zPath.BorderBrush = Brushes.Gray;
+        //    }
 
-        }
+        //}
         private void BCustomize7zPath_TextChanged(object sender, TextChangedEventArgs e)
         {
             BCustomize7zPath_Check();
@@ -1268,7 +1267,7 @@ namespace UZIP2
                 else
                 {
                     BCustomize7zPath.BorderBrush = Brushes.Red;
-                    TipShow("7Z路径有误，不会被保存", TipMods.WarnRed);
+                    TipShow(ULanguage.MenuCollection7ZipPathError, TipMods.WarnRed);
                 }
             }
 
@@ -1335,7 +1334,7 @@ namespace UZIP2
                 else
                 {
                     t.BorderBrush = Brushes.Red;
-                    TipShow("非可用目录，不会被保存", TipMods.WarnRed);
+                    TipShow(ULanguage.MenuCollectionDirectoryError, TipMods.WarnRed);
                 }
             }
         }
@@ -1344,8 +1343,6 @@ namespace UZIP2
         {
             BCustomizeFolderPath_Check(1, false);
         }
-
-
         private void BCustomizeFolderPathPath2_TextChanged(object sender, TextChangedEventArgs e)
         {
             BCustomizeFolderPath_Check(2, false);
@@ -1374,42 +1371,41 @@ namespace UZIP2
         {
             BCustomizeFolderPath_Check(8, false);
         }
-
         private void BRenameBox_MouseMove(object sender, MouseEventArgs e)
         {
-            TipShow("左击其他位置或回车确定输入");
+            TipShow(ULanguage.MenuCollectionDoubleClickOrEnter);
         }
         private void BCustomizeFolderPathName1_MouseEnter_1(object sender, MouseEventArgs e)
         {
-            TipShow("自定义位置1\n右击重命名标签");
+            TipShow(ULanguage.CustomLocation1);
         }
         private void BCustomizeFolderPathName2_MouseEnter_1(object sender, MouseEventArgs e)
         {
-            TipShow("自定义位置2\n右击重命名标签");
+            TipShow(ULanguage.CustomLocation2);
         }
         private void BCustomizeFolderPathName3_MouseEnter_1(object sender, MouseEventArgs e)
         {
-            TipShow("自定义位置3\n右击重命名标签");
+            TipShow(ULanguage.CustomLocation3);
         }
         private void BCustomizeFolderPathName4_MouseEnter_1(object sender, MouseEventArgs e)
         {
-            TipShow("自定义位置4\n右击重命名标签");
+            TipShow(ULanguage.CustomLocation4);
         }
         private void BCustomizeFolderPathName5_MouseEnter_1(object sender, MouseEventArgs e)
         {
-            TipShow("自定义位置5\n右击重命名标签");
+            TipShow(ULanguage.CustomLocation5);
         }
         private void BCustomizeFolderPathName6_MouseEnter_1(object sender, MouseEventArgs e)
         {
-            TipShow("自定义位置6\n右击重命名标签");
+            TipShow(ULanguage.CustomLocation6);
         }
         private void BCustomizeFolderPathName7_MouseEnter_1(object sender, MouseEventArgs e)
         {
-            TipShow("自定义位置7\n右击重命名标签");
+            TipShow(ULanguage.CustomLocation7);
         }
         private void BCustomizeFolderPathName8_MouseEnter_1(object sender, MouseEventArgs e)
         {
-            TipShow("自定义位置8\n右击重命名标签");
+            TipShow(ULanguage.CustomLocation8);
         }
 
         private void BSetPWOk_Click(object sender, RoutedEventArgs e)
@@ -1454,12 +1450,12 @@ namespace UZIP2
 
         private void BSetPWCancel_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("取消修改\n所有的修改不会被保存");
+            TipShow(ULanguage.MenuCollectionCancel);
         }
 
         private void BSetPWOk_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("保存所有的修改");
+            TipShow(ULanguage.MenuCollectionSave);
         }
 
         private void BPWNoteEditText_MouseEnter(object sender, MouseEventArgs e)
@@ -1474,75 +1470,75 @@ namespace UZIP2
 
         private void BPWRecycleEditText_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("解压缩成功后被删除的密码纸\n关闭程序后将被清空");
+            TipShow(ULanguage.MenuCollectionPasswordPaper);
         }
 
         private void TabItem_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("废纸篓\n解压缩使用过的临时密码");
+            TipShow(ULanguage.MenuCollectionRecycleBin);
         }
 
         private void BCompressType_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("压缩文件格式\n暂时只支持以下通用格式");
+            TipShow(ULanguage.MenuCollectionCompressFileFormat);
         }
 
         private void BCompressLevel_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("文件压缩级别\n从上至下，速度越慢，文件越小");
+            TipShow(ULanguage.MenuCollectionCompressLevel);
         }
 
         private void BCompressOutMode_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("文件压缩到的位置");
+            TipShow(ULanguage.MenuCollectionCompressTo);
         }
 
         private void PasswordMode_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("压缩档案的密码");
+            TipShow(ULanguage.MenuCollectionCompressPassword);
         }
 
         private void BSetHotKey_Copy_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("压缩文件日志\n查看压缩位置及其密码");
+            TipShow(ULanguage.MenuCollectionCompressLog);
         }
 
         private void BDeleteCompressFinish_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("成功压缩后，删除原文件");
+            TipShow(ULanguage.MenuCollectionDeleteOriginalFileAfterCompress);
         }
 
         private void BCompressAlone_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("拖入多个文件或文件夹时\n单独压缩每个文件或文件夹");
+            TipShow(ULanguage.MenuCollectionCompressEachFile);
         }
 
         private void BCompressFilter_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("使用英文分号分隔关键词\n例: *.txt;*.lnk;*temp*");
+            TipShow(ULanguage.MenuCollectionCompressKeywords);
         }
 
         private void BCompressFilter1(object sender, MouseEventArgs e)
         {
-            TipShow("忽略文件名包含以下关键字的文件(测试)\n不使用务必留空");
+            TipShow(ULanguage.MenuCollectionCompressIgnoreFile);
         }
         private void BExtractFilter1(object sender, MouseEventArgs e)
         {
-            TipShow("清理文件名包含以下关键字的文件\n不使用务必留空");
+            TipShow(ULanguage.MenuCollectionCompressCleanFile);
         }
         private void BCustomizePassword1_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("自定义的压缩密码1\n只支持英文、数字或部分符号");
+            TipShow(ULanguage.MenuCollectionCustomPassword1);
         }
 
         private void BCustomizePassword2_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("自定义的压缩密码2\n只支持英文、数字或部分符号");
+            TipShow(ULanguage.MenuCollectionCustomPassword2);
         }
 
         private void BCustomizePassword3_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("自定义的压缩密码3\n只支持英文、数字或部分符号");
+            TipShow(ULanguage.MenuCollectionCustomPassword3);
         }
 
         private void BCompressType_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -1550,6 +1546,7 @@ namespace UZIP2
             USetting.CompressType = BCompressType.SelectedIndex;
         }
 
+        // 压缩等级选择
         private void BCompressLevel_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             switch (BCompressLevel.SelectedIndex)
@@ -1599,8 +1596,6 @@ namespace UZIP2
         }
 
 
-
-
         // 定义用于修改提示信息的委托，Debug窗口显示
         private delegate void UMessageBug(string m);
         // 定义用于修改提示信息的委托，主窗口提示信息
@@ -1608,7 +1603,7 @@ namespace UZIP2
         // 定义用于修改提示信息的委托，密码纸按钮
         private delegate void UMessagePaper();
         // 定义用于输出结果窗口的委托
-        private delegate void UMessageResult(List<string> ls, List<string> lf, bool isExtract);
+        private delegate void UMessageResult(List<string> ls, List<string> lf, List<string> pl, bool isExtract);
 
         // 取消标识
         string TipCancel
@@ -1646,7 +1641,7 @@ namespace UZIP2
             BPasswordPatse.Content = "密码纸(" + USetting.PwPaper.Count + ")";
         }
         // 用于显示结果窗口的实现
-        private void UMessageResultWindow(List<string> ls, List<string> lf, bool isExtract)
+        private void UMessageResultWindow(List<string> ls, List<string> lf, List<string> pl, bool isExtract)
         {
             ResultWindow rWin = new ResultWindow();
             rWin.Left = this.Left;
@@ -1654,13 +1649,13 @@ namespace UZIP2
             rWin.Show();
 
             if (isExtract)
-                rWin.OutExtractResult(ls, lf);
+                rWin.OutExtractResult(ls, lf, pl);
             else
             {
                 // 成功列表有s 则启动单文件压缩的，失败列表有f 就启动单文件压缩的，
                 if (ls != null && ls.Count > 0 && ls[0] == "s") rWin.OutCompressAloneResult(true);
                 else if (lf != null && lf.Count > 0 && lf[0] == "f") rWin.OutCompressAloneResult(false);
-                // 以上都不是 就琼那个多文件压缩的
+                // 以上都不是 就走那个多文件压缩的
                 else rWin.OutCompressResult(ls, lf);
             }
         }
@@ -1809,6 +1804,8 @@ namespace UZIP2
             List<string> extractAgainList = new List<string>();
             // 密码纸已用列表
             List<string> pwpSuccessList = new List<string>();
+            // 正确密码列表
+            List<string> uPasswordList = new List<string>();
             // 分卷文件列表
             List<string> volumesList = new List<string>();
             // 是否使用文件过滤
@@ -2084,6 +2081,7 @@ namespace UZIP2
                     if (UCmd.IsOk(uMessage))
                     {
                         successList.Add(f);
+                        uPasswordList.Add(uPassword);
                         // 删除密码纸
                         if (uIsPaper)
                         {
@@ -2220,7 +2218,7 @@ namespace UZIP2
                     if (USetting.ResultWindow)
                     {
                         this.Dispatcher.Invoke(new UMessage(UMessageTip), "拖拽一个压缩档案到这里", TipMods.TipNormal);
-                        this.Dispatcher.Invoke(new UMessageResult(UMessageResultWindow), successList, failureList, true);
+                        this.Dispatcher.Invoke(new UMessageResult(UMessageResultWindow), successList, failureList, uPasswordList, true);
 
                     }
                     // 不使用结果窗，在提示面板显示结果
@@ -2398,7 +2396,7 @@ namespace UZIP2
                 if (USetting.ResultWindow)
                 {
                     this.Dispatcher.Invoke(new UMessage(UMessageTip), "拖拽一个压缩档案到这里", TipMods.TipNormal);
-                    this.Dispatcher.Invoke(new UMessageResult(UMessageResultWindow), successList, failureList, false);
+                    this.Dispatcher.Invoke(new UMessageResult(UMessageResultWindow), successList, failureList, null, false);
                 }
                 else
                 {
@@ -2428,25 +2426,23 @@ namespace UZIP2
                 CompressResultToTxt.OpenLog(USetting.CompressLog);
         }
 
-
-
         // 定义热键
         UHotKey _ukPatse;
 
         // 覆写以加入快捷键
-        protected override void OnSourceInitialized(EventArgs e)
-        {
-            base.OnSourceInitialized(e);
+        //protected override void OnSourceInitialized(EventArgs e)
+        //{
+        //    base.OnSourceInitialized(e);
 
-            _ukPatse = new UHotKey(this);
-            //UKPatse.SetHotKey(UKey.Key_F5, true);
-            //UKPatse.Register();
-            // 设置热键
-            SetPasteHotKey();
-            // 获取消息的事件，传入处理程序
-            HwndSource source = PresentationSource.FromVisual(this) as HwndSource;
-            source.AddHook(WndProc);
-        }
+        //    _ukPatse = new UHotKey(this);
+        //    //UKPatse.SetHotKey(UKey.Key_F5, true);
+        //    //UKPatse.Register();
+        //    // 设置热键
+        //    SetPasteHotKey();
+        //    // 获取消息的事件，传入处理程序
+        //    HwndSource source = PresentationSource.FromVisual(this) as HwndSource;
+        //    source.AddHook(WndProc);
+        //}
 
         // 设置并注册热键
         public void SetPasteHotKey()
@@ -2484,37 +2480,37 @@ namespace UZIP2
         public static extern bool SetForegroundWindow(IntPtr hWnd);
 
         // 热键处理程序
-        IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handle)
-        {
-            if (wParam.ToInt32() == _ukPatse.Id)
-            {
-                // 全局快捷键要执行的命令
-                // 读取剪切板的内容
-                // 模拟热键 ctrl+c 复制到剪切板
+        //IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handle)
+        //{
+        //    if (wParam.ToInt32() == _ukPatse.Id)
+        //    {
+        //        // 全局快捷键要执行的命令
+        //        // 读取剪切板的内容
+        //        // 模拟热键 ctrl+c 复制到剪切板
 
-                //System.Windows.Forms.SendKeys.SendWait("%{tab}");
+        //        //System.Windows.Forms.SendKeys.SendWait("%{tab}");
 
-                //.Focus();
-                //IntPtr HWND2 = GetCursorWindow();
-                //SetForegroundWindow(HWND2);
+        //        //.Focus();
+        //        //IntPtr HWND2 = GetCursorWindow();
+        //        //SetForegroundWindow(HWND2);
 
-                Keyboard.Release(Key.LeftShift);
-                Keyboard.Release(Key.LeftAlt);
-                Keyboard.Release(Key.LeftCtrl);
-                Thread.Sleep(100);
+        //        Keyboard.Release(Key.LeftShift);
+        //        Keyboard.Release(Key.LeftAlt);
+        //        Keyboard.Release(Key.LeftCtrl);
+        //        Thread.Sleep(100);
 
-                Keyboard.Press(Key.LeftCtrl);
-                Keyboard.Press(Key.C);
-                Keyboard.Release(Key.C);
-                Keyboard.Release(Key.LeftCtrl);
-                Thread.Sleep(100);
-                // 贴入剪切板内密码
-                PatsePassword();
-                // 恢复剪切板内容
+        //        Keyboard.Press(Key.LeftCtrl);
+        //        Keyboard.Press(Key.C);
+        //        Keyboard.Release(Key.C);
+        //        Keyboard.Release(Key.LeftCtrl);
+        //        Thread.Sleep(100);
+        //        // 贴入剪切板内密码
+        //        PatsePassword();
+        //        // 恢复剪切板内容
 
-            }
-            return IntPtr.Zero;
-        }
+        //    }
+        //    return IntPtr.Zero;
+        //}
 
         // 点击后缩小窗口
         private void BClose_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
@@ -2545,7 +2541,7 @@ namespace UZIP2
         //  鼠标移入时显示提示
         private void BCreateNameFolder_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("解压到压缩档案同名目录\n注意：本选项和自动创建文件夹互斥");
+            TipShow(ULanguage.MenuCollectionExtractToSameDirectory);
         }
 
         // 创建同名目录
@@ -2562,7 +2558,7 @@ namespace UZIP2
         //  隐藏压缩文件内容
         private void BHideZipContent_MouseEnter(object sender, MouseEventArgs e)
         {
-            TipShow("隐藏加密压缩文件内的文件列表，\n解压前将无法看到其中包含的内容。\n（ 仅限7z格式 ）");
+            TipShow(ULanguage.MenuCollectionHideFileList);
         }
 
         // 隐藏压缩文件内容
