@@ -508,11 +508,11 @@ namespace UZIP2
         {
             if (USetting.Customize7Z == true && File.Exists(USetting.Customize7ZPath))
             {
-                return "\"" + USetting.Customize7ZPath + "\" ";
+                return USetting.Customize7ZPath; // "\"" +           + "\" "
             }
             else
             {
-                return "\"" + USetting.BasePath + "7-Zip\\7z.exe" + "\""; ;
+                return USetting.BasePath + "7-Zip\\7z.exe";//    "\"" +      + "\""
             }
         }
 

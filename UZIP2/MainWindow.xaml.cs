@@ -178,7 +178,7 @@ namespace UZIP2
             BCompressFilter.Text = USetting.CompressFilter;
             USetting.CompressFilterArray = UTool.Split(USetting.CompressFilter);
 
-            // 
+            // 处理名称过滤
             BNameFilter.Text = USetting.NameFilter;
             BNameFilter2.Text = USetting.NameFilter2;
             BNameToPassword.IsChecked = USetting.NameToPassword;
@@ -1196,10 +1196,10 @@ namespace UZIP2
             TipShow(ULanguage.MenuCollectionShowResultWindow);
         }
 
-        //private void BFilter_MouseEnter(object sender, MouseEventArgs e)
-        //{
-        //    TipShow(ULanguage.MenuCollectionNotExtractFile);
-        //}
+        private void BFilter_MouseEnter(object sender, MouseEventArgs e)
+        {
+            TipShow(ULanguage.MenuCollectionNotExtractFile);
+        }
         private void BExtractFilter_MouseEnter(object sender, MouseEventArgs e)
         {
             TipShow(ULanguage.MenuCollectionNotExtractFileKeywords);
@@ -2430,19 +2430,19 @@ namespace UZIP2
         UHotKey _ukPatse;
 
         // 覆写以加入快捷键
-        //protected override void OnSourceInitialized(EventArgs e)
-        //{
-        //    base.OnSourceInitialized(e);
+        protected override void OnSourceInitialized(EventArgs e)
+        {
+            base.OnSourceInitialized(e);
 
-        //    _ukPatse = new UHotKey(this);
-        //    //UKPatse.SetHotKey(UKey.Key_F5, true);
-        //    //UKPatse.Register();
-        //    // 设置热键
-        //    SetPasteHotKey();
-        //    // 获取消息的事件，传入处理程序
-        //    HwndSource source = PresentationSource.FromVisual(this) as HwndSource;
-        //    source.AddHook(WndProc);
-        //}
+            _ukPatse = new UHotKey(this);
+            //UKPatse.SetHotKey(UKey.Key_F5, true);
+            //UKPatse.Register();
+            // 设置热键
+            SetPasteHotKey();
+            // 获取消息的事件，传入处理程序
+            HwndSource source = PresentationSource.FromVisual(this) as HwndSource;
+            source.AddHook(WndProc);
+        }
 
         // 设置并注册热键
         public void SetPasteHotKey()
@@ -2474,43 +2474,53 @@ namespace UZIP2
         internal static extern IntPtr WindowFromPoint(System.Drawing.Point point);
         [DllImport("user32.dll")]
         internal static extern bool GetCursorPos(out System.Drawing.Point lpPoint);
+        private IntPtr GetCursorWindow()
+        {
+            System.Drawing.Point p;
+            GetCursorPos(out p);//获取鼠标坐标
+                                //InputHitTest(p);
+
+            return WindowFromPoint(p);
+            //WindowFromPoint(p);
+
+        }
 
         //设置此窗体为活动窗体
         [DllImport("user32.dll", EntryPoint = "SetForegroundWindow")]
         public static extern bool SetForegroundWindow(IntPtr hWnd);
 
         // 热键处理程序
-        //IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handle)
-        //{
-        //    if (wParam.ToInt32() == _ukPatse.Id)
-        //    {
-        //        // 全局快捷键要执行的命令
-        //        // 读取剪切板的内容
-        //        // 模拟热键 ctrl+c 复制到剪切板
+        IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handle)
+        {
+            if (wParam.ToInt32() == _ukPatse.Id)
+            {
+                // 全局快捷键要执行的命令
+                // 读取剪切板的内容
+                // 模拟热键 ctrl+c 复制到剪切板
 
-        //        //System.Windows.Forms.SendKeys.SendWait("%{tab}");
+                //System.Windows.Forms.SendKeys.SendWait("%{tab}");
 
-        //        //.Focus();
-        //        //IntPtr HWND2 = GetCursorWindow();
-        //        //SetForegroundWindow(HWND2);
+                //.Focus();
+                //IntPtr HWND2 = GetCursorWindow();
+                //SetForegroundWindow(HWND2);
 
-        //        Keyboard.Release(Key.LeftShift);
-        //        Keyboard.Release(Key.LeftAlt);
-        //        Keyboard.Release(Key.LeftCtrl);
-        //        Thread.Sleep(100);
+                Keyboard.Release(Key.LeftShift);
+                Keyboard.Release(Key.LeftAlt);
+                Keyboard.Release(Key.LeftCtrl);
+                Thread.Sleep(100);
 
-        //        Keyboard.Press(Key.LeftCtrl);
-        //        Keyboard.Press(Key.C);
-        //        Keyboard.Release(Key.C);
-        //        Keyboard.Release(Key.LeftCtrl);
-        //        Thread.Sleep(100);
-        //        // 贴入剪切板内密码
-        //        PatsePassword();
-        //        // 恢复剪切板内容
+                Keyboard.Press(Key.LeftCtrl);
+                Keyboard.Press(Key.C);
+                Keyboard.Release(Key.C);
+                Keyboard.Release(Key.LeftCtrl);
+                Thread.Sleep(100);
+                // 贴入剪切板内密码
+                PatsePassword();
+                // 恢复剪切板内容
 
-        //    }
-        //    return IntPtr.Zero;
-        //}
+            }
+            return IntPtr.Zero;
+        }
 
         // 点击后缩小窗口
         private void BClose_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
