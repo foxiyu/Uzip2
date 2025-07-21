@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Globalization;
+using System.Reflection;
 
 namespace UZIP2
 {
@@ -11,7 +13,7 @@ namespace UZIP2
         // 命令行或右键菜单模式
         public static bool IsCmdMode = false;
         // 程序信息
-        public static string UZip = "UZip2 2.26 by liuyu000\nFrom www.52pojie.cn";
+        public static string UZip = "UZip2 "+ FileVersionInfo.GetVersionInfo(Assembly.GetEntryAssembly().Location).ProductVersion + " by liuyu000\nFrom www.52pojie.cn";
         // 程序状态
         public static RunStatus RunState = RunStatus.Normal;
         // 解压压缩中断

@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
@@ -204,10 +206,15 @@ namespace UZIP2
             //备份密码
             USetting.BackConfigPage();
             USetting.BackConfigNote();
+
+            Console.WriteLine(FileVersionInfo.GetVersionInfo(Assembly.GetEntryAssembly().Location).ProductVersion);
+
             if (USetting.IsCmdMode)
             {
                 MinWindow();
             }
+
+
         }
 
         // 更改背景图片
@@ -482,7 +489,8 @@ namespace UZIP2
             {
                 str = GetClipboardHelp();
                 if (str == null) return;
-                USetting.PwPaper.DeletePassword(str);
+                //先删除密码在加入
+                //USetting.PwPaper.DeletePassword(str);
                 str = USetting.PwPaper.AddPassword(str);
                 USetting.PwPaper.SavePasswords();
                 if (str != null)
@@ -2030,16 +2038,6 @@ namespace UZIP2
                         this.Dispatcher.Invoke(new UMessage(UMessageTipCancel), str + "查找可用密码...", TipMods.FixGray);
                     }
 
-                    // 在密码本中查找密码
-                    if (!uOk)
-                    {
-                        uPassword = USetting.PwNote.CmdTestPassword(cmd, f);
-                        if (uPassword != null)
-                        {
-                            uOk = true;
-                        }
-                    }
-
                     // 在密码纸中查找密码
                     if (!uOk)
                     {
@@ -2050,6 +2048,17 @@ namespace UZIP2
                             uIsPaper = true;
                         }
                     }
+                    // 在密码本中查找密码
+                    if (!uOk)
+                    {
+                        uPassword = USetting.PwNote.CmdTestPassword(cmd, f);
+                        if (uPassword != null)
+                        {
+                            uOk = true;
+                        }
+                    }
+
+
 
                     // 如果无法解压，且没有找到密码，加入失败列表，并跳过
                     if (!uOk)

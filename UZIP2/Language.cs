@@ -6,12 +6,12 @@
         public static string MenuAutoTip = "如拖入压缩格式将执行解压\n拖入其他格式等将执行压缩\n（支持多层解压）";
         public static string MenuExtractTip = "如拖入压缩格式将执行解压缩\n拖入其他将不执行任何操作";
         public static string MenuCompressTip = "拖入的任何格式都将执行压缩\n即使是压缩 (禁止套娃!)";
-        public static string MenuCollectionTip = "开启密码收集模式\n其中：左击贴入密码，右击显示菜单";
+        public static string MenuCollectionTip = "开启密码收集模式\n其中：左键贴入密码，右键显示菜单";
 
         // 关闭提示
-        public static string CloseCuttonTip = "「左击」关闭UZip应用\n「右击」强制结束进程";
-        public static string CloseSetupTip = "请先关闭设置面板";
-        public static string ClosePasswordManagementTip = "请先关闭密码管理面板";
+        public static string CloseCuttonTip = "「左键」关闭UZip2应用\n「右键」强制结束进程";
+        public static string CloseSetupTip = "请先关闭设置面板\n「右键」强制结束进程";
+        public static string ClosePasswordManagementTip = "请先关闭密码管理面板\n「右键」强制结束进程";
 
         // 最小化窗口提示
         public static string MinimizeTip = "「点击」最小化程序";
@@ -24,7 +24,7 @@
         public static string PastePasswordTip = "密码纸已经满了，写不下更多密码了！";
 
         // 贴入密码提示
-        public static string PasswordCollection = "「左击」贴入密码\n「右击」管理密码";
+        public static string PasswordCollection = "「左键」贴入密码\n「右键」管理密码";
 
         // 解压目录不可用"
         public static string ExtractToDirectoryNotAvailable = "您选择的 \"解压到\" 目录不可用";
@@ -39,7 +39,7 @@
         public static string SameNameFileHandling = "同名文件处理方式";
 
         // 7z程序提示
-        public static string MenuCollection7Zip = "使用您安装的7Zip程序\n默认提供：\n7-Zip 24.09 X64";
+        public static string MenuCollection7Zip = "使用您安装的7Zip程序\n默认提供：\n7-Zip 25.00 X64";
 
         // 7z.exe路径提示
         public static string zPathTip = "选择您的7z.exe文件\n可以在7Zip安装目录寻找";
@@ -70,7 +70,7 @@
         public static string MenuCollectionPasswordIdentifierWrite = "将密码写入到文件名\n将使用右侧标识符";
 
         // 置顶提示
-        public static string MenuCollectionTopmost = "UZip始终置其他窗口之上";
+        public static string MenuCollectionTopmost = "UZip2始终置其他窗口之上";
 
         // Bandizip模式提示
         public static string MenuCollectionBandizip = "使用BandiZip模式 , 7Z.exe配置将失效\n默认使用当前目录下的Bandizip！\n实验中 , 出现问题请在论坛中及时反馈";
@@ -119,25 +119,25 @@
         // 非可用目录，不会被保存
         public static string MenuCollectionDirectoryError = "非可用目录，不会被保存";
 
-        // 左击其他位置或回车确定输入
-        public static string MenuCollectionDoubleClickOrEnter = "左击其他位置或回车确定输入";
+        // 左键其他位置或回车确定输入
+        public static string MenuCollectionDoubleClickOrEnter = "左键其他位置或回车确定输入";
 
-        // 自定义位置1\n右击重命名标签
-        public static string CustomLocation1 = "自定义位置1\n右击重命名标签";
-        // 自定义位置2\n右击重命名标签
-        public static string CustomLocation2 = "自定义位置2\n右击重命名标签";
-        // 自定义位置3\n右击重命名标签
-        public static string CustomLocation3 = "自定义位置3\n右击重命名标签";
-        // 自定义位置4\n右击重命名标签
-        public static string CustomLocation4 = "自定义位置4\n右击重命名标签";
-        // 自定义位置5\n右击重命名标签
-        public static string CustomLocation5 = "自定义位置5\n右击重命名标签";
-        // 自定义位置6\n右击重命名标签
-        public static string CustomLocation6 = "自定义位置6\n右击重命名标签";
-        // 自定义位置7\n右击重命名标签
-        public static string CustomLocation7 = "自定义位置7\n右击重命名标签";
-        // 自定义位置8\n右击重命名标签
-        public static string CustomLocation8 = "自定义位置8\n右击重命名标签";
+        // 自定义位置1\n右键重命名标签
+        public static string CustomLocation1 = "自定义位置1\n右键重命名标签";
+        // 自定义位置2\n右键重命名标签
+        public static string CustomLocation2 = "自定义位置2\n右键重命名标签";
+        // 自定义位置3\n右键重命名标签
+        public static string CustomLocation3 = "自定义位置3\n右键重命名标签";
+        // 自定义位置4\n右键重命名标签
+        public static string CustomLocation4 = "自定义位置4\n右键重命名标签";
+        // 自定义位置5\n右键重命名标签
+        public static string CustomLocation5 = "自定义位置5\n右键重命名标签";
+        // 自定义位置6\n右键重命名标签
+        public static string CustomLocation6 = "自定义位置6\n右键重命名标签";
+        // 自定义位置7\n右键重命名标签
+        public static string CustomLocation7 = "自定义位置7\n右键重命名标签";
+        // 自定义位置8\n右键重命名标签
+        public static string CustomLocation8 = "自定义位置8\n右键重命名标签";
 
 
         // 取消修改\n所有的修改不会被保存
@@ -211,7 +211,7 @@
 
         // 主菜单选项 密码收集器
         public static string MenuCollection = "密码收集器";
-        public static string PasswordCollectionTip = "左击贴入密码，右击显示菜单\n最后贴入的密码：\n";
+        public static string PasswordCollectionTip = "左键贴入密码，右键显示菜单\n最后贴入的密码：\n";
 
 
 

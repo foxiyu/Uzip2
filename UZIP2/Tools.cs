@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows.Documents;
@@ -167,6 +168,7 @@ namespace UZIP2
                 case ".7z":
                 case ".xz":
                 // 仅解压
+                case ".zipx":
                 case ".rar":
                 case ".arj":
                 case ".cab":
@@ -337,15 +339,15 @@ namespace UZIP2
 
     }
 
-    // 压缩文件
+    // 获取文件扩展名
     public class VolumesFile
     {
-        string _extension;
-        string _extension2;
-        string _zipType;
-        bool _volumes = false;
-        string _forder;
-        public string FileName;
+        string _extension; // 不带点
+        string _extension2; // 带点
+        string _zipType; // 压缩类型
+        bool _volumes = false; // 是否是卷文件
+        string _forder; // 卷文件所在目录
+        public string FileName; // 文件名
         int _s;
         public VolumesFile(string filePath)
         {
@@ -392,6 +394,12 @@ namespace UZIP2
                         _zipType = "zip-z";
                         _volumes = true;
                     }
+                    return;
+                }
+                // zipx
+                if (_extension == ".zipx")
+                {
+                    _zipType = "zipx";
                     return;
                 }
                 // zip.001 7z.001 判断是否可以转换为整型 再判断第二级后缀
@@ -461,6 +469,16 @@ namespace UZIP2
                         } while (go);
                         break;
                     }
+                case "zipx":
+                    {
+                        DeleteFile(_forder + FileName + ".zipx");
+                        do
+                        {
+                            go = DeleteFile(_forder + FileName + ".zx" + num.ToString().PadLeft(2, '0'));
+                            num++;
+                        } while (go);
+                        break;
+                    }
                 case "rar":
                     {
                         do
@@ -471,11 +489,29 @@ namespace UZIP2
                         break;
                     }
                 case "zip":
+                    {
+                        DeleteFile(_forder + FileName + ".zip");
+                        do
+                        {
+                            go = DeleteFile(_forder + FileName + ".z" + num.ToString().PadLeft(2, '0'));
+                            num++;
+                        } while (go);
+                        break;
+                    }
                 case "bz2":
                 case "gz":
                 case "tar":
                 case "wim":
                 case "7z":
+                    {
+                        DeleteFile(_forder + FileName + ".7z");
+                        do
+                        {
+                            go = DeleteFile(_forder + FileName + ".7z." + num.ToString().PadLeft(3, '0'));
+                            num++;
+                        } while (go);
+                        break;
+                    }
                 case "xz":
                     {
                         do
@@ -496,6 +532,7 @@ namespace UZIP2
             {
                 //File.Delete(f);
                 UTool.DeleteFile(f, USetting.DeleteToRecycle);
+                Console.WriteLine(@"-------------删除的文件: " + f);
                 return true;
             }
             return false;
@@ -739,14 +776,16 @@ namespace UZIP2
             if (USetting.Bc == true)
             {
                 // 压缩等级
-                string cLevel = !string.IsNullOrEmpty(_cLevel) ? $"-l:{_cLevel}" : "";
+                string cLevel = !string.IsNullOrEmpty(_cLevel) ? $"-l:{_cLevel} " : "";
+                string cleanOutPath = outFilePath?.Replace("\"", "") ?? "";
+                string cleanFilePath = filePath?.Replace("\"", "") ?? "";
                 if (password != null)
                 {
-                    strInput = $"\"{_bandizipPath}\" a \"{outFilePath}\" {cLevel} -p:\"{password}\" \"{filePath}\"";
+                    strInput = $"\"{_bandizipPath}\" a {cLevel}-p:\"{password}\" \"{cleanOutPath}\" \"{cleanFilePath}\"";
                 }
                 else
                 {
-                    strInput = $"\"{_bandizipPath}\" a \"{outFilePath}\" {cLevel} \"{filePath}\"";
+                    strInput = $"\"{_bandizipPath}\" a {cLevel}\"{cleanOutPath}\" \"{cleanFilePath}\"";
                 }
             }
             else
@@ -781,64 +820,134 @@ namespace UZIP2
         }
 
         // 压缩若干文件 Bandzip模式没有写
-        public string CompressFile(string[] fileList, string password = null,
-            string[] filter = null, bool hidecontent = false, string sign = null)
+        //public string CompressFile(string[] fileList, string password = null,
+        //    string[] filter = null, bool hidecontent = false, string sign = null)
+        //{
+        //    // 拼接输出文件
+        //    string outFileForder = Path.GetFileNameWithoutExtension(Path.GetDirectoryName(fileList[0]));
+        //    if (outFileForder == "")
+        //    {
+        //        outFileForder = "NewArchive";
+        //    }
+
+        //    // 在文件名藏入密码
+        //    string signPw = "";
+        //    if (sign != null && password != null) signPw = sign + password;
+
+        //    // 拼接输出文件
+        //    string outFilePath = "";
+        //    int outFileNum = 0;
+        //    // 检查输出文件是否存在
+        //    do
+        //    {
+        //        outFilePath = _outPath.Substring(1, _outPath.Length - 2) + outFileForder +
+        //            (outFileNum == 0 ? "" : "-New" + outFileNum) + signPw + _cType;
+        //        outFileNum++;
+        //    } while (File.Exists(outFilePath));
+        //    // 储存当前输出的目录
+        //    _ofPath = outFilePath;
+        //    // 格式化输出目录
+        //    outFilePath = "\"" + outFilePath + "\"";
+
+        //    // 拼接输入文件串
+        //    string inFilePaths = null;
+        //    foreach (string s in fileList)
+        //    {
+        //        inFilePaths = inFilePaths + " \"" + s + "\"";
+        //    }
+        //    // 拼接压缩用字符串 
+        //    string strInput = _z7Path + " a " + outFilePath + inFilePaths;
+        //    // 加入密码
+        //    if (password != null) strInput += " -p\"" + password.Replace("\"", "\\\"") + "\"";
+        //    // 判断是否需要隐藏文件内容 仅限7z
+        //    if (hidecontent && _cType == ".7z")
+        //    {
+        //        strInput = strInput + " -mhe";
+        //    }
+
+        //    // 添加过滤字符串
+        //    // 拼接过滤字符串
+        //    if (filter != null && filter.Length > 0)
+        //    {
+        //        foreach (string fil in filter)
+        //        {
+        //            strInput = strInput + " -xr!" + fil;
+        //        }
+        //    }
+
+        //    // 启动CMD程序并读取结果
+        //    string strOutPut = Cmd(strInput);
+        //    return strOutPut;
+        //}
+
+        // 压缩若干文件
+        public string CompressFile(string[] fileList, string password = null,string[] filter = null, bool hidecontent = false, string sign = null)
         {
-            // 拼接输出文件
+            // 生成基础输出文件名（从第一个文件的目录名获取）
             string outFileForder = Path.GetFileNameWithoutExtension(Path.GetDirectoryName(fileList[0]));
-            if (outFileForder == "")
+            if (string.IsNullOrEmpty(outFileForder))
             {
                 outFileForder = "NewArchive";
             }
 
-            // 在文件名藏入密码
+            // 在文件名中嵌入签名+密码（如果提供）
             string signPw = "";
             if (sign != null && password != null) signPw = sign + password;
 
-            // 拼接输出文件
+            // 生成唯一输出路径（避免文件覆盖）
             string outFilePath = "";
             int outFileNum = 0;
-            // 检查输出文件是否存在
             do
             {
                 outFilePath = _outPath.Substring(1, _outPath.Length - 2) + outFileForder +
                     (outFileNum == 0 ? "" : "-New" + outFileNum) + signPw + _cType;
                 outFileNum++;
             } while (File.Exists(outFilePath));
-            // 储存当前输出的目录
-            _ofPath = outFilePath;
-            // 格式化输出目录
-            outFilePath = "\"" + outFilePath + "\"";
 
-            // 拼接输入文件串
-            string inFilePaths = null;
-            foreach (string s in fileList)
+            _ofPath = outFilePath; // 存储当前输出路径
+            string quotedOutPath = "\"" + outFilePath + "\""; // 引号包裹的路径
+
+            // 构建输入文件列表（所有路径用引号包裹）
+            string inFilePaths = string.Join(" ", fileList.Select(s => $"\"{s}\""));
+
+            string strInput; // 最终构建的命令字符串
+
+            // 根据设置选择压缩工具（Bandizip或7-Zip）
+            if (USetting.Bc)
             {
-                inFilePaths = inFilePaths + " \"" + s + "\"";
+                // BANDIZIP模式 - 使用Bandizip特有的命令行语法
+                string cLevel = !string.IsNullOrEmpty(_cLevel) ? $"-l:{_cLevel}" : "";
+
+                // 基础命令结构：工具路径 + 操作命令 + 输出路径 + 压缩等级 + 输入文件
+                strInput = $"\"{_bandizipPath}\" a {cLevel} {quotedOutPath} {inFilePaths}";
+
+                // Bandizip密码格式：-p:"password"（带冒号）
+                if (password != null)
+                    strInput += $" -p:\"{password.Replace("\"", "\\\"")}\"";
             }
-            // 拼接压缩用字符串 
-            string strInput = _z7Path + " a " + outFilePath + inFilePaths;
-            // 加入密码
-            if (password != null) strInput += " -p\"" + password.Replace("\"", "\\\"") + "\"";
-            // 判断是否需要隐藏文件内容 仅限7z
-            if (hidecontent && _cType == ".7z")
+            else
             {
-                strInput = strInput + " -mhe";
+                // 7-ZIP模式 - 使用7-Zip的命令行语法
+                string cLevel = !string.IsNullOrEmpty(_cLevel) ? $"-mx{_cLevel}" : "";
+
+                // 基础命令结构：工具路径 + 操作命令 + 输出路径 + 输入文件 + 压缩等级
+                strInput = $"\"{_z7Path}\" a {quotedOutPath} {inFilePaths} {cLevel}";
+
+                // 7-Zip密码格式：-p"password"（无冒号）
+                if (password != null)
+                    strInput += $" -p\"{password.Replace("\"", "\\\"")}\"";
+
+                // 7-Zip专属特性：文件内容加密（仅限.7z格式）
+                if (hidecontent && _cType == ".7z")
+                    strInput += " -mhe";
+
+                // 7-Zip专属特性：文件过滤
+                if (filter != null && filter.Length > 0)
+                    strInput += string.Concat(filter.Select(f => $" -xr!{f}"));
             }
 
-            // 添加过滤字符串
-            // 拼接过滤字符串
-            if (filter != null && filter.Length > 0)
-            {
-                foreach (string fil in filter)
-                {
-                    strInput = strInput + " -xr!" + fil;
-                }
-            }
-
-            // 启动CMD程序并读取结果
-            string strOutPut = Cmd(strInput);
-            return strOutPut;
+            // 执行命令并返回结果
+            return Cmd(strInput);
         }
         // 返回是否成功，即包含Everything 
         public static bool IsOk(string s)
@@ -847,8 +956,9 @@ namespace UZIP2
             bool hasOk = s.IndexOf("OK", StringComparison.OrdinalIgnoreCase) >= 0;
             bool hasError = s.IndexOf("ERROR", StringComparison.OrdinalIgnoreCase) >= 0;
             bool hasPasswordPrompt = s.IndexOf("Enter password", StringComparison.OrdinalIgnoreCase) >= 0;
-
-            return (hasOk || !hasOk) && !hasError && !hasPasswordPrompt;
+            bool hasIncorrect = s.IndexOf("不正确", StringComparison.OrdinalIgnoreCase) >= 0;
+            bool hasCantfind = s.IndexOf("找不到", StringComparison.OrdinalIgnoreCase) >= 0;
+            return (hasOk || !hasOk) && !hasError && !hasPasswordPrompt && !hasIncorrect && !hasCantfind;
         }
         // 7z 不识别格式
         public static bool IsNot(string s)
@@ -916,7 +1026,7 @@ namespace UZIP2
             {
                 if (string.IsNullOrEmpty(e.Data) || isProcessKilled) return;
 
-                 Console.WriteLine(@"-------------处理输出数据Output: " + e.Data);
+                Console.WriteLine(@"-------------处理输出数据Output: " + e.Data);
                 outputBuilder.AppendLine(e.Data);
 
                 if (e.Data.Contains("Enter password"))
