@@ -42,7 +42,7 @@
         public static string MenuCollection7Zip = "使用您安装的7Zip程序\n默认提供：\n7-Zip 25.00 X64";
 
         // 7z.exe路径提示
-        public static string zPathTip = "选择您的7z.exe文件\n可以在7Zip安装目录寻找";
+        public static string zPathTip = "选择您的7z.exe或者7zr.exe文件\n[双击]可以唤出文件选择";
 
 
 
@@ -73,10 +73,10 @@
         public static string MenuCollectionTopmost = "UZip2始终置其他窗口之上";
 
         // Bandizip模式提示
-        public static string MenuCollectionBandizip = "使用BandiZip模式 , 7Z.exe配置将失效\n默认使用当前目录下的Bandizip！\n实验中 , 出现问题请在论坛中及时反馈";
+        public static string MenuCollectionBandizip = "使用BandiZip模式 , 7Z配置将失效\n默认使用当前目录下的Bandizip！\n实验中 , 出现问题请在论坛中及时反馈";
 
         // NanaZip模式提示
-        public static string MenuCollectionNanazip = "使用NanaZip模式 , 7Z.exe配置将失效\n默认使用当前目录下的NanaZip！\n实验中 , 出现问题请在论坛中及时反馈";
+        public static string MenuCollectionNanazip = "使用NanaZip模式 , 7Z配置将失效\n默认使用当前目录下的NanaZip！\n实验中 , 出现问题请在论坛中及时反馈";
 
         // Debug模式提示
         public static string MenuCollectionDebug = "传说中的Debug模式\n你居然找到了！";

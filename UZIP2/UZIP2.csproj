@@ -134,7 +134,6 @@
       <DependentUpon>KeyBoard.xaml</DependentUpon>
     </Compile>
     <Compile Include="Language.cs" />
-    <Compile Include="Mypassword.cs" />
     <Compile Include="ResultWindow.xaml.cs">
       <DependentUpon>ResultWindow.xaml</DependentUpon>
     </Compile>

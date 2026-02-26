@@ -5,6 +5,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Threading;
 
 namespace UZIP2
 {
@@ -16,8 +17,13 @@ namespace UZIP2
         public static string UZip = "UZip2 "+ FileVersionInfo.GetVersionInfo(Assembly.GetEntryAssembly().Location).ProductVersion + " by liuyu000\nFrom www.52pojie.cn";
         // 程序状态
         public static RunStatus RunState = RunStatus.Normal;
-        // 解压压缩中断
-        public static bool UCancel = false;
+        // 解压压缩中断（跨线程可见）
+        private static int _uCancel = 0;
+        public static bool UCancel
+        {
+            get { return Volatile.Read(ref _uCancel) == 1; }
+            set { Interlocked.Exchange(ref _uCancel, value ? 1 : 0); }
+        }
         // 密码纸是否已改动，如改动了，解压时备份密码
         public static bool PaperChange = false;
         // 程序目录
@@ -52,18 +58,6 @@ namespace UZIP2
         // 文件删除到回收站
         public static bool DeleteToRecycle = true;
 
-        // 读取外部密码
-        public static string PwUrl
-        {
-            get { return UConfig.GetConfig("PWUrl", ""); }
-            set { UConfig.SetConfig("PWUrl", ""); }
-        }
-        // 
-        public static int ReadPasswordMode
-        {
-            get { return SConvert.ToInt(UConfig.GetConfig("ReadPasswordMode"), 0); }
-            set { UConfig.SetConfig("ReadPasswordMode", value.ToString()); }
-        }
         // 窗口位置y
         public static double WindowTop
         {
@@ -152,6 +146,24 @@ namespace UZIP2
         {
             get { return SConvert.ToBool(UConfig.GetConfig("DebugMode"), false); }
             set { UConfig.SetConfig("DebugMode", value.ToString()); }
+        }
+        // 解压并发线程数（建议 2/4/8/16）
+        public static int PasswordProbeParallelism
+        {
+            get
+            {
+                int value = SConvert.ToInt(UConfig.GetConfig("PasswordProbeParallelism"), 2);
+                if (value < 2) return 2;
+                if (value > 16) return 16;
+                return value;
+            }
+            set
+            {
+                int normalized = value;
+                if (normalized < 2) normalized = 2;
+                if (normalized > 16) normalized = 16;
+                UConfig.SetConfig("PasswordProbeParallelism", normalized.ToString());
+            }
         }
         // 使用自定义7z.exe路径
         public static bool Customize7Z
@@ -637,13 +649,12 @@ namespace UZIP2
         {
             for (int i = 0; i < Passwords.Count; i++)
             {
-                string uMessage = cmd.TestFile(f, Passwords[i]);
-                //MessageBox.Show(uMessage);
-                if (UCmd.IsOk(uMessage))
+                UCmd.CommandResult result = cmd.TestFile(f, Passwords[i]);
+                if (UCmd.IsOk(result))
                 {
                     return Passwords[i];
                 }
-                if (UCmd.IsNot(uMessage))
+                if (UCmd.IsNot(result))
                 {
                     return null;
                 }

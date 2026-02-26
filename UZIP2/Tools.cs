@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Threading;
 using System.Windows.Documents;
 using System.Windows.Media;
 using MSVB = Microsoft.VisualBasic.FileIO;
@@ -427,6 +428,8 @@ namespace UZIP2
         // 获取主分卷
         public string GetMainVolumes()
         {
+            // 把任意子卷映射为“可启动解压的主卷文件名”
+            // 例如 .z01 -> .zip, .part3.rar -> .part1.rar
             if (_zipType == null) return null;
 
             switch (_zipType)
@@ -543,13 +546,14 @@ namespace UZIP2
         // 返回7Z路径
         public static string Get7ZParh()
         {
+            // 优先使用用户自定义 7z/7zr；否则回退到程序内置目录
             if (USetting.Customize7Z == true && File.Exists(USetting.Customize7ZPath))
             {
                 return USetting.Customize7ZPath; // "\"" +           + "\" "
             }
             else
             {
-                return USetting.BasePath + "7-Zip\\7z.exe";//    "\"" +      + "\""
+                return USetting.BasePath + "7-Zip\\7zr.exe";//    "\"" +      + "\""
             }
         }
 
@@ -590,6 +594,7 @@ namespace UZIP2
             else path = USetting.LastExtractPath;
             //System.Windows.MessageBox.Show(path);
             // 是否需要新建文件夹
+            // 传入 file 时返回临时目录（UZipTemp_*），用于先解压再整理
             if (file != null) path += "UZipTemp_" + Path.GetFileNameWithoutExtension(file);
 
             // 检查解压输出目录是否存在，不存在就创建
@@ -630,6 +635,14 @@ namespace UZIP2
     // 命令行操作
     public class UCmd
     {
+        public sealed class CommandResult
+        {
+            public int ExitCode { get; set; } = -1;
+            public string Output { get; set; } = "";
+            public bool TimedOut { get; set; }
+            public bool Canceled { get; set; }
+        }
+
         Process _p = new Process();
         // 7zip程序目录
         string _z7Path = "";
@@ -694,16 +707,23 @@ namespace UZIP2
         }
 
         // 测试密码
-        public string TestFile(string filePath, string password = null)
+        public CommandResult TestFile(string filePath, string password = null)
+        {
+            return TestFile(filePath, password, null);
+        }
+
+        public CommandResult TestFile(string filePath, string password, Func<bool> cancelRequested)
         {
             Console.WriteLine("当前密码："+password);
+            // 使用 t（test）命令做“无落地校验”，用于快速筛选正确密码
             // 判断是否使用Bandzip模式
             string strInput;
+            string safePassword = EscapePasswordArg(password);
             if (USetting.Bc == true)
             {
                 if (password != null)
                 {
-                    strInput = $"\"{_bandizipPath}\" t -p:\"{password}\" \"{filePath}\"";
+                    strInput = $"\"{_bandizipPath}\" t -p:\"{safePassword}\" \"{filePath}\"";
                 }
                 else
                 {
@@ -712,39 +732,51 @@ namespace UZIP2
             }
             else
             {
-                strInput = $"\"{_z7Path}\" t \"{filePath}\" -p\"{password}\"";
+                if (password != null)
+                    strInput = $"\"{_z7Path}\" t \"{filePath}\" -p\"{safePassword}\"";
+                else
+                    strInput = $"\"{_z7Path}\" t \"{filePath}\"";
             }
-            string s = TestCmd(strInput);
-            return s;
+            return TestCmd(strInput, cancelRequested);
         }
 
         // 解压文件，在新文件夹中
-        public string ExtractFileNewForder(string filePath, string tempDir, string password = null)
+        public CommandResult ExtractFileNewForder(string filePath, string tempDir, string password = null)
         {
+            // 始终解到临时目录，主流程再根据设置进行移动/重命名/覆盖处理
             // 判断是否使用Bandzip模式
             string strInput;
+            string safePassword = EscapePasswordArg(password);
             if (USetting.Bc == true)
             {
                 if (_eCover == "-aot")
                 {
-                    strInput = $"\"{_bandizipPath}\" x -aou -o:\"{tempDir}\" -p:\"{password}\" \"{filePath}\"";
+                    if (password != null)
+                        strInput = $"\"{_bandizipPath}\" x -aou -o:\"{tempDir}\" -p:\"{safePassword}\" \"{filePath}\"";
+                    else
+                        strInput = $"\"{_bandizipPath}\" x -aou -o:\"{tempDir}\" \"{filePath}\"";
                 }
                 else
                 {
-                    strInput = $"\"{_bandizipPath}\" x {_eCover} -o:\"{tempDir}\" -p:\"{password}\" \"{filePath}\"";
+                    if (password != null)
+                        strInput = $"\"{_bandizipPath}\" x {_eCover} -o:\"{tempDir}\" -p:\"{safePassword}\" \"{filePath}\"";
+                    else
+                        strInput = $"\"{_bandizipPath}\" x {_eCover} -o:\"{tempDir}\" \"{filePath}\"";
                 }
             }
             else
             {
                 // 7z
-                strInput = $"\"{_z7Path}\" x {_eCover} \"{filePath}\" -o\"{tempDir}\" -p\"{password}\"";
+                if (password != null)
+                    strInput = $"\"{_z7Path}\" x {_eCover} \"{filePath}\" -o\"{tempDir}\" -p\"{safePassword}\"";
+                else
+                    strInput = $"\"{_z7Path}\" x {_eCover} \"{filePath}\" -o\"{tempDir}\"";
             }
             // 启动CMD程序并读取结果
-            string strOutPut = TestCmd(strInput);
-            return strOutPut;
+            return TestCmd(strInput, null);
         }
         // 压缩文件
-        public string CompressFile(string filePath, string password = null,
+        public CommandResult CompressFile(string filePath, string password = null,
             string[] filter = null, bool hidecontent = false, string sign = null)
         {
             // 拼接输出文件
@@ -769,8 +801,6 @@ namespace UZIP2
             } while (File.Exists(outFilePath));
             // 储存当前输出的目录
             _ofPath = outFilePath;
-            // 格式化输出目录
-            outFilePath = "\"" + outFilePath + "\"";
             // 判断是否使用Bandzip模式
             string strInput;
             if (USetting.Bc == true)
@@ -781,7 +811,7 @@ namespace UZIP2
                 string cleanFilePath = filePath?.Replace("\"", "") ?? "";
                 if (password != null)
                 {
-                    strInput = $"\"{_bandizipPath}\" a {cLevel}-p:\"{password}\" \"{cleanOutPath}\" \"{cleanFilePath}\"";
+                    strInput = $"\"{_bandizipPath}\" a {cLevel}-p:\"{EscapePasswordArg(password)}\" \"{cleanOutPath}\" \"{cleanFilePath}\"";
                 }
                 else
                 {
@@ -794,7 +824,7 @@ namespace UZIP2
                 string cLevel = !string.IsNullOrEmpty(_cLevel) ? $"-mx{_cLevel}" : "";
                 if (password != null)
                 {
-                    strInput = $"\"{_z7Path}\" a \"{outFilePath}\" \"{filePath}\" {cLevel} -p\"{password}\"";
+                    strInput = $"\"{_z7Path}\" a \"{outFilePath}\" \"{filePath}\" {cLevel} -p\"{EscapePasswordArg(password)}\"";
                 }
                 else
                 {
@@ -811,12 +841,11 @@ namespace UZIP2
             {
                 foreach (string fil in filter)
                 {
-                    strInput = strInput + " -xr!" + fil;
+                    strInput = strInput + " -xr!" + EscapeFilterArg(fil);
                 }
             }
             // 启动CMD程序并读取结果
-            string strOutPut = Cmd(strInput);
-            return strOutPut;
+            return Cmd(strInput);
         }
 
         // 压缩若干文件 Bandzip模式没有写
@@ -881,7 +910,7 @@ namespace UZIP2
         //}
 
         // 压缩若干文件
-        public string CompressFile(string[] fileList, string password = null,string[] filter = null, bool hidecontent = false, string sign = null)
+        public CommandResult CompressFile(string[] fileList, string password = null,string[] filter = null, bool hidecontent = false, string sign = null)
         {
             // 生成基础输出文件名（从第一个文件的目录名获取）
             string outFileForder = Path.GetFileNameWithoutExtension(Path.GetDirectoryName(fileList[0]));
@@ -923,7 +952,7 @@ namespace UZIP2
 
                 // Bandizip密码格式：-p:"password"（带冒号）
                 if (password != null)
-                    strInput += $" -p:\"{password.Replace("\"", "\\\"")}\"";
+                    strInput += $" -p:\"{EscapePasswordArg(password)}\"";
             }
             else
             {
@@ -935,7 +964,7 @@ namespace UZIP2
 
                 // 7-Zip密码格式：-p"password"（无冒号）
                 if (password != null)
-                    strInput += $" -p\"{password.Replace("\"", "\\\"")}\"";
+                    strInput += $" -p\"{EscapePasswordArg(password)}\"";
 
                 // 7-Zip专属特性：文件内容加密（仅限.7z格式）
                 if (hidecontent && _cType == ".7z")
@@ -943,32 +972,30 @@ namespace UZIP2
 
                 // 7-Zip专属特性：文件过滤
                 if (filter != null && filter.Length > 0)
-                    strInput += string.Concat(filter.Select(f => $" -xr!{f}"));
+                    strInput += string.Concat(filter.Select(f => $" -xr!{EscapeFilterArg(f)}"));
             }
 
             // 执行命令并返回结果
             return Cmd(strInput);
         }
-        // 返回是否成功，即包含Everything 
-        public static bool IsOk(string s)
+
+        public static bool IsOk(CommandResult result)
         {
-            // 包含Everything is Ok、 All OK   不包含ERROR 、Enter password
-            bool hasOk = s.IndexOf("OK", StringComparison.OrdinalIgnoreCase) >= 0;
-            bool hasError = s.IndexOf("ERROR", StringComparison.OrdinalIgnoreCase) >= 0;
-            bool hasPasswordPrompt = s.IndexOf("Enter password", StringComparison.OrdinalIgnoreCase) >= 0;
-            bool hasIncorrect = s.IndexOf("不正确", StringComparison.OrdinalIgnoreCase) >= 0;
-            bool hasCantfind = s.IndexOf("找不到", StringComparison.OrdinalIgnoreCase) >= 0;
-            return (hasOk || !hasOk) && !hasError && !hasPasswordPrompt && !hasIncorrect && !hasCantfind;
+            if (result == null) return false;
+            if (result.Canceled || result.TimedOut) return false;
+            return result.ExitCode == 0;
         }
-        // 7z 不识别格式
-        public static bool IsNot(string s)
+
+        // 基于退出码无法稳定区分“密码错误”和“非压缩文件”，默认不提前判定为非压缩包
+        public static bool IsNot(CommandResult result)
         {
-            return s.IndexOf("Is not archive", StringComparison.OrdinalIgnoreCase) >= 0;
+            return false;
         }
 
         // 返回是否分卷
         public static bool IsVolumes(string s)
         {
+            // 依赖 7z 输出中的 Volumes 字段做分卷识别
             // 排除RAR单卷
             if (s.Contains("Volumes = 1")) return false;
             // 正常分卷检查
@@ -977,32 +1004,44 @@ namespace UZIP2
         }
 
         // 执行主进程
-        private string Cmd(string strInput)
+        private CommandResult Cmd(string strInput)
         {
-            return TestCmd(strInput);
+            return TestCmd(strInput, null);
         }
 
         // 使用系统命令终止进程树（适用于Windows）
 
         private static void KillProcessTree(int pid)
         {
-            using (var killer = new Process())
+            if (pid <= 0) return;
+            try
             {
-                killer.StartInfo.FileName = "cmd.exe";
-                killer.StartInfo.Arguments = $"/C taskkill /T /F /PID {pid}";
-                killer.StartInfo.CreateNoWindow = true;
-                killer.StartInfo.UseShellExecute = false;
-                killer.Start();
-                killer.WaitForExit();
+                using (var killer = new Process())
+                {
+                    killer.StartInfo.FileName = "cmd.exe";
+                    killer.StartInfo.Arguments = $"/C taskkill /T /F /PID {pid}";
+                    killer.StartInfo.CreateNoWindow = true;
+                    killer.StartInfo.UseShellExecute = false;
+                    killer.Start();
+                    killer.WaitForExit();
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"终止进程树失败: {ex.Message}");
             }
         }
 
         // 执行主进程
-        private string TestCmd(string strInput)
+        private CommandResult TestCmd(string strInput, Func<bool> cancelRequested)
         {
             StringBuilder outputBuilder = new StringBuilder();
+            object outputLock = new object();
             Console.WriteLine(@"------当前命令：" + strInput);
-            bool isProcessKilled = false; // 标记是否已终止进程
+            int processKilled = 0; // 0 未终止，1 已终止
+            bool processStarted = false;
+            bool canceled = false;
+            int exitCode = -1;
 
             var process = new Process
             {
@@ -1024,19 +1063,24 @@ namespace UZIP2
 
             DataReceivedEventHandler outputHandler = (sender, e) =>
             {
-                if (string.IsNullOrEmpty(e.Data) || isProcessKilled) return;
+                if (string.IsNullOrEmpty(e.Data) || Volatile.Read(ref processKilled) == 1) return;
 
                 Console.WriteLine(@"-------------处理输出数据Output: " + e.Data);
-                outputBuilder.AppendLine(e.Data);
-
-                if (e.Data.Contains("Enter password"))
+                lock (outputLock)
                 {
+                    outputBuilder.AppendLine(e.Data);
+                }
+
+                if (e.Data.IndexOf("Enter password", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    // 一旦检测到交互式密码提示，立即杀进程树，避免命令卡住
+                    // 上层会把该输出当做“密码不匹配/需要密码”继续走下一候选密码
                     try
                     {
                         if (!process.HasExited)
                         {
                             KillProcessTree(process.Id); // 自定义方法终止进程树
-                            isProcessKilled = true;
+                            Interlocked.Exchange(ref processKilled, 1);
 
                             // 停止接收后续输出
                             process.CancelOutputRead();
@@ -1055,25 +1099,92 @@ namespace UZIP2
 
             try
             {
-                process.Start();
+                processStarted = process.Start();
+                if (!processStarted)
+                {
+                    return new CommandResult
+                    {
+                        ExitCode = -1,
+                        Output = outputBuilder.ToString(),
+                        TimedOut = false,
+                        Canceled = false
+                    };
+                }
                 process.StandardInput.Close(); // 关闭输入流
                 process.BeginOutputReadLine();
                 process.BeginErrorReadLine();
-                process.WaitForExit(); // 等待进程退出
+                while (!process.WaitForExit(100))
+                {
+                    if (cancelRequested != null && cancelRequested())
+                    {
+                        KillProcessTree(process.Id);
+                        Interlocked.Exchange(ref processKilled, 1);
+                        canceled = true;
+                        break;
+                    }
+                }
+                exitCode = process.ExitCode;
+                process.WaitForExit(); // 等待异步输出事件完全回收
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"发生异常: {ex.Message}");
             } finally
             {
-                KillProcessTree(process.Id);
+                // 兜底清理：确保子进程树被回收，防止残留 7z/cmd 进程
+                if (processStarted)
+                {
+                    try
+                    {
+                        if (!process.HasExited)
+                        {
+                            KillProcessTree(process.Id);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine($"清理进程失败: {ex.Message}");
+                    }
+                }
             }
 
-            //Console.WriteLine("-------------最终输出-------------");
-            //Console.WriteLine(outputBuilder.ToString());
-            // Console.WriteLine("\n\n\n");
+            return new CommandResult
+            {
+                ExitCode = exitCode,
+                Output = outputBuilder.ToString(),
+                TimedOut = false,
+                Canceled = canceled
+            };
+        }
 
-            return outputBuilder.ToString();
+        private static string EscapePasswordArg(string password)
+        {
+            if (password == null) return null;
+            return password
+                .Replace("\"", "\\\"")
+                .Replace("%", "%%")
+                .Replace("^", "^^")
+                .Replace("&", "^&")
+                .Replace("|", "^|")
+                .Replace("<", "^<")
+                .Replace(">", "^>")
+                .Replace("\r", "")
+                .Replace("\n", "");
+        }
+
+        private static string EscapeFilterArg(string filter)
+        {
+            if (string.IsNullOrWhiteSpace(filter)) return "";
+            return filter
+                .Replace("\"", "\\\"")
+                .Replace("%", "%%")
+                .Replace("^", "^^")
+                .Replace("&", "^&")
+                .Replace("|", "^|")
+                .Replace("<", "^<")
+                .Replace(">", "^>")
+                .Replace("\r", "")
+                .Replace("\n", "");
         }
 
     }
