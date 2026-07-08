@@ -19,7 +19,6 @@
         </Grid>
     </ControlTemplate>
 
-
     <SolidColorBrush x:Key="ScrollBarDisabledBackground" Color="#F4F4F4"/>
 
     <Style x:Key="VerticalScrollBarPageButton" TargetType="{x:Type RepeatButton}">

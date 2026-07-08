@@ -12,8 +12,6 @@ namespace UZIP2
     /// <summary>
     /// ResultWindow.xaml 的交互逻辑
     /// </summary>
-
-
     public partial class ResultWindow : Window
     {
         public RichBoxEdit RichEdit;
@@ -51,11 +49,10 @@ namespace UZIP2
             }
         }
         // 用于输出压缩成果的程序，
-        public void OutCompressResult(List<string> ls, List<string> lf)
+        public void OutCompressResult(List<string> ls, List<string> lf, List<string> deletedFiles = null)
         {
             OutPath = UCmdPathHelp.UCompressPath();
             string g = "-\n";
-            string del = USetting.DeleteCompressFinish ? "，原文件已删除\n" : "\n";
             RichEdit.Clear();
             RichEdit.AddText("文件目录 " + FilePath + "\n");
 
@@ -70,7 +67,7 @@ namespace UZIP2
 
             if (ls.Count > 0)
             {
-                RichEdit.AddText("压缩成功的文件" + del, Brushes.Green);
+                RichEdit.AddText("压缩成功的文件\n", Brushes.Green);
                 // 成功列表输出
                 foreach (string f in ls)
                 {
@@ -87,13 +84,13 @@ namespace UZIP2
                 }
                 RichEdit.AddText(g);
             }
+            AppendDeletedFiles(deletedFiles);
         }
         // 用于输出压缩成果的程序(压为一个)
-        public void OutCompressAloneResult(bool isOk)
+        public void OutCompressAloneResult(bool isOk, List<string> deletedFiles = null)
         {
             OutPath = UCmdPathHelp.UCompressPath();
             string g = "-\n";
-            string del = USetting.DeleteCompressFinish ? "，原文件已删除\n" : "\n";
             RichEdit.Clear();
             RichEdit.AddText("文件目录 " + FilePath + "\n");
             RichEdit.AddText("输出目录 " + OutPath + "\n");
@@ -102,6 +99,17 @@ namespace UZIP2
                 RichEdit.AddText("所有文件已成功压缩为一个档案\n ", Brushes.Green);
             else
                 RichEdit.AddText("压缩失败或可能有错误\n请检查文件是否被其他程序占用\n ", Brushes.Green);
+            AppendDeletedFiles(deletedFiles);
+        }
+
+        private void AppendDeletedFiles(List<string> deletedFiles)
+        {
+            if (deletedFiles == null || deletedFiles.Count == 0) return;
+            string g = "-\n";
+            RichEdit.AddText(g);
+            RichEdit.AddText("已删除原文件 " + deletedFiles.Count + " 个\n", Brushes.Green);
+            foreach (string f in deletedFiles)
+                RichEdit.AddText("✔ " + f + "\n", Brushes.Green);
         }
 
         // 用于输出解压成果的程序

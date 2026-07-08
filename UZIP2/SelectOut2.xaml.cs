@@ -13,7 +13,6 @@ namespace UZIP2
     {
         // 标记选择路径是否成功，返回失败就不会执行解压 
         public string SelectPath = null;
-
         public SelectOut2()
         {
             InitializeComponent();

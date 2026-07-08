@@ -16,7 +16,6 @@
         // 最小化窗口提示
         public static string MinimizeTip = "「点击」最小化程序";
 
-
         // 选择软件的工作模式
         public static string SelectMode = "请选择软件工作模式";
 
@@ -42,7 +41,7 @@
         public static string MenuCollection7Zip = "使用您安装的7Zip程序\n默认提供：\n7-Zip 25.00 X64";
 
         // 7z.exe路径提示
-        public static string zPathTip = "选择您的7z.exe或者7zr.exe文件\n[双击]可以唤出文件选择";
+        public static string zPathTip = "选择您的7z.exe或者7zr.exe文件\n为空默认使用程序提供的7zr.exe\n[双击]可以唤出文件选择";
 
 
 
@@ -73,10 +72,7 @@
         public static string MenuCollectionTopmost = "UZip2始终置其他窗口之上";
 
         // Bandizip模式提示
-        public static string MenuCollectionBandizip = "使用BandiZip模式 , 7Z配置将失效\n默认使用当前目录下的Bandizip！\n实验中 , 出现问题请在论坛中及时反馈";
-
-        // NanaZip模式提示
-        public static string MenuCollectionNanazip = "使用NanaZip模式 , 7Z配置将失效\n默认使用当前目录下的NanaZip！\n实验中 , 出现问题请在论坛中及时反馈";
+        public static string MenuCollectionBandizip = "使用BandiZip模式 , 7Z配置将失效\n默认使用当前目录下的Bandizip！";
 
         // Debug模式提示
         public static string MenuCollectionDebug = "传说中的Debug模式\n你居然找到了！";
@@ -182,10 +178,12 @@
         // 清理文件名包含以下关键字的文件\n不使用务必留空
         public static string MenuCollectionCompressCleanFile = "清理文件名包含以下关键字的文件\n不使用务必留空";
 
-        // 自定义的压缩密码1\n只支持英文、数字或部分符号
-        public static string MenuCollectionCustomPassword1 = "自定义的压缩密码1\n只支持英文、数字或部分符号";
-        public static string MenuCollectionCustomPassword2 = "自定义的压缩密码2\n只支持英文、数字或部分符号";
-        public static string MenuCollectionCustomPassword3 = "自定义的压缩密码3\n只支持英文、数字或部分符号";
+        // 自定义的压缩密码1\n支持中文、英文、数字或符号
+        public static string MenuCollectionCustomPassword1 = "自定义的压缩密码1\n支持中文、英文、数字或符号";
+        public static string MenuCollectionCustomPassword2 = "自定义的压缩密码2\n支持中文、英文、数字或符号";
+        public static string MenuCollectionCustomPassword3 = "自定义的压缩密码3\n支持中文、英文、数字或符号";
+        public static string MenuCollectionCustomPassword4 = "自定义的压缩密码4\n支持中文、英文、数字或符号";
+        public static string MenuCollectionCustomPassword5 = "自定义的压缩密码5\n支持中文、英文、数字或符号";
 
         // 解压到压缩档案同名目录\n注意：本选项和自动创建文件夹互斥
         public static string MenuCollectionExtractToSameDirectory = "解压到压缩档案同名目录\n注意：本选项和自动创建文件夹互斥";
@@ -195,27 +193,9 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         // 主菜单选项 密码收集器
         public static string MenuCollection = "密码收集器";
         public static string PasswordCollectionTip = "左键贴入密码，右键显示菜单\n最后贴入的密码：\n";
-
-
-
-
 
     }
 }

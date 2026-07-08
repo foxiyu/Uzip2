@@ -26,7 +26,7 @@
             <Button x:Name="BPasswordPatse" Content="密码纸(0)" Style="{StaticResource MButton}" HorizontalAlignment="Left" Height="30" Margin="18,210,0,0" VerticalAlignment="Top" Width="155" MouseEnter="BPasswordPatse_MouseEnter" MouseLeave="B_MouseLeave" MouseRightButtonDown="BPasswordPatse_MouseRightButtonDown" Click="BPasswordPatse_Click"/>
             <Grid Height="250" Margin="0,0,0,0" Width="250" HorizontalAlignment="Center" VerticalAlignment="Center">
                 <Border x:Name="BDropBox" BorderThickness="1" Height="175" Margin="5,30,5,45" Width="240" HorizontalAlignment="Center" VerticalAlignment="Center" AllowDrop="True" Background="White" Drop="BDropBox_Drop">
-                    <Image x:Name="UBackImage" Height="140" Margin="0,-30,0,0" Width="140" Source="UBAuto.png" VerticalAlignment="Center"/>
+                    <Image x:Name="UBackImage" Height="140" Margin="0,-30,0,0" Width="140" Source="Images/UBAuto.png" VerticalAlignment="Center"/>
                 </Border>
                 <TextBlock x:Name="BTip" Margin="0,110,0,0" TextWrapping="Wrap" Text="拖拽一个压缩档案到这里" Width="220" Foreground="Gray" Block.TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" MouseDown="BTip_MouseDown" Drop="BDropBox_Drop" AllowDrop="True" MouseEnter="BTip_MouseEnter"/>
 
@@ -53,24 +53,18 @@
             <TabControl HorizontalAlignment="Left" Height="235" Margin="10,9,0,0" VerticalAlignment="Top" Width="230" >
                 <TabItem x:Name="BTabMain" Header="主程序" Width="75" Height="20" HorizontalAlignment="Center" Foreground="Gray" BorderBrush="LightGray" FontSize="14">
                     <Grid Background="White">
-                        <ScrollViewer Template="{StaticResource MyScrollViewer}" Grid.Column="0" Margin="0" HorizontalAlignment="Left" HorizontalScrollBarVisibility="Disabled" VerticalAlignment="Top" Width="224" VerticalScrollBarVisibility="Auto">
-                            <StackPanel Orientation="Vertical" ScrollViewer.VerticalScrollBarVisibility="Visible" Width="224">
-                                <Grid >
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="33*"/>
-                                        <ColumnDefinition Width="23*"/>
-                                    </Grid.ColumnDefinitions>
-                                    <CheckBox x:Name="BCustomize7z" Content="自定义7z.exe或7zr.exe程序" HorizontalAlignment="Left" Height="16" Margin="6.5,4,0,0" VerticalAlignment="Top" Width="200" Foreground="Gray" BorderBrush="Gray" FontSize="14" Click="BCustomize7z_Click" MouseEnter="BCustomize7z_MouseEnter" MouseLeave="B_MouseLeave" Grid.ColumnSpan="2"/>
-                                    <TextBox x:Name="BCustomize7zPath" HorizontalAlignment="Left" Height="20" Margin="7.5,24,0,0" TextWrapping="NoWrap" Text="" VerticalAlignment="Top" Width="208" Foreground="Gray" BorderBrush="Gray" FontSize="12" VerticalContentAlignment="Center" MouseDoubleClick="BCustomize7zPath_MouseDoubleClick" MouseEnter="BCustomize7zPath_MouseEnter" MouseLeave="B_MouseLeave" Grid.ColumnSpan="2" TextChanged="BCustomize7zPath_TextChanged"/>
-                                    <CheckBox x:Name="BTrimSpace" Content="贴入密码时去除首尾空格" HorizontalAlignment="Left" Height="16" Margin="6.5,52,0,0" VerticalAlignment="Top" Width="200" Foreground="Gray"  BorderBrush="Gray" Click="BTrimSpace_Click" MouseLeave="B_MouseLeave" MouseEnter="BTrimSpace_MouseEnter" Grid.ColumnSpan="2"/>
-                                    <CheckBox x:Name="BUseHotKey" Content="使用热键贴入密码" HorizontalAlignment="Left" Height="16" Margin="6.5,76,0,0" VerticalAlignment="Top" Width="135" Foreground="Gray"  BorderBrush="Gray" Click="BUseHotKey_Click" MouseLeave="B_MouseLeave" MouseEnter="BUseHotKey_MouseEnter" Grid.ColumnSpan="2"/>
-                                    <Button x:Name="BSetHotKey" Content="设置热键" Style="{StaticResource MButton_F}" HorizontalAlignment="Left" Height="24" Margin="7,100,0,0" VerticalAlignment="Top" Width="208" Click="BSetHotKey_Click" FontSize="12" MouseEnter="BSetHotKey_MouseEnter" MouseLeave="B_MouseLeave" Grid.ColumnSpan="2"/>
-                                    <CheckBox x:Name="BResultWindow" Content="使用独立窗口显示结果" HorizontalAlignment="Left" Height="16" Margin="6.5,132,0,0" VerticalAlignment="Top" Width="200" Foreground="Gray"  BorderBrush="Gray" Click="BResultWindow_Click" MouseLeave="B_MouseLeave" MouseEnter="BResultWindow_MouseEnter" Grid.ColumnSpan="2"/>
-                                    <CheckBox x:Name="BWindowOnTop" Content="窗口始终置顶" HorizontalAlignment="Left" Height="16" Margin="6.5,156,0,0" VerticalAlignment="Top" Width="200" Foreground="Gray"  BorderBrush="Gray" Click="BWindowOnTop_Click" MouseEnter="BWindowOnTop_MouseEnter" MouseLeave="B_MouseLeave" Grid.ColumnSpan="2"/>
-                                    <CheckBox x:Name="BBCMode" Content="[实验]Bandizip模式" HorizontalAlignment="Left" Height="16" Margin="6.5,180,0,0" VerticalAlignment="Top" Width="200" Foreground="Gray"  BorderBrush="Gray" Click="BBCMode_Click" MouseLeave="B_MouseLeave" MouseEnter="BBCMode_MouseEnter" Grid.ColumnSpan="2"/>
-                                    <!--<CheckBox x:Name="NNZMode" Content="[实验]NanaZip模式" HorizontalAlignment="Left" Height="16" Margin="6.5,204,0,0" VerticalAlignment="Top" Width="200" Foreground="Gray"  BorderBrush="Gray" Click="NNZMode_Click" MouseLeave="B_MouseLeave" MouseEnter="NNZMode_MouseEnter" Grid.ColumnSpan="2"/>-->
-                                    <CheckBox x:Name="BDebugMode" Content="Debug模式" HorizontalAlignment="Left" Height="16" Margin="6.5,204,0,0" VerticalAlignment="Top" Width="200" Foreground="Gray"  BorderBrush="Gray" Click="BDebugMode_Click" MouseLeave="B_MouseLeave" MouseEnter="BDebugMode_MouseEnter" Grid.ColumnSpan="2"/>
-                                </Grid>
+                        <ScrollViewer Template="{StaticResource MyScrollViewer}" Grid.Column="0" Margin="0" HorizontalAlignment="Stretch" HorizontalScrollBarVisibility="Disabled" VerticalAlignment="Top" VerticalScrollBarVisibility="Auto">
+                            <StackPanel Orientation="Vertical" ScrollViewer.VerticalScrollBarVisibility="Visible" HorizontalAlignment="Stretch" Margin="0,0,0,0">
+                                <CheckBox x:Name="BBCMode" Content="Bandizip模式" HorizontalAlignment="Stretch" MinHeight="26" Margin="6,0,6,0" Padding="0,2,0,2" Foreground="Gray" BorderBrush="Gray" Click="BBCMode_Click" MouseLeave="B_MouseLeave" MouseEnter="BBCMode_MouseEnter" IsChecked="True" VerticalContentAlignment="Center"/>
+                                <CheckBox x:Name="BCustomize7z" Content="7z模式[可自定义7z或7zr]" HorizontalAlignment="Stretch" MinHeight="26" Margin="6,0,6,0" Padding="0,2,0,2" Foreground="Gray" BorderBrush="Gray" FontSize="14" Click="BCustomize7z_Click" MouseEnter="BCustomize7z_MouseEnter" MouseLeave="B_MouseLeave" VerticalContentAlignment="Center"/>
+                                <TextBox x:Name="BCustomize7zPath" HorizontalAlignment="Stretch" Height="22" Margin="6,0,6,0" TextWrapping="NoWrap" Text="" Foreground="Gray" BorderBrush="Gray" FontSize="12" VerticalContentAlignment="Center" MouseDoubleClick="BCustomize7zPath_MouseDoubleClick" MouseEnter="BCustomize7zPath_MouseEnter" MouseLeave="B_MouseLeave" TextChanged="BCustomize7zPath_TextChanged"/>
+
+                                <CheckBox x:Name="BTrimSpace" Content="贴入密码时去除首尾空格" HorizontalAlignment="Stretch" MinHeight="26" Margin="6,0,6,0" Padding="0,2,0,2" Foreground="Gray" BorderBrush="Gray" Click="BTrimSpace_Click" MouseLeave="B_MouseLeave" MouseEnter="BTrimSpace_MouseEnter" VerticalContentAlignment="Center"/>
+                                <CheckBox x:Name="BUseHotKey" Content="使用热键贴入密码" HorizontalAlignment="Stretch" MinHeight="26" Margin="6,0,6,0" Padding="0,2,0,2" Foreground="Gray" BorderBrush="Gray" Click="BUseHotKey_Click" MouseLeave="B_MouseLeave" MouseEnter="BUseHotKey_MouseEnter" VerticalContentAlignment="Center"/>
+                                <Button x:Name="BSetHotKey" Content="设置热键" Style="{StaticResource MButton_F}" HorizontalAlignment="Stretch" Height="26" Margin="7,0,6,0" Click="BSetHotKey_Click" FontSize="12" MouseEnter="BSetHotKey_MouseEnter" MouseLeave="B_MouseLeave"/>
+                                <CheckBox x:Name="BResultWindow" Content="使用独立窗口显示结果" HorizontalAlignment="Stretch" MinHeight="26" Margin="6,0,6,2" Padding="0,2,0,2" Foreground="Gray" BorderBrush="Gray" Click="BResultWindow_Click" MouseLeave="B_MouseLeave" MouseEnter="BResultWindow_MouseEnter" VerticalContentAlignment="Center"/>
+                                <CheckBox x:Name="BWindowOnTop" Content="窗口始终置顶" HorizontalAlignment="Stretch" MinHeight="26" Margin="6,0,6,0" Padding="0,2,0,2" Foreground="Gray" BorderBrush="Gray" Click="BWindowOnTop_Click" MouseEnter="BWindowOnTop_MouseEnter" MouseLeave="B_MouseLeave" VerticalContentAlignment="Center"/>
+                                <CheckBox x:Name="BDebugMode" Content="Debug模式" HorizontalAlignment="Stretch" MinHeight="26" Margin="6,0,6,0" Padding="0,2,0,2" Foreground="Gray" BorderBrush="Gray" Click="BDebugMode_Click" MouseLeave="B_MouseLeave" MouseEnter="BDebugMode_MouseEnter" VerticalContentAlignment="Center"/>
                             </StackPanel>
 
                         </ScrollViewer>
@@ -82,95 +76,119 @@
                             <ColumnDefinition Width="22*"/>
                             <ColumnDefinition Width="53*"/>
                         </Grid.ColumnDefinitions>
-                        <ScrollViewer Template="{StaticResource MyScrollViewer}" Grid.Column="0"  Grid.ColumnSpan="2" Margin="0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="224" VerticalScrollBarVisibility="Auto">
-                            <StackPanel Orientation="Vertical" Width="224" Margin="0" >
-                                <Grid >
+                        <ScrollViewer Template="{StaticResource MyScrollViewer}" Grid.Column="0"  Grid.ColumnSpan="2" Margin="0" HorizontalAlignment="Stretch" VerticalAlignment="Top" VerticalScrollBarVisibility="Auto">
+                            <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch" Margin="0,4,0,4">
+                                <Grid x:Name="GExtractTo" Margin="6.5,0,6.5,4">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="41*"/>
-                                        <ColumnDefinition Width="133*"/>
-                                        <ColumnDefinition Width="50*"/>
+                                        <ColumnDefinition Width="68"/>
+                                        <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <!-- 解压模式 -->
-                                    <Grid x:Name="GExtractTo" Grid.ColumnSpan="3" Margin="2.5,4,18.207,570.833">
-                                        <ComboBox x:Name="BExtractOutMode" HorizontalAlignment="Left" Height="24" Margin="67.5,2,0,0" VerticalAlignment="Top" Width="135.793" Foreground="Gray" FontSize="14" BorderBrush="Gray" ScrollViewer.VerticalScrollBarVisibility="Visible" MaxHeight="300" MaxDropDownHeight="160" SelectionChanged="BExtractOutMode_SelectionChanged" MouseEnter="Label_MouseEnter" MouseLeave="B_MouseLeave">
-                                            <ComboBoxItem Content=" 文件所在目录" Foreground="Gray"/>
-                                            <ComboBoxItem Content=" 解压时手动选择" Foreground="Gray"/>
-                                            <Separator/>
-                                            <ComboBoxItem x:Name="BCombo03" Content=" 自定义目录1" Foreground="Gray"/>
-                                            <ComboBoxItem x:Name="BCombo04" Content=" 自定义目录2" Foreground="Gray"/>
-                                            <ComboBoxItem x:Name="BCombo05" Content=" 自定义目录3" Foreground="Gray"/>
-                                            <ComboBoxItem x:Name="BCombo06" Content=" 自定义目录4" Foreground="Gray"/>
-                                            <ComboBoxItem x:Name="BCombo07" Content=" 自定义目录5" Foreground="Gray"/>
-                                            <ComboBoxItem x:Name="BCombo08" Content=" 自定义目录6" Foreground="Gray"/>
-                                            <ComboBoxItem x:Name="BCombo09" Content=" 自定义目录7" Foreground="Gray"/>
-                                            <ComboBoxItem x:Name="BCombo10" Content=" 自定义目录8" Foreground="Gray"/>
-                                        </ComboBox>
-                                        <Label Content="解压到" HorizontalAlignment="Left" Height="27.167" VerticalAlignment="Top" Width="71.5" Foreground="Gray" FontSize="14" MouseEnter="Label_MouseEnter" MouseLeave="B_MouseLeave"/>
-                                    </Grid>
-                                    <!-- 覆盖模式 -->
-                                    <Grid x:Name="GCoverMode" Grid.ColumnSpan="3" Margin="2.5,36,18.207,538.833">
-                                        <ComboBox x:Name="BExtractCoverMode" HorizontalAlignment="Left" Height="24" Margin="67.5,2,0,0" VerticalAlignment="Top" Width="135.793" Foreground="Gray" FontSize="14" BorderBrush="Gray" SelectionChanged="BExtractCoverMode_SelectionChanged" MouseEnter="Label_MouseEnter_1" MouseLeave="B_MouseLeave">
-                                            <ComboBoxItem Content=" 跳过重复文件" Foreground="Gray"/>
-                                            <ComboBoxItem Content=" 覆盖重复文件" Foreground="Gray"/>
-                                            <ComboBoxItem Content=" 重命名新文件" Foreground="Gray"/>
-                                            <ComboBoxItem Content=" 重命名旧文件" Foreground="Gray"/>
-                                        </ComboBox>
-                                        <Label Content="覆盖模式" HorizontalAlignment="Left" Height="27.167" VerticalAlignment="Top" Width="71.5" Foreground="Gray" FontSize="14" MouseEnter="Label_MouseEnter_1" MouseLeave="B_MouseLeave"/>
-                                    </Grid>
-                                    <!-- 试密并发 -->
-                                    <Grid x:Name="GPasswordProbeParallelism" Grid.ColumnSpan="3" Margin="2.5,68,18.207,506.833">
-                                        <ComboBox x:Name="BPasswordProbeParallelism" HorizontalAlignment="Left" Height="24" Margin="67.5,2,0,0" VerticalAlignment="Top" Width="135.793" Foreground="Gray" FontSize="14" BorderBrush="Gray" SelectionChanged="BPasswordProbeParallelism_SelectionChanged" MouseLeave="B_MouseLeave">
-                                            <ComboBoxItem Content=" 2"/>
-                                            <ComboBoxItem Content=" 4"/>
-                                            <ComboBoxItem Content=" 8"/>
-                                            <ComboBoxItem Content=" 16"/>
-                                        </ComboBox>
-                                        <Label Content="试密并发" HorizontalAlignment="Left" Height="27.167" VerticalAlignment="Top" Width="71.5" Foreground="Gray" FontSize="14" MouseLeave="B_MouseLeave"/>
-                                    </Grid>
-                                    <!-- 复选框组 -->
-                                    <CheckBox x:Name="BExtractUnknow" Content="尝试解压未知格式" HorizontalAlignment="Left" Height="16" Margin="6.5,102.167,0,0" VerticalAlignment="Top" Width="206.5" Foreground="Gray" BorderBrush="Gray" FontSize="14" Click="BExtractUnknow_Click" MouseLeave="B_MouseLeave" Grid.ColumnSpan="3" MouseEnter="BExtractUnknow_MouseEnter"/>
-                                    <CheckBox x:Name="BDeleteFinishFile" Content="解压缩成功后删除原文件" HorizontalAlignment="Left" Height="16" Margin="6.5,126,0,0" VerticalAlignment="Top" Width="200" Foreground="Gray" BorderBrush="Gray" FontSize="14" Click="BDeleteFinishFile_Click" MouseLeave="B_MouseLeave" MouseEnter="BDeleteFinishFile_MouseEnter" Grid.ColumnSpan="3"/>
-                                    <CheckBox x:Name="BCreateNewFolder" Content="自动创建文件夹" HorizontalAlignment="Left" Height="16" Margin="6.5,150,0,0" VerticalAlignment="Top" Width="200" Foreground="Gray" BorderBrush="Gray" FontSize="14" Click="BCreateNewFolder_Click" MouseLeave="B_MouseLeave" MouseEnter="BCreateNewFolder_MouseEnter" Grid.ColumnSpan="3"/>
-                                    <CheckBox x:Name="BNameToPassword" Content="从文件名提取密码" HorizontalAlignment="Left" Height="16" Margin="6.5,198,0,0" VerticalAlignment="Top" Width="145.293" Foreground="Gray" BorderBrush="Gray" FontSize="14" Click="BNameToPassword_Click" MouseLeave="B_MouseLeave" MouseEnter="BNameToPassword_MouseEnter" Grid.ColumnSpan="2"/>
-                                    <!-- 文件过滤 -->
-                                    <Grid x:Name="GExtractFilter" Grid.ColumnSpan="3" Margin="1,216,13,350">
-                                        <TextBox x:Name="BExtractFilter" HorizontalAlignment="Left" Height="64" Margin="6,24,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="200" Foreground="Gray" BorderBrush="Gray" FontSize="12" MouseLeave="B_MouseLeave" VerticalScrollBarVisibility="Auto" MouseEnter="BExtractFilter_MouseEnter" />
-                                        <Label Content="文件过滤" HorizontalAlignment="Left" Height="28" VerticalAlignment="Top" Width="210" Foreground="Gray" FontSize="14" MouseEnter="BExtractFilter1" MouseLeave="B_MouseLeave"/>
-                                    </Grid>
-                                    <!-- 动态生成自定义目录 -->
-                                    <Grid x:Name="GExtractCustomize" Grid.ColumnSpan="3" Margin="1,310,11,20">
-                                        <Rectangle Stroke="#FFD3D3D3" Height="1" Width="190" HorizontalAlignment="Left" Margin="7.5,22,0,0" VerticalAlignment="Top"/>
-                                        <Label Content="自定义目录" HorizontalAlignment="Left" Height="27.167" Margin="1.5,0,0,0" VerticalAlignment="Top" Width="89.5" Foreground="DarkGray" FontSize="12"/>
-                                        <Grid x:Name="GCustomizeFolder1" Margin="0,26,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" >
-                                            <TextBox x:Name="BCustomizeFolderPathPath1" HorizontalAlignment="Left" Height="20" Margin="7,22,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="200" Foreground="Gray" BorderBrush="Gray" FontSize="12" VerticalContentAlignment="Center" MouseDoubleClick="BCustomizeFolderPathPath1_MouseDoubleClick" MouseEnter="BCustomizeFolderPathName1_MouseEnter" MouseLeave="B_MouseLeave" TextChanged="BCustomizeFolderPathPath1_TextChanged"/>
-                                            <Label x:Name="BCustomizeFolderPathName1" Content="自定义解压目录1" HorizontalAlignment="Left" Height="28" Margin="2,-2,0,0" VerticalAlignment="Top" Width="210" Foreground="Gray" FontSize="14" MouseRightButtonUp="BCustomizeFolderPathName1_MouseRightButtonUp" MouseEnter="BCustomizeFolderPathName1_MouseEnter_1" MouseLeave="B_MouseLeave"/>
-                                            <Label x:Name="BCustomizeFolderPathName2" Content="自定义解压目录2" HorizontalAlignment="Left" Height="28" Margin="2,42,0,0" VerticalAlignment="Top" Width="210" Foreground="Gray" FontSize="14" MouseRightButtonUp="BCustomizeFolderPathName2_MouseRightButtonUp" MouseEnter="BCustomizeFolderPathName2_MouseEnter_1" MouseLeave="B_MouseLeave"/>
-                                            <TextBox x:Name="BCustomizeFolderPathPath2" HorizontalAlignment="Left" Height="20" Margin="7,66,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="200" Foreground="Gray" BorderBrush="Gray" FontSize="12" VerticalContentAlignment="Center" MouseDoubleClick="BCustomizeFolderPathPath2_MouseDoubleClick" MouseEnter="BCustomizeFolderPathName2_MouseEnter" MouseLeave="B_MouseLeave" TextChanged="BCustomizeFolderPathPath2_TextChanged"/>
-                                            <Label x:Name="BCustomizeFolderPathName3" Content="自定义解压目录3" HorizontalAlignment="Left" Height="28" Margin="2,86,0,0" VerticalAlignment="Top" Width="210" Foreground="Gray" FontSize="14" MouseRightButtonUp="BCustomizeFolderPathName3_MouseRightButtonUp" MouseEnter="BCustomizeFolderPathName3_MouseEnter_1" MouseLeave="B_MouseLeave"/>
-                                            <TextBox x:Name="BCustomizeFolderPathPath3" HorizontalAlignment="Left" Height="20" Margin="7,110,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="200" Foreground="Gray" BorderBrush="Gray" FontSize="12" VerticalContentAlignment="Center" MouseDoubleClick="BCustomizeFolderPathPath3_MouseDoubleClick" MouseEnter="BCustomizeFolderPathName3_MouseEnter" MouseLeave="B_MouseLeave" TextChanged="BCustomizeFolderPathPath3_TextChanged"/>
-                                            <Label x:Name="BCustomizeFolderPathName4" Content="自定义解压目录4" HorizontalAlignment="Left" Height="28" Margin="2,130,0,0" VerticalAlignment="Top" Width="210" Foreground="Gray" FontSize="14" MouseRightButtonUp="BCustomizeFolderPathName4_MouseRightButtonUp" MouseEnter="BCustomizeFolderPathName4_MouseEnter_1" MouseLeave="B_MouseLeave"/>
-                                            <TextBox x:Name="BCustomizeFolderPathPath4" HorizontalAlignment="Left" Height="20" Margin="7,154,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="200" Foreground="Gray" BorderBrush="Gray" FontSize="12" VerticalContentAlignment="Center" MouseDoubleClick="BCustomizeFolderPathPath4_MouseDoubleClick" MouseEnter="BCustomizeFolderPathName4_MouseEnter" MouseLeave="B_MouseLeave" TextChanged="BCustomizeFolderPathPath4_TextChanged"/>
-                                            <Label x:Name="BCustomizeFolderPathName5" Content="自定义解压目录5" HorizontalAlignment="Left" Height="28" Margin="2,174,0,0" VerticalAlignment="Top" Width="210" Foreground="Gray" FontSize="14" MouseRightButtonUp="BCustomizeFolderPathName5_MouseRightButtonUp" MouseEnter="BCustomizeFolderPathName5_MouseEnter_1" MouseLeave="B_MouseLeave"/>
-                                            <TextBox x:Name="BCustomizeFolderPathPath5" HorizontalAlignment="Left" Height="20" Margin="7,198,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="200" Foreground="Gray" BorderBrush="Gray" FontSize="12" VerticalContentAlignment="Center" MouseDoubleClick="BCustomizeFolderPathPath5_MouseDoubleClick" MouseEnter="BCustomizeFolderPathName5_MouseEnter" MouseLeave="B_MouseLeave" TextChanged="BCustomizeFolderPathPath5_TextChanged"/>
-                                            <Label x:Name="BCustomizeFolderPathName6" Content="自定义解压目录6" HorizontalAlignment="Left" Height="28" Margin="2,218,0,0" VerticalAlignment="Top" Width="210" Foreground="Gray" FontSize="14" MouseRightButtonUp="BCustomizeFolderPathName6_MouseRightButtonUp" MouseEnter="BCustomizeFolderPathName6_MouseEnter_1" MouseLeave="B_MouseLeave"/>
-                                            <TextBox x:Name="BCustomizeFolderPathPath6" HorizontalAlignment="Left" Height="20" Margin="7,242,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="200" Foreground="Gray" BorderBrush="Gray" FontSize="12" VerticalContentAlignment="Center" MouseDoubleClick="BCustomizeFolderPathPath6_MouseDoubleClick" MouseEnter="BCustomizeFolderPathName6_MouseEnter" MouseLeave="B_MouseLeave" TextChanged="BCustomizeFolderPathPath6_TextChanged"/>
-                                            <Label x:Name="BCustomizeFolderPathName7" Content="自定义解压目录7" HorizontalAlignment="Left" Height="28" Margin="2,262,0,0" VerticalAlignment="Top" Width="210" Foreground="Gray" FontSize="14" MouseRightButtonUp="BCustomizeFolderPathName7_MouseRightButtonUp" MouseEnter="BCustomizeFolderPathName7_MouseEnter_1" MouseLeave="B_MouseLeave"/>
-                                            <TextBox x:Name="BCustomizeFolderPathPath7" HorizontalAlignment="Left" Height="20" Margin="7,286,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="200" Foreground="Gray" BorderBrush="Gray" FontSize="12" VerticalContentAlignment="Center" MouseDoubleClick="BCustomizeFolderPathPath7_MouseDoubleClick" MouseEnter="BCustomizeFolderPathName7_MouseEnter" MouseLeave="B_MouseLeave" TextChanged="BCustomizeFolderPathPath7_TextChanged"/>
-                                            <Label x:Name="BCustomizeFolderPathName8" Content="自定义解压目录8" HorizontalAlignment="Left" Height="28" Margin="2,306,0,0" VerticalAlignment="Top" Width="210" Foreground="Gray" FontSize="14" MouseRightButtonUp="BCustomizeFolderPathName8_MouseRightButtonUp" MouseEnter="BCustomizeFolderPathName8_MouseEnter_1" MouseLeave="B_MouseLeave"/>
-                                            <TextBox x:Name="BCustomizeFolderPathPath8" HorizontalAlignment="Left" Height="20" Margin="7,330,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="200" Foreground="Gray" BorderBrush="Gray" FontSize="12" VerticalContentAlignment="Center" MouseDoubleClick="BCustomizeFolderPathPath8_MouseDoubleClick" MouseEnter="BCustomizeFolderPathName8_MouseEnter" MouseLeave="B_MouseLeave" TextChanged="BCustomizeFolderPathPath8_TextChanged"/>
-                                            <TextBox x:Name="BRenameBox" HorizontalAlignment="Left" Height="20.833" Margin="7,-22.833,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="200" LostFocus="BRenameBox_LostFocus" Foreground="DimGray" KeyDown="BRenameBox_KeyDown" Visibility="Hidden" MouseMove="BRenameBox_MouseMove"/>
-                                        </Grid>
-                                    </Grid>
-                                    <TextBox x:Name="BNameFilter" Grid.ColumnSpan="2" HorizontalAlignment="Left" Height="18" TextWrapping="Wrap" Text="#" VerticalAlignment="Top" Width="54" Grid.Column="1" Margin="110.793,198.033,0,0" FontSize="12" Foreground="Gray" MouseLeave="B_MouseLeave" MouseEnter="BNameFilter_MouseEnter" LostFocus="BNameFilter_LostFocus"/>
-                                    <CheckBox x:Name="BCreateNameFolder" Content="解压到压缩档案同名目录" HorizontalAlignment="Left" Height="16" Margin="6.5,174,0,0" VerticalAlignment="Top" Width="200" Foreground="Gray" BorderBrush="Gray" FontSize="14" Click="BCreateNameFolder_Click" MouseLeave="B_MouseLeave" MouseEnter="BCreateNameFolder_MouseEnter" Grid.ColumnSpan="3"/>
-
+                                    <Label Content="解压到" Grid.Column="0" Height="26" Padding="0,2,0,0" VerticalContentAlignment="Center" Foreground="Gray" FontSize="14" MouseEnter="Label_MouseEnter" MouseLeave="B_MouseLeave"/>
+                                    <ComboBox x:Name="BExtractOutMode" Grid.Column="1" Height="26" Padding="2,0,2,0" VerticalContentAlignment="Center" MinWidth="135" HorizontalAlignment="Stretch" Foreground="Gray" FontSize="14" BorderBrush="Gray" ScrollViewer.VerticalScrollBarVisibility="Visible" MaxHeight="300" MaxDropDownHeight="160" SelectionChanged="BExtractOutMode_SelectionChanged" MouseEnter="Label_MouseEnter" MouseLeave="B_MouseLeave">
+                                        <ComboBoxItem Content=" 文件所在目录" Foreground="Gray"/>
+                                        <ComboBoxItem Content=" 解压时手动选择" Foreground="Gray"/>
+                                        <Separator/>
+                                        <ComboBoxItem x:Name="BCombo03" Content=" 自定义目录1" Foreground="Gray"/>
+                                        <ComboBoxItem x:Name="BCombo04" Content=" 自定义目录2" Foreground="Gray"/>
+                                        <ComboBoxItem x:Name="BCombo05" Content=" 自定义目录3" Foreground="Gray"/>
+                                        <ComboBoxItem x:Name="BCombo06" Content=" 自定义目录4" Foreground="Gray"/>
+                                        <ComboBoxItem x:Name="BCombo07" Content=" 自定义目录5" Foreground="Gray"/>
+                                        <ComboBoxItem x:Name="BCombo08" Content=" 自定义目录6" Foreground="Gray"/>
+                                        <ComboBoxItem x:Name="BCombo09" Content=" 自定义目录7" Foreground="Gray"/>
+                                        <ComboBoxItem x:Name="BCombo10" Content=" 自定义目录8" Foreground="Gray"/>
+                                    </ComboBox>
                                 </Grid>
+                                <!-- 覆盖模式 -->
+                                <Grid x:Name="GCoverMode" Margin="6.5,0,6.5,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="68"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="覆盖模式" Grid.Column="0" Height="26" Padding="0,2,0,0" VerticalContentAlignment="Center" Foreground="Gray" FontSize="14" MouseEnter="Label_MouseEnter_1" MouseLeave="B_MouseLeave"/>
+                                    <ComboBox x:Name="BExtractCoverMode" Grid.Column="1" Height="26" Padding="2,0,2,0" VerticalContentAlignment="Center" MinWidth="135" HorizontalAlignment="Stretch" Foreground="Gray" FontSize="14" BorderBrush="Gray" SelectionChanged="BExtractCoverMode_SelectionChanged" MouseEnter="Label_MouseEnter_1" MouseLeave="B_MouseLeave">
+                                        <ComboBoxItem Content=" 跳过重复文件" Foreground="Gray"/>
+                                        <ComboBoxItem Content=" 覆盖重复文件" Foreground="Gray"/>
+                                        <ComboBoxItem Content=" 重命名新文件" Foreground="Gray"/>
+                                        <ComboBoxItem Content=" 重命名旧文件" Foreground="Gray"/>
+                                    </ComboBox>
+                                </Grid>
+                                <!-- 试密并发 -->
+                                <Grid x:Name="GPasswordProbeParallelism" Margin="6.5,0,6.5,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="68"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="试密并发" Grid.Column="0" Height="26" Padding="0,2,0,0" VerticalContentAlignment="Center" Foreground="Gray" FontSize="14" MouseLeave="B_MouseLeave"/>
+                                    <ComboBox x:Name="BPasswordProbeParallelism" Grid.Column="1" Height="26" Padding="2,0,2,0" VerticalContentAlignment="Center" MinWidth="135" HorizontalAlignment="Stretch" Foreground="Gray" FontSize="14" BorderBrush="Gray" SelectionChanged="BPasswordProbeParallelism_SelectionChanged" MouseLeave="B_MouseLeave">
+                                        <ComboBoxItem Content=" 2"/>
+                                        <ComboBoxItem Content=" 4"/>
+                                        <ComboBoxItem Content=" 8"/>
+                                        <ComboBoxItem Content=" 16"/>
+                                    </ComboBox>
+                                </Grid>
+                                <!-- 复选框组 -->
+                                <CheckBox x:Name="BExtractUnknow" Content="尝试解压未知格式" HorizontalAlignment="Stretch" MinHeight="26" Margin="6.5,0,6.5,4" Padding="0,2,0,2" Foreground="Gray" BorderBrush="Gray" FontSize="14" Click="BExtractUnknow_Click" MouseLeave="B_MouseLeave" MouseEnter="BExtractUnknow_MouseEnter" VerticalContentAlignment="Center"/>
+                                <CheckBox x:Name="BDeleteFinishFile" Content="解压缩成功后删除原文件" HorizontalAlignment="Stretch" MinHeight="26" Margin="6.5,0,6.5,4" Padding="0,2,0,2" Foreground="Gray" BorderBrush="Gray" FontSize="14" Click="BDeleteFinishFile_Click" MouseLeave="B_MouseLeave" MouseEnter="BDeleteFinishFile_MouseEnter" VerticalContentAlignment="Center"/>
+                                <CheckBox x:Name="BCreateNewFolder" Content="自动创建文件夹" HorizontalAlignment="Stretch" MinHeight="26" Margin="6.5,0,6.5,4" Padding="0,2,0,2" Foreground="Gray" BorderBrush="Gray" FontSize="14" Click="BCreateNewFolder_Click" MouseLeave="B_MouseLeave" MouseEnter="BCreateNewFolder_MouseEnter" VerticalContentAlignment="Center"/>
+                                <CheckBox x:Name="BCreateNameFolder" Content="解压到压缩档案同名目录" HorizontalAlignment="Stretch" MinHeight="26" Margin="6.5,0,6.5,4" Padding="0,2,0,2" Foreground="Gray" BorderBrush="Gray" FontSize="14" Click="BCreateNameFolder_Click" MouseLeave="B_MouseLeave" MouseEnter="BCreateNameFolder_MouseEnter" VerticalContentAlignment="Center"/>
+                                <!-- 文件过滤 -->
+                                <Grid Margin="6.5,0,6.5,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="54"/>
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox x:Name="BNameToPassword" Content="从文件名提取密码" Grid.Column="0" MinHeight="26" Margin="0,0,2,0" Padding="0,2,0,2" Foreground="Gray" BorderBrush="Gray" FontSize="14" Click="BNameToPassword_Click" MouseLeave="B_MouseLeave" MouseEnter="BNameToPassword_MouseEnter" VerticalContentAlignment="Center"/>
+                                    <TextBox x:Name="BNameFilter" Height="22" TextWrapping="NoWrap" Text="#" FontSize="12" Foreground="Gray" MouseLeave="B_MouseLeave" MouseEnter="BNameFilter_MouseEnter" LostFocus="BNameFilter_LostFocus" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Margin="133,2,0,2" HorizontalAlignment="Left" Width="70"/>
+                                </Grid>
+
+                                <!-- 例外：文件过滤更紧凑 -->
+                                <StackPanel x:Name="GExtractFilter" Margin="6.5,0,6.5,4">
+                                    <Label Content="文件过滤" MinHeight="24" Padding="0,2,0,0" Foreground="Gray" FontSize="14" MouseEnter="BExtractFilter1" MouseLeave="B_MouseLeave" VerticalContentAlignment="Center"/>
+                                    <TextBox x:Name="BExtractFilter" Height="64" Margin="0,0,0,0" TextWrapping="Wrap" Text="" Foreground="Gray" BorderBrush="Gray" FontSize="12" MouseLeave="B_MouseLeave" VerticalScrollBarVisibility="Auto" MouseEnter="BExtractFilter_MouseEnter" HorizontalAlignment="Stretch"/>
+                                </StackPanel>
+
+                                <!-- 例外：自定义目录更紧凑 -->
+                                <StackPanel x:Name="GExtractCustomize" Margin="6.5,0,6.5,0">
+                                    <Grid Margin="0,0,0,4">
+                                        <Rectangle Stroke="#FFD3D3D3" Height="1" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
+                                        <Label Content="自定义目录" MinHeight="24" Padding="0,2,0,0" Foreground="DarkGray" FontSize="12" VerticalAlignment="Top" VerticalContentAlignment="Center"/>
+                                    </Grid>
+
+                                    <StackPanel x:Name="GCustomizeFolder1">
+                                        <Label x:Name="BCustomizeFolderPathName1" Content="自定义解压目录1" MinHeight="24" Margin="0,0,0,1" Padding="0,2,0,0" Foreground="Gray" FontSize="14" MouseRightButtonUp="BCustomizeFolderPathName1_MouseRightButtonUp" MouseEnter="BCustomizeFolderPathName1_MouseEnter_1" MouseLeave="B_MouseLeave" VerticalContentAlignment="Center"/>
+                                        <TextBox x:Name="BCustomizeFolderPathPath1" Height="22" Margin="0,0,0,4" TextWrapping="NoWrap" Text="" Foreground="Gray" BorderBrush="Gray" FontSize="12" VerticalContentAlignment="Center" MouseDoubleClick="BCustomizeFolderPathPath1_MouseDoubleClick" MouseEnter="BCustomizeFolderPathName1_MouseEnter" MouseLeave="B_MouseLeave" TextChanged="BCustomizeFolderPathPath1_TextChanged"/>
+
+                                        <Label x:Name="BCustomizeFolderPathName2" Content="自定义解压目录2" MinHeight="24" Margin="0,0,0,1" Padding="0,2,0,0" Foreground="Gray" FontSize="14" MouseRightButtonUp="BCustomizeFolderPathName2_MouseRightButtonUp" MouseEnter="BCustomizeFolderPathName2_MouseEnter_1" MouseLeave="B_MouseLeave" VerticalContentAlignment="Center"/>
+                                        <TextBox x:Name="BCustomizeFolderPathPath2" Height="22" Margin="0,0,0,4" TextWrapping="NoWrap" Text="" Foreground="Gray" BorderBrush="Gray" FontSize="12" VerticalContentAlignment="Center" MouseDoubleClick="BCustomizeFolderPathPath2_MouseDoubleClick" MouseEnter="BCustomizeFolderPathName2_MouseEnter" MouseLeave="B_MouseLeave" TextChanged="BCustomizeFolderPathPath2_TextChanged"/>
+
+                                        <Label x:Name="BCustomizeFolderPathName3" Content="自定义解压目录3" MinHeight="24" Margin="0,0,0,1" Padding="0,2,0,0" Foreground="Gray" FontSize="14" MouseRightButtonUp="BCustomizeFolderPathName3_MouseRightButtonUp" MouseEnter="BCustomizeFolderPathName3_MouseEnter_1" MouseLeave="B_MouseLeave" VerticalContentAlignment="Center"/>
+                                        <TextBox x:Name="BCustomizeFolderPathPath3" Height="22" Margin="0,0,0,4" TextWrapping="NoWrap" Text="" Foreground="Gray" BorderBrush="Gray" FontSize="12" VerticalContentAlignment="Center" MouseDoubleClick="BCustomizeFolderPathPath3_MouseDoubleClick" MouseEnter="BCustomizeFolderPathName3_MouseEnter" MouseLeave="B_MouseLeave" TextChanged="BCustomizeFolderPathPath3_TextChanged"/>
+
+                                        <Label x:Name="BCustomizeFolderPathName4" Content="自定义解压目录4" MinHeight="24" Margin="0,0,0,1" Padding="0,2,0,0" Foreground="Gray" FontSize="14" MouseRightButtonUp="BCustomizeFolderPathName4_MouseRightButtonUp" MouseEnter="BCustomizeFolderPathName4_MouseEnter_1" MouseLeave="B_MouseLeave" VerticalContentAlignment="Center"/>
+                                        <TextBox x:Name="BCustomizeFolderPathPath4" Height="22" Margin="0,0,0,4" TextWrapping="NoWrap" Text="" Foreground="Gray" BorderBrush="Gray" FontSize="12" VerticalContentAlignment="Center" MouseDoubleClick="BCustomizeFolderPathPath4_MouseDoubleClick" MouseEnter="BCustomizeFolderPathName4_MouseEnter" MouseLeave="B_MouseLeave" TextChanged="BCustomizeFolderPathPath4_TextChanged"/>
+
+                                        <Label x:Name="BCustomizeFolderPathName5" Content="自定义解压目录5" MinHeight="24" Margin="0,0,0,1" Padding="0,2,0,0" Foreground="Gray" FontSize="14" MouseRightButtonUp="BCustomizeFolderPathName5_MouseRightButtonUp" MouseEnter="BCustomizeFolderPathName5_MouseEnter_1" MouseLeave="B_MouseLeave" VerticalContentAlignment="Center"/>
+                                        <TextBox x:Name="BCustomizeFolderPathPath5" Height="22" Margin="0,0,0,4" TextWrapping="NoWrap" Text="" Foreground="Gray" BorderBrush="Gray" FontSize="12" VerticalContentAlignment="Center" MouseDoubleClick="BCustomizeFolderPathPath5_MouseDoubleClick" MouseEnter="BCustomizeFolderPathName5_MouseEnter" MouseLeave="B_MouseLeave" TextChanged="BCustomizeFolderPathPath5_TextChanged"/>
+
+                                        <Label x:Name="BCustomizeFolderPathName6" Content="自定义解压目录6" MinHeight="24" Margin="0,0,0,1" Padding="0,2,0,0" Foreground="Gray" FontSize="14" MouseRightButtonUp="BCustomizeFolderPathName6_MouseRightButtonUp" MouseEnter="BCustomizeFolderPathName6_MouseEnter_1" MouseLeave="B_MouseLeave" VerticalContentAlignment="Center"/>
+                                        <TextBox x:Name="BCustomizeFolderPathPath6" Height="22" Margin="0,0,0,4" TextWrapping="NoWrap" Text="" Foreground="Gray" BorderBrush="Gray" FontSize="12" VerticalContentAlignment="Center" MouseDoubleClick="BCustomizeFolderPathPath6_MouseDoubleClick" MouseEnter="BCustomizeFolderPathName6_MouseEnter" MouseLeave="B_MouseLeave" TextChanged="BCustomizeFolderPathPath6_TextChanged"/>
+
+                                        <Label x:Name="BCustomizeFolderPathName7" Content="自定义解压目录7" MinHeight="24" Margin="0,0,0,1" Padding="0,2,0,0" Foreground="Gray" FontSize="14" MouseRightButtonUp="BCustomizeFolderPathName7_MouseRightButtonUp" MouseEnter="BCustomizeFolderPathName7_MouseEnter_1" MouseLeave="B_MouseLeave" VerticalContentAlignment="Center"/>
+                                        <TextBox x:Name="BCustomizeFolderPathPath7" Height="22" Margin="0,0,0,4" TextWrapping="NoWrap" Text="" Foreground="Gray" BorderBrush="Gray" FontSize="12" VerticalContentAlignment="Center" MouseDoubleClick="BCustomizeFolderPathPath7_MouseDoubleClick" MouseEnter="BCustomizeFolderPathName7_MouseEnter" MouseLeave="B_MouseLeave" TextChanged="BCustomizeFolderPathPath7_TextChanged"/>
+
+                                        <Label x:Name="BCustomizeFolderPathName8" Content="自定义解压目录8" MinHeight="24" Margin="0,0,0,1" Padding="0,2,0,0" Foreground="Gray" FontSize="14" MouseRightButtonUp="BCustomizeFolderPathName8_MouseRightButtonUp" MouseEnter="BCustomizeFolderPathName8_MouseEnter_1" MouseLeave="B_MouseLeave" VerticalContentAlignment="Center"/>
+                                        <TextBox x:Name="BCustomizeFolderPathPath8" Height="22" Margin="0,0,0,0" TextWrapping="NoWrap" Text="" Foreground="Gray" BorderBrush="Gray" FontSize="12" VerticalContentAlignment="Center" MouseDoubleClick="BCustomizeFolderPathPath8_MouseDoubleClick" MouseEnter="BCustomizeFolderPathName8_MouseEnter" MouseLeave="B_MouseLeave" TextChanged="BCustomizeFolderPathPath8_TextChanged"/>
+
+                                        <TextBox x:Name="BRenameBox" Height="20.833" Margin="0,-10,0,0" TextWrapping="Wrap" Text="" LostFocus="BRenameBox_LostFocus" Foreground="DimGray" KeyDown="BRenameBox_KeyDown" Visibility="Hidden" MouseMove="BRenameBox_MouseMove"/>
+                                    </StackPanel>
+                                </StackPanel>
                             </StackPanel>
 
                         </ScrollViewer>
                     </Grid>
                 </TabItem>
-                <TabItem x:Name="BTabCompress" Header="压缩" Width="75" Height="20" HorizontalAlignment="Center" Foreground="Gray" BorderBrush="LightGray" FontSize="14" >
+                <TabItem x:Name="BTabCompress" Header="压缩" Width="75" Height="20" HorizontalAlignment="Center" Foreground="Gray" BorderBrush="LightGray" FontSize="14" VerticalAlignment="Top" >
                     <Grid Background="White">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="117*"/>
@@ -178,77 +196,108 @@
                             <ColumnDefinition Width="88*"/>
                         </Grid.ColumnDefinitions>
 
-                        <ScrollViewer Template="{StaticResource MyScrollViewer}" Grid.Column="0"  Grid.ColumnSpan="3" Margin="0" HorizontalAlignment="Left" Height="203" VerticalAlignment="Top" Width="224" VerticalScrollBarVisibility="Auto">
-                            <StackPanel Orientation="Vertical" ScrollViewer.VerticalScrollBarVisibility="Visible" Width="224" Height="514" Margin="0,0,0,0" >
-                                <Grid Margin="0,0,0,0" >
+                        <ScrollViewer Template="{StaticResource MyScrollViewer}" Grid.Column="0"  Grid.ColumnSpan="3" Margin="0" HorizontalAlignment="Stretch" Height="203" VerticalAlignment="Top" VerticalScrollBarVisibility="Auto">
+                            <StackPanel Orientation="Vertical" ScrollViewer.VerticalScrollBarVisibility="Visible" HorizontalAlignment="Stretch" Margin="0,4,0,4">
+                                <Grid x:Name="GCompressType" Margin="6.5,0,6.5,4">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="39*"/>
-                                        <ColumnDefinition Width="185*"/>
+                                        <ColumnDefinition Width="68"/>
+                                        <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    <Grid x:Name="GCompressType" Grid.ColumnSpan="2" Margin="2.5,4,18.207,430.833">
-                                        <ComboBox x:Name="BCompressType" HorizontalAlignment="Left" Height="24" Margin="67.5,2,0,0" VerticalAlignment="Top" Width="135.793" Foreground="Gray" FontSize="14" BorderBrush="Gray" MouseLeave="B_MouseLeave" MouseEnter="BCompressType_MouseEnter" SelectionChanged="BCompressType_SelectionChanged">
-                                            <ComboBoxItem Content=" ZIP (.zip)" Foreground="Gray"/>
-                                            <ComboBoxItem Content=" 7Z (.7z)" Foreground="Gray"/>
-                                        </ComboBox>
-                                        <Label Content="文件格式" HorizontalAlignment="Left" Height="27.167" VerticalAlignment="Top" Width="71.5" Foreground="Gray" FontSize="14" MouseEnter="BCompressType_MouseEnter" MouseLeave="B_MouseLeave"/>
-                                    </Grid>
-                                    <Grid x:Name="GCompressLevel" Grid.ColumnSpan="2" Margin="2.5,36,18.207,398.833">
-                                        <ComboBox x:Name="BCompressLevel" HorizontalAlignment="Left" Height="24" Margin="67.5,2,0,0" VerticalAlignment="Top" Width="135.793" Foreground="Gray" FontSize="14" BorderBrush="Gray" MouseLeave="B_MouseLeave" MouseEnter="BCompressLevel_MouseEnter" SelectionChanged="BCompressLevel_SelectionChanged">
-                                            <ComboBoxItem Content=" 仅储存" Foreground="Gray"/>
-                                            <ComboBoxItem Content=" 极速压缩" Foreground="Gray"/>
-                                            <ComboBoxItem Content=" 快速压缩" Foreground="Gray"/>
-                                            <ComboBoxItem Content=" 标准压缩" Foreground="Gray"/>
-                                            <ComboBoxItem Content=" 最大压缩" Foreground="Gray"/>
-                                            <ComboBoxItem Content=" 极限压缩" Foreground="Gray"/>
-                                        </ComboBox>
-                                        <Label Content="压缩级别" HorizontalAlignment="Left" Height="27.167" VerticalAlignment="Top" Width="71.5" Foreground="Gray" FontSize="14" MouseLeave="B_MouseLeave" MouseEnter="BCompressLevel_MouseEnter"/>
-                                    </Grid>
-                                    <Grid x:Name="GCompressTo" Grid.ColumnSpan="2" Margin="2.5,68,18.207,366.833">
-                                        <ComboBox x:Name="BCompressOutMode" HorizontalAlignment="Left" Height="24" Margin="67.5,2,0,0" VerticalAlignment="Top" Width="135.793" Foreground="Gray" FontSize="14" BorderBrush="Gray" MouseLeave="B_MouseLeave" MouseEnter="BCompressOutMode_MouseEnter" SelectionChanged="BCompressOutMode_SelectionChanged">
-                                            <ComboBoxItem Content=" 文件所在位置" Foreground="Gray"/>
-                                            <ComboBoxItem Content=" 压缩时手动选择" Foreground="Gray"/>
-                                        </ComboBox>
-                                        <Label Content="输出目录" HorizontalAlignment="Left" Height="27.167" VerticalAlignment="Top" Width="71.5" Foreground="Gray" FontSize="14" MouseEnter="BCompressOutMode_MouseEnter" MouseLeave="B_MouseLeave"/>
-                                    </Grid>
-                                    <Grid x:Name="GPasswordMode" Grid.ColumnSpan="2" Margin="2.5,100,18.207,334.833">
-
-                                        <ComboBox x:Name="BPasswordMode" HorizontalAlignment="Left" Height="24" Margin="67.5,2,0,0" VerticalAlignment="Top" Width="135.793" Foreground="Gray" FontSize="14" BorderBrush="Gray" MaxDropDownHeight="140" MouseLeave="B_MouseLeave" MouseEnter="PasswordMode_MouseEnter" SelectionChanged="BPasswordMode_SelectionChanged" >
-                                            <ComboBoxItem Content=" 没有密码" Foreground="Gray"/>
-                                            <Separator/>
-                                            <ComboBoxItem Content=" 自定义密码1" Foreground="Gray"/>
-                                            <ComboBoxItem Content=" 自定义密码2" Foreground="Gray"/>
-                                            <ComboBoxItem Content=" 自定义密码3" Foreground="Gray"/>
-                                            <Separator/>
-                                            <ComboBoxItem Content=" 随机密码   8位" Foreground="Gray"/>
-                                            <ComboBoxItem Content=" 随机密码 16位" Foreground="Gray"/>
-                                            <ComboBoxItem Content=" 随机密码 32位" Foreground="Gray"/>
-
-                                        </ComboBox>
-                                        <Label Content="设置密码" HorizontalAlignment="Left" Height="27.167" VerticalAlignment="Top" Width="71.5" Foreground="Gray" FontSize="14" MouseEnter="PasswordMode_MouseEnter" MouseLeave="B_MouseLeave"/>
-                                    </Grid>
-                                    <Button x:Name="BShowCompressLog" Content="查看压缩日志" Style="{StaticResource MButton_F}" HorizontalAlignment="Left" Height="24" Margin="7,134,0,0" VerticalAlignment="Top" Width="198.793" FontSize="12" MouseEnter="BSetHotKey_Copy_MouseEnter" MouseLeave="B_MouseLeave" Grid.ColumnSpan="2" Click="BShowCompressLog_Click"/>
-                                    <CheckBox x:Name="BHideZipContent" Content="隐藏加密档案内容" HorizontalAlignment="Left" Height="16" Margin="6.5,166,0,0" VerticalAlignment="Top" Width="200" Foreground="Gray" BorderBrush="Gray" FontSize="14" MouseLeave="B_MouseLeave" Grid.ColumnSpan="2" MouseEnter="BHideZipContent_MouseEnter" Click="BHideZipContent_Click"/>
-                                    <CheckBox x:Name="BDeleteCompressFinish" Content="压缩成功后删除原文件" HorizontalAlignment="Left" Height="16" Margin="6.5,190,0,0" VerticalAlignment="Top" Width="200" Foreground="Gray" BorderBrush="Gray" FontSize="14" MouseLeave="B_MouseLeave" MouseEnter="BDeleteCompressFinish_MouseEnter" Click="BDeleteCompressFinish_Click" Grid.ColumnSpan="2"/>
-                                    <CheckBox x:Name="BCompressAlone" Content="单独压缩每个选择的文件" HorizontalAlignment="Left" Height="16" Margin="6.5,214,0,0" VerticalAlignment="Top" Width="200" Foreground="Gray" BorderBrush="Gray" FontSize="14" MouseLeave="B_MouseLeave" MouseEnter="BCompressAlone_MouseEnter" Click="BCompressAlone_Click" IsChecked="True" Grid.ColumnSpan="2"/>
-                                    <CheckBox x:Name="BPasswordToName" Content="将密码写入文件名" HorizontalAlignment="Left" Height="16" Margin="6.5,238,0,0" VerticalAlignment="Top" Width="200" Foreground="Gray" BorderBrush="Gray" FontSize="14" MouseLeave="B_MouseLeave" MouseEnter="BPasswordToName_MouseEnter" Click="BPasswordToName_Click" Grid.ColumnSpan="2"/>
-                                    <Grid x:Name="GCompressFilter" Grid.ColumnSpan="2" Margin="1,256,13,164">
-                                        <TextBox x:Name="BCompressFilter" HorizontalAlignment="Left" Height="64" Margin="6,26,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="200" Foreground="Gray" BorderBrush="Gray" FontSize="12" MouseLeave="B_MouseLeave" VerticalScrollBarVisibility="Auto" MouseEnter="BCompressFilter_MouseEnter" />
-                                        <Label Content="文件过滤" HorizontalAlignment="Left" Height="28" VerticalAlignment="Top" Width="210" Foreground="Gray" FontSize="14" MouseLeave="B_MouseLeave" MouseEnter="BCompressFilter1"/>
-                                    </Grid>
-                                    <Grid x:Name="GCustomizePassword" Grid.ColumnSpan="2" Margin="1,352,-4.5,0">
-                                        <Label Content="自定义密码" HorizontalAlignment="Left" Height="27.167" Margin="1.5,0,0,0" VerticalAlignment="Top" Width="89.5" Foreground="DarkGray" FontSize="12"/>
-                                        <Rectangle Stroke="#FFD3D3D3" Height="1" Width="220" HorizontalAlignment="Left" Margin="7.5,24,0,0" VerticalAlignment="Top"/>
-                                        <Grid x:Name="GCPasswords" Margin="0,28,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" >
-                                            <Label Content="自定义密码1" HorizontalAlignment="Left" Height="28" Margin="2,-2,0,0" VerticalAlignment="Top" Width="210" Foreground="Gray" FontSize="14" MouseLeave="B_MouseLeave" MouseEnter="BCustomizePassword1_MouseEnter"/>
-                                            <TextBox x:Name="BCustomizePassword1" HorizontalAlignment="Left" Height="20" Margin="7,22,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="200" Foreground="Gray" BorderBrush="Gray" FontSize="12" VerticalContentAlignment="Center" MouseLeave="B_MouseLeave" MouseEnter="BCustomizePassword1_MouseEnter"/>
-                                            <Label Content="自定义密码2" HorizontalAlignment="Left" Height="28" Margin="2,42,0,0" VerticalAlignment="Top" Width="210" Foreground="Gray" FontSize="14" MouseLeave="B_MouseLeave" MouseEnter="BCustomizePassword2_MouseEnter"/>
-                                            <TextBox x:Name="BCustomizePassword2" HorizontalAlignment="Left" Height="20" Margin="7,66,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="200" Foreground="Gray" BorderBrush="Gray" FontSize="12" VerticalContentAlignment="Center" MouseLeave="B_MouseLeave" MouseEnter="BCustomizePassword2_MouseEnter"/>
-                                            <Label Content="自定义密码3" HorizontalAlignment="Left" Height="28" Margin="2,86,0,0" VerticalAlignment="Top" Width="210" Foreground="Gray" FontSize="14" MouseLeave="B_MouseLeave" MouseEnter="BCustomizePassword3_MouseEnter"/>
-                                            <TextBox x:Name="BCustomizePassword3" HorizontalAlignment="Left" Height="20" Margin="7,110,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="200" Foreground="Gray" BorderBrush="Gray" FontSize="12" VerticalContentAlignment="Center" MouseLeave="B_MouseLeave" MouseEnter="BCustomizePassword3_MouseEnter"/>
-                                        </Grid>
-                                    </Grid>
-                                    <TextBox x:Name="BNameFilter2" HorizontalAlignment="Left" Height="18" TextWrapping="Wrap" Text="#" VerticalAlignment="Top" Width="54" Grid.Column="1" Margin="112.793,214.033,0,0" FontSize="12" Foreground="Gray" MouseLeave="B_MouseLeave" MouseEnter="BNameFilter2_MouseEnter" LostFocus="BNameFilter2_LostFocus"/>
+                                    <Label Content="文件格式" Grid.Column="0" Height="26" Padding="0,2,0,0" VerticalContentAlignment="Center" Foreground="Gray" FontSize="14" MouseEnter="BCompressType_MouseEnter" MouseLeave="B_MouseLeave"/>
+                                    <ComboBox x:Name="BCompressType" Grid.Column="1" Height="26" Padding="2,0,2,0" VerticalContentAlignment="Center" MinWidth="135" HorizontalAlignment="Stretch" Foreground="Gray" FontSize="14" BorderBrush="Gray" MouseLeave="B_MouseLeave" MouseEnter="BCompressType_MouseEnter" SelectionChanged="BCompressType_SelectionChanged">
+                                        <ComboBoxItem Content=" ZIP (.zip)" Foreground="Gray"/>
+                                        <ComboBoxItem Content=" 7Z (.7z)" Foreground="Gray"/>
+                                    </ComboBox>
                                 </Grid>
+
+                                <Grid x:Name="GCompressLevel" Margin="6.5,0,6.5,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="68"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="压缩级别" Grid.Column="0" Height="26" Padding="0,2,0,0" VerticalContentAlignment="Center" Foreground="Gray" FontSize="14" MouseLeave="B_MouseLeave" MouseEnter="BCompressLevel_MouseEnter"/>
+                                    <ComboBox x:Name="BCompressLevel" Grid.Column="1" Height="26" Padding="2,0,2,0" VerticalContentAlignment="Center" MinWidth="135" HorizontalAlignment="Stretch" Foreground="Gray" FontSize="14" BorderBrush="Gray" MouseLeave="B_MouseLeave" MouseEnter="BCompressLevel_MouseEnter" SelectionChanged="BCompressLevel_SelectionChanged">
+                                        <ComboBoxItem Content=" 仅储存" Foreground="Gray"/>
+                                        <ComboBoxItem Content=" 极速压缩" Foreground="Gray"/>
+                                        <ComboBoxItem Content=" 快速压缩" Foreground="Gray"/>
+                                        <ComboBoxItem Content=" 标准压缩" Foreground="Gray"/>
+                                        <ComboBoxItem Content=" 最大压缩" Foreground="Gray"/>
+                                        <ComboBoxItem Content=" 极限压缩" Foreground="Gray"/>
+                                    </ComboBox>
+                                </Grid>
+
+                                <Grid x:Name="GCompressTo" Margin="6.5,0,6.5,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="68"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="输出目录" Grid.Column="0" Height="26" Padding="0,2,0,0" VerticalContentAlignment="Center" Foreground="Gray" FontSize="14" MouseEnter="BCompressOutMode_MouseEnter" MouseLeave="B_MouseLeave"/>
+                                    <ComboBox x:Name="BCompressOutMode" Grid.Column="1" Height="26" Padding="2,0,2,0" VerticalContentAlignment="Center" MinWidth="135" HorizontalAlignment="Stretch" Foreground="Gray" FontSize="14" BorderBrush="Gray" MouseLeave="B_MouseLeave" MouseEnter="BCompressOutMode_MouseEnter" SelectionChanged="BCompressOutMode_SelectionChanged">
+                                        <ComboBoxItem Content=" 文件所在位置" Foreground="Gray"/>
+                                        <ComboBoxItem Content=" 压缩时手动选择" Foreground="Gray"/>
+                                    </ComboBox>
+                                </Grid>
+
+                                <Grid x:Name="GPasswordMode" Margin="6.5,0,6.5,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="68"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="设置密码" Grid.Column="0" Height="26" Padding="0,2,0,0" VerticalContentAlignment="Center" Foreground="Gray" FontSize="14" MouseEnter="PasswordMode_MouseEnter" MouseLeave="B_MouseLeave"/>
+                                    <ComboBox x:Name="BPasswordMode" Grid.Column="1" Height="26" Padding="2,0,2,0" VerticalContentAlignment="Center" MinWidth="135" HorizontalAlignment="Stretch" Foreground="Gray" FontSize="14" BorderBrush="Gray" MaxDropDownHeight="140" MouseLeave="B_MouseLeave" MouseEnter="PasswordMode_MouseEnter" SelectionChanged="BPasswordMode_SelectionChanged">
+                                        <ComboBoxItem Content=" 没有密码" Foreground="Gray"/>
+                                        <Separator/>
+                                        <ComboBoxItem Content=" 自定义密码1" Foreground="Gray"/>
+                                        <ComboBoxItem Content=" 自定义密码2" Foreground="Gray"/>
+                                        <ComboBoxItem Content=" 自定义密码3" Foreground="Gray"/>
+                                        <ComboBoxItem Content=" 自定义密码4" Foreground="Gray"/>
+                                        <ComboBoxItem Content=" 自定义密码5" Foreground="Gray"/>
+                                        <Separator/>
+                                        <ComboBoxItem Content=" 随机密码   8位" Foreground="Gray"/>
+                                        <ComboBoxItem Content=" 随机密码 16位" Foreground="Gray"/>
+                                        <ComboBoxItem Content=" 随机密码 32位" Foreground="Gray"/>
+                                    </ComboBox>
+                                </Grid>
+
+                                <Button x:Name="BShowCompressLog" Content="查看压缩日志" Style="{StaticResource MButton_F}" HorizontalAlignment="Stretch" Height="26" Margin="7,0,6,4" FontSize="12" MouseEnter="BSetHotKey_Copy_MouseEnter" MouseLeave="B_MouseLeave" Click="BShowCompressLog_Click"/>
+                                <CheckBox x:Name="BHideZipContent" Content="隐藏加密档案内容" HorizontalAlignment="Stretch" MinHeight="26" Margin="6.5,0,6.5,4" Padding="0,2,0,2" Foreground="Gray" BorderBrush="Gray" FontSize="14" MouseLeave="B_MouseLeave" MouseEnter="BHideZipContent_MouseEnter" Click="BHideZipContent_Click" VerticalContentAlignment="Center"/>
+                                <CheckBox x:Name="BDeleteCompressFinish" Content="压缩成功后删除原文件" HorizontalAlignment="Stretch" MinHeight="26" Margin="6.5,0,6.5,4" Padding="0,2,0,2" Foreground="Gray" BorderBrush="Gray" FontSize="14" MouseLeave="B_MouseLeave" MouseEnter="BDeleteCompressFinish_MouseEnter" Click="BDeleteCompressFinish_Click" VerticalContentAlignment="Center"/>
+                                <CheckBox x:Name="BCompressAlone" Content="单独压缩每个选择的文件" HorizontalAlignment="Stretch" MinHeight="26" Margin="6.5,0,6.5,4" Padding="0,2,0,2" Foreground="Gray" BorderBrush="Gray" FontSize="14" MouseLeave="B_MouseLeave" MouseEnter="BCompressAlone_MouseEnter" Click="BCompressAlone_Click" IsChecked="True" VerticalContentAlignment="Center"/>
+
+                                <Grid Margin="6.5,0,6.5,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="54"/>
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox x:Name="BPasswordToName" Content="将密码写入文件名" Grid.Column="0" MinHeight="26" Foreground="Gray" BorderBrush="Gray" FontSize="14" MouseLeave="B_MouseLeave" MouseEnter="BPasswordToName_MouseEnter" Click="BPasswordToName_Click" VerticalContentAlignment="Center" Padding="0,2,0,2" HorizontalAlignment="Left" Width="132"/>
+                                    <TextBox x:Name="BNameFilter2" Grid.Column="1" Height="22" TextWrapping="NoWrap" Text="#" FontSize="12" Foreground="Gray" MouseLeave="B_MouseLeave" MouseEnter="BNameFilter2_MouseEnter" LostFocus="BNameFilter2_LostFocus" VerticalContentAlignment="Center" Margin="-16,2,0,2" HorizontalAlignment="Left" Width="70"/>
+                                </Grid>
+
+                                <!-- 例外：文件过滤更紧凑 -->
+                                <StackPanel x:Name="GCompressFilter" Margin="6.5,0,6.5,4">
+                                    <Label Content="文件过滤" MinHeight="24" Padding="0,2,0,0" Foreground="Gray" FontSize="14" MouseLeave="B_MouseLeave" MouseEnter="BCompressFilter1" VerticalContentAlignment="Center"/>
+                                    <TextBox x:Name="BCompressFilter" Height="64" Margin="0,0,0,0" TextWrapping="Wrap" Text="" Foreground="Gray" BorderBrush="Gray" FontSize="12" MouseLeave="B_MouseLeave" VerticalScrollBarVisibility="Auto" MouseEnter="BCompressFilter_MouseEnter" HorizontalAlignment="Stretch"/>
+                                </StackPanel>
+
+                                <!-- 例外：自定义密码更紧凑 -->
+                                <StackPanel x:Name="GCustomizePassword" Margin="6.5,0,6.5,0">
+                                    <Grid Margin="0,0,0,4">
+                                        <Rectangle Stroke="#FFD3D3D3" Height="1" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
+                                        <Label Content="自定义密码" MinHeight="24" Padding="0,2,0,0" Foreground="DarkGray" FontSize="12" VerticalAlignment="Top" VerticalContentAlignment="Center"/>
+                                    </Grid>
+                                    <StackPanel x:Name="GCPasswords">
+                                        <Label Content="自定义密码1" MinHeight="24" Margin="0,0,0,1" Padding="0,2,0,0" Foreground="Gray" FontSize="14" MouseLeave="B_MouseLeave" MouseEnter="BCustomizePassword1_MouseEnter" VerticalContentAlignment="Center"/>
+                                        <TextBox x:Name="BCustomizePassword1" Height="22" Margin="0,0,0,4" TextWrapping="NoWrap" Text="" Foreground="Gray" BorderBrush="Gray" FontSize="12" VerticalContentAlignment="Center" MouseLeave="B_MouseLeave" MouseEnter="BCustomizePassword1_MouseEnter" LostFocus="BCustomizePassword_LostFocus"/>
+                                        <Label Content="自定义密码2" MinHeight="24" Margin="0,0,0,1" Padding="0,2,0,0" Foreground="Gray" FontSize="14" MouseLeave="B_MouseLeave" MouseEnter="BCustomizePassword2_MouseEnter" VerticalContentAlignment="Center"/>
+                                        <TextBox x:Name="BCustomizePassword2" Height="22" Margin="0,0,0,4" TextWrapping="NoWrap" Text="" Foreground="Gray" BorderBrush="Gray" FontSize="12" VerticalContentAlignment="Center" MouseLeave="B_MouseLeave" MouseEnter="BCustomizePassword2_MouseEnter" LostFocus="BCustomizePassword_LostFocus"/>
+                                        <Label Content="自定义密码3" MinHeight="24" Margin="0,0,0,1" Padding="0,2,0,0" Foreground="Gray" FontSize="14" MouseLeave="B_MouseLeave" MouseEnter="BCustomizePassword3_MouseEnter" VerticalContentAlignment="Center"/>
+                                        <TextBox x:Name="BCustomizePassword3" Height="22" Margin="0,0,0,4" TextWrapping="NoWrap" Text="" Foreground="Gray" BorderBrush="Gray" FontSize="12" VerticalContentAlignment="Center" MouseLeave="B_MouseLeave" MouseEnter="BCustomizePassword3_MouseEnter" LostFocus="BCustomizePassword_LostFocus"/>
+                                        <Label Content="自定义密码4" MinHeight="24" Margin="0,0,0,1" Padding="0,2,0,0" Foreground="Gray" FontSize="14" MouseLeave="B_MouseLeave" MouseEnter="BCustomizePassword4_MouseEnter" VerticalContentAlignment="Center"/>
+                                        <TextBox x:Name="BCustomizePassword4" Height="22" Margin="0,0,0,4" TextWrapping="NoWrap" Text="" Foreground="Gray" BorderBrush="Gray" FontSize="12" VerticalContentAlignment="Center" MouseLeave="B_MouseLeave" MouseEnter="BCustomizePassword4_MouseEnter" LostFocus="BCustomizePassword_LostFocus"/>
+                                        <Label Content="自定义密码5" MinHeight="24" Margin="0,0,0,1" Padding="0,2,0,0" Foreground="Gray" FontSize="14" MouseLeave="B_MouseLeave" MouseEnter="BCustomizePassword5_MouseEnter" VerticalContentAlignment="Center"/>
+                                        <TextBox x:Name="BCustomizePassword5" Height="22" Margin="0,0,0,0" TextWrapping="NoWrap" Text="" Foreground="Gray" BorderBrush="Gray" FontSize="12" VerticalContentAlignment="Center" MouseLeave="B_MouseLeave" MouseEnter="BCustomizePassword5_MouseEnter" LostFocus="BCustomizePassword_LostFocus"/>
+                                    </StackPanel>
+                                </StackPanel>
                             </StackPanel>
 
                         </ScrollViewer>

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -50,13 +50,13 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <PropertyGroup>
-    <ApplicationIcon>UZIP.ico</ApplicationIcon>
+    <ApplicationIcon>Images\UZIP.ico</ApplicationIcon>
   </PropertyGroup>
   <PropertyGroup>
     <SignManifests>true</SignManifests>
   </PropertyGroup>
   <PropertyGroup>
-    <ManifestCertificateThumbprint>AAB7EA8F1F004402E6CBC286444B5D5BCE9F6352</ManifestCertificateThumbprint>
+    <ManifestCertificateThumbprint>150B8E8B5102A0F76A75B8D40B2D604C2E5379FF</ManifestCertificateThumbprint>
   </PropertyGroup>
   <PropertyGroup>
     <ManifestKeyFile>UZIP2_TemporaryKey.pfx</ManifestKeyFile>
@@ -69,13 +69,23 @@
     <StartupObject>UZIP2.App</StartupObject>
   </PropertyGroup>
   <PropertyGroup />
+  <PropertyGroup>
+    <SignAssembly>true</SignAssembly>
+  </PropertyGroup>
+  <PropertyGroup>
+    <AssemblyOriginatorKeyFile>uzip2.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <PropertyGroup />
+  <PropertyGroup>
+    <NoWin32Manifest>true</NoWin32Manifest>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.8.0.0\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.VisualBasic" />
-    <Reference Include="SharpCompress, Version=0.38.0.0, Culture=neutral, PublicKeyToken=afb0a02973931d96, processorArchitecture=MSIL">
-      <HintPath>..\packages\SharpCompress.0.38.0\lib\net462\SharpCompress.dll</HintPath>
+    <Reference Include="SharpCompress, Version=0.48.0.0, Culture=neutral, PublicKeyToken=afb0a02973931d96, processorArchitecture=MSIL">
+      <HintPath>..\packages\SharpCompress.0.48.0\lib\net48\SharpCompress.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
@@ -214,43 +224,44 @@
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
+    <None Include="uzip2.snk" />
     <None Include="UZIP2_TemporaryKey.pfx" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="UBCompress.png" />
+    <Resource Include="Images\\UBCompress.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="UBExtract.png" />
+    <Resource Include="Images\\UBExtract.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="UBAuto.png" />
+    <Resource Include="Images\\UBAuto.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="UBPassword.png" />
+    <Resource Include="Images\\UBPassword.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="UBSetting.png" />
+    <Resource Include="Images\\UBSetting.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="UMMini_o.png" />
+    <Resource Include="Images\\UMMini_o.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="UMMini.png" />
+    <Resource Include="Images\\UMMini.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="UMCancel.png" />
+    <Resource Include="Images\\UMCancel.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="UMDelete.png" />
+    <Resource Include="Images\\UMDelete.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="UMMove.png" />
+    <Resource Include="Images\\UMMove.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="UMReturn.png" />
+    <Resource Include="Images\\UMReturn.png" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="UZIP.ico" />

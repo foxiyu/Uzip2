@@ -5,6 +5,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Text;
 using System.Threading;
 
 namespace UZIP2
@@ -36,15 +37,17 @@ namespace UZIP2
         public static Config UPageConfig = new Config(BasePath + ConfigFileForder + "PasswordPage.config");
         // 配置密码工具2
         public static Config UNoteConfig = new Config(BasePath + ConfigFileForder + "PasswordNote.config");
+        public static string PasswordPageDataFile = BasePath + ConfigFileForder + "PasswordPage.dat";
+        public static string PasswordNoteDataFile = BasePath + ConfigFileForder + "PasswordNote.dat";
         // 压缩记录文件
         public static string CompressLog = BasePath + "Compress.log";
 
         // 文件列表
         public static string[] FileList = null;
         // 密码纸
-        public static Password PwPaper = new Password("PWPaper", UPageConfig);
+        public static Password PwPaper = new Password("PWPaper", PasswordPageDataFile, UPageConfig, BackConfigPage);
         // 密码本
-        public static Password PwNote = new Password("PWNote", UNoteConfig);
+        public static Password PwNote = new Password("PWNote", PasswordNoteDataFile, UNoteConfig, BackConfigNote);
         // 废纸篓，密码回收站，关闭软件清除
         public static List<string> PwRecycle = new List<string>();
         // 草稿纸，解压时贴入的密码
@@ -126,15 +129,9 @@ namespace UZIP2
         // 是否开启Bandizip模式
         public static bool Bc
         {
-            get { return SConvert.ToBool(UConfig.GetConfig("BCMode"), false); }
+            get { return SConvert.ToBool(UConfig.GetConfig("BCMode"), true); }
             set { UConfig.SetConfig("BCMode", value.ToString()); }
         }
-        // 是否开启NanaZip模式
-        //public static bool NNZ
-        //{
-        //    get { return SConvert.ToBool(UConfig.GetConfig("NNZMode"), false); }
-        //    set { UConfig.SetConfig("NNZMode", value.ToString()); }
-        //}
         // 显示Debug模式，仅通过修改配置文件开启，开启后显示Debug模式选项
         public static bool ShowDebug
         {
@@ -445,161 +442,220 @@ namespace UZIP2
             get { return UConfig.GetConfig("CustomizePassword3", null); }
             set { UConfig.SetConfig("CustomizePassword3", value); }
         }
+        // 自定义密码4
+        public static string CustomizePassword4
+        {
+            get { return UConfig.GetConfig("CustomizePassword4", null); }
+            set { UConfig.SetConfig("CustomizePassword4", value); }
+        }
+        // 自定义密码5
+        public static string CustomizePassword5
+        {
+            get { return UConfig.GetConfig("CustomizePassword5", null); }
+            set { UConfig.SetConfig("CustomizePassword5", value); }
+        }
 
 
         // 最大备份数
         const int Maxback = 5;
-        // 备份密码配置
-        public static void BackConfigPage()
+        private static void BackupPasswordFile(string sourceDatFile, string backupBaseName)
         {
-            int bFileNumber = SConvert.ToInt(UConfig.GetConfig("BackPageNum"), 1);
-            UConfig.SetConfig("BackPageNum", (bFileNumber >= Maxback ? 1 : bFileNumber + 1).ToString());
-            string backConfigPage = BasePath + ConfigFileForder + "PasswordPage.config";
-            string backConfigForder = BasePath + ConfigFileForder + "Backup\\";
-            string backConfigPageTo = backConfigForder + "PasswordPage.config" + ".backup0" + bFileNumber;
-            if (Directory.Exists(backConfigForder) == false) Directory.CreateDirectory(backConfigForder);
-            if (File.Exists(backConfigPage)) File.Copy(backConfigPage, backConfigPageTo, true);
+            if (!File.Exists(sourceDatFile)) return;
+            string backupDir = BasePath + ConfigFileForder + "Backup\\";
+            if (!Directory.Exists(backupDir)) Directory.CreateDirectory(backupDir);
+            DateTime now = DateTime.Now;
+            string stamp = now.ToString("MM-dd-HH-mm");
+            string dest = backupDir + backupBaseName + ".dat.backup-" + stamp;
+            if (File.Exists(dest))
+            {
+                stamp = now.ToString("MM-dd-HH-mm-ss");
+                dest = backupDir + backupBaseName + ".dat.backup-" + stamp;
+            }
+            File.Copy(sourceDatFile, dest, true);
+            string prefix = backupBaseName + ".dat.backup-";
+            var backups = Directory.GetFiles(backupDir, prefix + "*")
+                .Select(f => new FileInfo(f))
+                .OrderByDescending(f => f.LastWriteTimeUtc)
+                .ToList();
+            for (int i = Maxback; i < backups.Count; i++)
+            {
+                try { File.Delete(backups[i].FullName); } catch { }
+            }
         }
-        public static void BackConfigNote()
-        {
-            int bFileNumber = SConvert.ToInt(UConfig.GetConfig("BackNoteNum"), 1);
-            UConfig.SetConfig("BackNoteNum", (bFileNumber >= Maxback ? 1 : bFileNumber + 1).ToString());
-            string backConfigNote = BasePath + ConfigFileForder + "PasswordNote.config";
-            string backConfigForder = BasePath + ConfigFileForder + "Backup\\";
-            string backConfigNoteTo = backConfigForder + "PasswordNote.config" + ".backup0" + bFileNumber;
-            if (Directory.Exists(backConfigForder) == false) Directory.CreateDirectory(backConfigForder);
-            if (File.Exists(backConfigNote)) File.Copy(backConfigNote, backConfigNoteTo, true);
-        }
+        public static void BackConfigPage() => BackupPasswordFile(PasswordPageDataFile, "PasswordPage");
+        public static void BackConfigNote() => BackupPasswordFile(PasswordNoteDataFile, "PasswordNote");
     }
 
     // 密码配置类
     public class Password
     {
-        // 密码上限
-        public const int Pwmax = 10000;
-        // 密码数据
+        public const int Pwmax = 50000;
+        private const char BlobSeparator = '\x1E';
+
         public List<string> Passwords = new List<string>();
-        // 密码字段名
         public string PasswordName = null;
-        // 配置文件操作工具
-        private Config _pwConfig = null;
-        // 获取密码数
-        public int Count
-        {
-            get { return Passwords.Count; }
-        }
-        public Password(string name, Config c)
+        private readonly string _filePath;
+        private readonly Config _legacyConfig;
+        private readonly Action _backupAction;
+        private static readonly UTF8Encoding Utf8NoBom = new UTF8Encoding(false);
+
+        private string DataKey => PasswordName + "Data";
+
+        public int Count => Passwords.Count;
+
+        public Password(string name, string filePath, Config legacyConfig, Action backupAction = null)
         {
             PasswordName = name;
-            _pwConfig = c;
+            _filePath = filePath;
+            _legacyConfig = legacyConfig;
+            _backupAction = backupAction;
         }
-        // 载入所有密码数据
+
         public void LoadPasswords()
         {
-            string p = null;
-            for (int i = 0; i < Pwmax; i++)
+            Passwords.Clear();
+            if (File.Exists(_filePath))
             {
-                p = _pwConfig.GetConfig(PasswordName + i, null);
-                if (p == null || p == "") break;
-                Passwords.Add(p);
+                try
+                {
+                    Passwords = BlobToPasswords(File.ReadAllText(_filePath, Utf8NoBom));
+                }
+                catch { }
+                return;
             }
-
+            LoadLegacyPasswords();
+            SavePasswords();
+            DeleteLegacyConfigFile();
         }
-        // 储存所有密码
+
+        private void DeleteLegacyConfigFile()
+        {
+            string path = _legacyConfig?.FilePath;
+            if (string.IsNullOrEmpty(path) || !File.Exists(path)) return;
+            try { File.Delete(path); } catch { }
+        }
+
         public void SavePasswords()
         {
-            int i = 0;
-            foreach (string p in Passwords)
-            {
-                _pwConfig.PassiveConfig(PasswordName + i, p);
-                i++;
-            }
-            // 添加结尾标记
-            _pwConfig.PassiveConfig(PasswordName + i, null);
-
-            // 保存配置文件
-            _pwConfig.PassiveConfig();
+            if (Passwords.Count > Pwmax) return;
+            if (File.Exists(_filePath))
+                _backupAction?.Invoke();
+            string dir = Path.GetDirectoryName(_filePath);
+            if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
+                Directory.CreateDirectory(dir);
+            string tempPath = _filePath + ".tmp";
+            File.WriteAllText(tempPath, PasswordsToBlob(Passwords), Utf8NoBom);
+            if (File.Exists(_filePath))
+                File.Replace(tempPath, _filePath, null);
+            else
+                File.Move(tempPath, _filePath);
         }
 
-        // 添加一个密码，并写入配置。容量超过返回Null 否则返回字符串
+        public bool ReplaceAllIfChanged(List<string> passwords)
+        {
+            if (CheckPassword(passwords)) return false;
+            List<string> newList = NormalizeList(passwords);
+            if (ListsEqual(Passwords, newList)) return false;
+            Passwords = newList;
+            SavePasswords();
+            return true;
+        }
+
+        public void ReplaceAll(List<string> passwords)
+        {
+            if (CheckPassword(passwords)) return;
+            Passwords = NormalizeList(passwords);
+            SavePasswords();
+        }
+
         public string AddPassword(string pw)
         {
             if (Count >= Pwmax) return null;
-            else
-            {
-                Passwords.Add(pw);
-                _pwConfig.PassiveConfig(PasswordName + (Count - 1), pw);
-                // 重新添加结尾标记
-                _pwConfig.PassiveConfig(PasswordName + (Count), null);
-                _pwConfig.PassiveConfig();
-                return pw;
-            }
+            Passwords.Add(pw);
+            SavePasswords();
+            return pw;
         }
 
-        // 删除一个密码，并保存所有密码,返回删除的密码，以便放入临时回收站，
         public string DeletePassword(string pw)
         {
             Passwords.Remove(pw);
             SavePasswords();
             return pw;
         }
-        // 获取最后的输入
+
         public string GetLastPassword()
         {
             if (Count <= 0) return null;
             return Passwords[Count - 1];
         }
-        // 删除最后输入的，并保存所有密码,返回删除的密码，以便放入临时回收站，
+
         public string DeleteLastPassword()
         {
             int c = Count;
             if (c <= 0) return null;
             string deletepw = GetLastPassword();
             Passwords.RemoveAt(c - 1);
-            _pwConfig.PassiveConfig(PasswordName + (c - 1), null);
-            // 保存配置文件
-            _pwConfig.PassiveConfig();
             SavePasswords();
             return deletepw;
         }
 
-        // 检查密码长度 超出返回true
         public bool CheckPassword(List<string> li)
         {
-            if (li != null && (li.Count()) > Pwmax) return true;
-            else return false;
+            return li != null && li.Count > Pwmax;
         }
 
-        // 添加若干密码,超过上限则忽略
         public bool AddPassword(List<string> li)
-        {   
-            if (li == null) return false;
-            //if (Count + li.Count() >= PWMAX) return false;
-
-            foreach (string l in li)
-            {
-                if (Count < Pwmax) Passwords.Add(l);
-            }
-            SavePasswords();
+        {
+            ReplaceAll(li);
             return true;
         }
-        // 删除若干密码
-        //public List<string> DeletePassword(List<string> li)
-        //{
-        //    if (li == null) return null;
-        //    foreach (string l in li)
-        //    {
-        //        Passwords.Remove(l);
-        //    }
-        //    SavePasswords();
-        //    return li;
-        //}
-        // 清空密码库
+
         public void ClearPassword()
         {
-            Passwords = new List<string>();
-            _pwConfig.PassiveConfig(PasswordName + 0, null);
-            _pwConfig.PassiveConfig();
+            Passwords.Clear();
+            SavePasswords();
+        }
+
+        private void LoadLegacyPasswords()
+        {
+            if (_legacyConfig.HasKey(DataKey))
+            {
+                Passwords = BlobToPasswords(_legacyConfig.GetConfig(DataKey, ""));
+                return;
+            }
+            for (int i = 0; i < Pwmax; i++)
+            {
+                string p = _legacyConfig.GetConfig(PasswordName + i, null);
+                if (string.IsNullOrEmpty(p)) break;
+                Passwords.Add(p);
+            }
+        }
+
+        private List<string> NormalizeList(List<string> passwords)
+        {
+            return passwords ?? new List<string>();
+        }
+
+        private static bool ListsEqual(List<string> a, List<string> b)
+        {
+            if (a.Count != b.Count) return false;
+            for (int i = 0; i < a.Count; i++)
+            {
+                if (a[i] != b[i]) return false;
+            }
+            return true;
+        }
+
+        private static string PasswordsToBlob(List<string> passwords)
+        {
+            if (passwords == null || passwords.Count == 0) return string.Empty;
+            return string.Join(BlobSeparator.ToString(), passwords);
+        }
+
+        private static List<string> BlobToPasswords(string blob)
+        {
+            if (string.IsNullOrEmpty(blob)) return new List<string>();
+            return blob.Split(BlobSeparator).ToList();
         }
         // 带回车的字符串段 转换为 列表list
         public static List<string> StringToList(string str)
@@ -806,6 +862,8 @@ namespace UZIP2
         Customize1 = 2,     // 自定义1
         Customize2 = 3,     // 自定义2
         Customize3 = 4,     // 自定义3
+        Customize4 = 9,     // 自定义4
+        Customize5 = 10,    // 自定义5
                             // --------------------
         Random8 = 6,        // 随机密码
         Random16 = 7,       // 随机密码

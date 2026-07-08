@@ -118,7 +118,7 @@
                         <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True" >
                             <Grid>
                                 <TextBlock x:Name="textblock" Margin="0,26,0,0" Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="12"/>
-                                <Image Height="24" Width="24" Margin="0,-12,0,0" VerticalAlignment="Center" HorizontalAlignment="Center"  Source="UMReturn.png"/>
+                                <Image Height="24" Width="24" Margin="0,-12,0,0" VerticalAlignment="Center" HorizontalAlignment="Center"  Source="Images/UMReturn.png"/>
                             </Grid>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -144,7 +144,7 @@
                         <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True" >
                             <Grid>
                                 <TextBlock x:Name="textblock" Margin="0,26,0,0" Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="12"/>
-                                <Image Height="24" Width="24" Margin="0,-12,0,0" VerticalAlignment="Center" HorizontalAlignment="Center"  Source="UMCancel.png"/>
+                                <Image Height="24" Width="24" Margin="0,-12,0,0" VerticalAlignment="Center" HorizontalAlignment="Center"  Source="Images/UMCancel.png"/>
                             </Grid>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -170,7 +170,7 @@
                         <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True" >
                             <Grid>
                                 <TextBlock x:Name="textblock" Margin="0,26,0,0" Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="12"/>
-                                <Image Height="24" Width="24" Margin="0,-12,0,0" VerticalAlignment="Center" HorizontalAlignment="Center"  Source="UMDelete.png"/>
+                                <Image Height="24" Width="24" Margin="0,-12,0,0" VerticalAlignment="Center" HorizontalAlignment="Center"  Source="Images/UMDelete.png"/>
                             </Grid>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -196,7 +196,7 @@
                         <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True" >
                             <Grid>
                                 <TextBlock x:Name="textblock" Margin="0,26,0,0" Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="12"/>
-                                <Image Height="24" Width="24" Margin="0,-12,0,0" VerticalAlignment="Center" HorizontalAlignment="Center"  Source="UMMove.png"/>
+                                <Image Height="24" Width="24" Margin="0,-12,0,0" VerticalAlignment="Center" HorizontalAlignment="Center"  Source="Images/UMMove.png"/>
                             </Grid>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -220,7 +220,7 @@
                     <ControlTemplate TargetType="Button">
                         <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True" CornerRadius="5">
                             <Grid>
-                                <Image x:Name="image"  Height="50" Width="50" VerticalAlignment="Center" HorizontalAlignment="Center"  Source="UMMini.png" Margin="0,0,0,0" />
+                                <Image x:Name="image"  Height="50" Width="50" VerticalAlignment="Center" HorizontalAlignment="Center"  Source="Images/UMMini.png" Margin="0,0,0,0" />
                                 <TextBlock x:Name="textblock" Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,6,0,0" FontSize="18"/>
                                 
                             </Grid>
@@ -228,7 +228,7 @@
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="border" Property="BorderBrush" Value="#f8f8f8"/>
-                                <Setter TargetName="image" Property="Source" Value="UMMini_o.png"/>
+                                <Setter TargetName="image" Property="Source" Value="Images/UMMini_o.png"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>

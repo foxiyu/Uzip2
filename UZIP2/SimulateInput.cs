@@ -111,7 +111,6 @@ namespace UZIP2
         #endregion
     }
 
-
     /// <summary>
     /// Exposes a simple interface to common mouse operations, allowing the user to simulate mouse input.
     /// </summary>

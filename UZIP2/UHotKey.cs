@@ -12,7 +12,6 @@ namespace UZIP2
         public bool IsRegister = false;
         UInt32 _kMod = 0x0000;
         UInt32 _kKey = 0x0000;
-
         public UHotKey(MainWindow mw)
         {
             // 获取窗口句柄

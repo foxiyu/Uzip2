@@ -13,7 +13,6 @@ namespace UZIP2
     {
         // 标记选择路径是否成功，返回失败就不会执行解压 
         public string SelectPath = null;
-
         public SelectOut()
         {
             InitializeComponent();
@@ -64,7 +63,6 @@ namespace UZIP2
                 case 12:
                     TPath.Text = USetting.CustomizeFolderPath8; break;
             }
-
         }
         private void Window_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {

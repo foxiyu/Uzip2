@@ -10,6 +10,7 @@ namespace UZIP2
     public class Config
     {
         public Configuration ConfigObject;
+        public string FilePath { get; private set; }
         private bool _isModified = false;
 
         /// <summary>
@@ -19,6 +20,7 @@ namespace UZIP2
         /// <returns></returns>
         public Config(string configPath)
         {
+            FilePath = configPath;
             ExeConfigurationFileMap fileMap = new ExeConfigurationFileMap();
             fileMap.ExeConfigFilename = configPath;
             this.ConfigObject = ConfigurationManager.OpenMappedExeConfiguration(fileMap, ConfigurationUserLevel.None);
@@ -63,6 +65,11 @@ namespace UZIP2
                 val = defaultValue;
 
             return val;
+        }
+
+        public bool HasKey(string key)
+        {
+            return this.ConfigObject.AppSettings.Settings.AllKeys.Contains(key);
         }
 
         /// <summary>

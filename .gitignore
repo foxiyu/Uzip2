@@ -365,3 +365,6 @@ FodyWeavers.xsd
 /.lingma/rules
 /.gitignore
 /.dotnet_home/
+/UZIP2/uzip2.snk
+/.vscode
+/.cursorrules
